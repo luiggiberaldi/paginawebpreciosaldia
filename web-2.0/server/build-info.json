@@ -1,0 +1,9 @@
+{
+  "target": "preview",
+  "primaryHost": "preciosaldiaweb.vercel.app",
+  "assetVersions": {
+    "css": "b4f2238bd526",
+    "js": "e5a466452d34"
+  },
+  "source": "committed site templates plus local assets; no database or secret read during build"
+}

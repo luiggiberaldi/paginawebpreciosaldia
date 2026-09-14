@@ -1,0 +1,12 @@
+import { createApp } from './app.mjs';
+const port = Number(process.env.PORT || 43120);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('PORT debe estar entre 1024 y 65535.');
+const host = process.env.HOST || '127.0.0.1';
+if (!['127.0.0.1', 'localhost', '::1'].includes(host)) throw new Error('La vista local solo admite una dirección loopback. Configura un reverse proxy revisado para publicar.');
+const server = createApp();
+server.requestTimeout = 20000;
+server.headersTimeout = 15000;
+server.listen(port, host, () => console.log(`Web 2.0 disponible en http://${host}:${port}. La versión antigua no se modifica.`));
+const close = () => server.close(() => process.exit(0));
+process.on('SIGINT', close);
+process.on('SIGTERM', close);

@@ -1,0 +1,14 @@
+# Precios al Día — web comercial
+
+Sitio comercial: https://preciosaldiaweb.vercel.app/
+Aplicación externa: https://preciosaldiaoficial.vercel.app/
+Guía: https://preciosaldiaweb.vercel.app/guia-completa.html
+
+Punto de venta e inventario para bodegas en Venezuela. Incluye catálogo visual, cobro en divisas y bolívares, vuelto mixto, fiados, Cashea, roles con PIN, respaldos y consulta de reportes. El precio vigente se consulta en https://preciosaldiaweb.vercel.app/api/price; este documento no fija importes.
+
+La oferta descrita es de licencia vitalicia para una caja principal con Modo Supervisor. La aplicación externa ofrece una prueba de tres días; compra y activación se coordinan con el asesor. No se procesa un pago desde la portada comercial. Soporte, actualizaciones y garantía de 14 días corresponden a las condiciones comunicadas por el responsable comercial.
+
+Operación sin conexión: requiere un equipo previamente preparado y energía. Sincronización, tasa actualizada, asistente IA y supervisor remoto necesitan conexión. No se promete infalibilidad ni se presentan cifras de clientes o valoraciones no verificadas.
+
+Contacto: https://wa.me/584124051793
+Desarrollador: Synaptica, https://www.instagram.com/synaptica.oficial/

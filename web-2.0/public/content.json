@@ -1,0 +1,44 @@
+{
+  "showcase": [
+    {
+      "label": "Punto de Venta",
+      "image": "screenshots/pos.png",
+      "title": "Punto de Venta (POS)",
+      "description": "Venta rápida con catálogo visual de productos, cálculo de totales en dólares y bolívares en tiempo real.",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "label": "Vueltos y Billetera",
+      "image": "screenshots/checkout.png",
+      "title": "Vuelto Mixto y Billetera Digital",
+      "description": "Cobro en divisas con cálculo automático de vuelto en USD, bolívares y acreditación directa a la Billetera del cliente.",
+      "width": 1024,
+      "height": 695
+    },
+    {
+      "label": "Inventario",
+      "image": "screenshots/inventory.png",
+      "title": "Gestión de Inventario",
+      "description": "Control de stock por producto, cálculo automático de días de inventario restante y actualización rápida de precios.",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "label": "Dashboard",
+      "image": "screenshots/dashboard.png",
+      "title": "Dashboard & Métricas",
+      "description": "Panel principal con total de ventas diarias, tasa BCV sincronizada y ranking de productos más vendidos.",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "label": "Control de Acceso",
+      "image": "screenshots/login.png",
+      "title": "Perfiles & Seguridad",
+      "description": "Selección simple de operador con PIN numérico de seguridad y separación de roles (Admin y Cajeros).",
+      "width": 2880,
+      "height": 1800
+    }
+  ]
+}

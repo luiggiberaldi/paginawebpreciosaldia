@@ -1,0 +1,123 @@
+PRECIOS AL DIA — PREPARACION DE PRODUCCION 2.1
+
+VERSIONADO EN GITHUB
+Esta preparacion se conserva en web-2.0/ del repositorio paginawebpreciosaldia,
+en la rama review/web-2.0-price-editor. La aplicacion de la raiz se mantiene.
+La rama desactiva el autodespliegue de Vercel para revision; subir este commit
+no promueve la 2.0 ni cambia el dominio principal. No fusionar como sustitucion
+de produccion hasta cerrar las condiciones de activacion detalladas abajo.
+Las credenciales existentes permanecen en Vercel y no se incluyen aqui.
+
+ESTADO
+La preparacion mantiene y mejora el cambio de precio. No es una publicacion:
+la web actual, sus aliases y sus registros no fueron modificados. Tampoco se
+aplico la migracion SQL ni se copiaron credenciales de produccion al codigo.
+
+PROBAR EL EDITOR EN LOCAL (SIN CUENTAS REALES)
+1. Abre una terminal en la carpeta web-comercial-2.0-release.
+2. Ejecuta: node scripts/dev-isolated.mjs
+   En esta maquina puedes usar el Node administrado indicado en la entrega.
+3. Abre http://127.0.0.1:43121/ y deja la terminal abierta.
+4. Ve a Administrar precios en el pie de pagina o pulsa Ctrl+Shift+P.
+5. Copia la credencial LOCAL que imprime esa misma terminal.
+6. Cambia el precio de licencia y el precio de referencia, revisa la vista previa
+   y pulsa Guardar precios. Recarga la pagina para comprobar el resultado.
+7. Ctrl+C cierra la prueba sin borrar archivos. Los datos sinteticos quedan
+   conservados en data/local-preview-* y no se incluyen en la publicacion.
+
+La prueba aislada inicia con valores sinteticos 50/99. No consulta tasas,
+catalogo ni IA reales y no modifica Supabase. Los cambios sobreviven a la
+recarga mientras la sesion esta abierta, pero no pretenden persistencia remota.
+El precio se actualiza en todas las etiquetas y en la conversion a bolivares
+cuando hay una tasa disponible. En pruebas automatizadas la tasa es sintetica.
+
+MEJORAS DEL CAMBIO DE PRECIO
+- Acceso por boton visible y atajo, con credencial de servidor independiente.
+- Vista previa de precio vigente, nuevo importe, diferencia y equivalente Bs.
+- Validacion de enteros positivos, maximo 100000 y referencia >= licencia.
+- El borrador no cambia el precio publicado hasta recibir confirmacion.
+- Cada cambio tiene version e identificador. Una respuesta perdida se puede
+  reintentar sin duplicar el guardado, incluso tras recargar la misma pestana.
+- Un cambio simultaneo devuelve conflicto y obliga a actualizar/revisar.
+- La credencial nunca se guarda en localStorage ni sessionStorage. Solo se
+  conserva el identificador y los importes de una operacion pendiente.
+- Restablecer 50/99 solo carga el formulario; no publica automaticamente.
+- POST /api/price deja de aceptar escrituras antiguas. La nueva ruta es
+  POST /api/admin/price; GET /api/price sigue disponible para consultar.
+- El servidor confirma persisted:true y revision; no simula savedInFile al
+  escribir en un repositorio remoto. Si falta el precio, informa el problema.
+
+PUBLICACION PREPARADA, PERO AUN NO ACTIVADA
+- package.json fija Node 22.x (version admitida por Vercel) para mantener
+  consistencia con las pruebas locales. No cambia el ajuste global Node24
+  del proyecto antiguo hasta que se despliegue y verifique una release.
+- vercel.json define funciones API explicitas, framework Other, recursos
+  estaticos, headers y aliases. scripts/build.mjs no necesita las carpetas
+  del POS ni de la web antigua. No necesita paquetes de produccion.
+- La compilacion local es preview/noindex por defecto. Para preparar el
+  artefacto de Production, el proceso de compilacion usa VERCEL_ENV=production
+  o WEB2_BUILD_ENV=production. Esto NO publica nada.
+- .vercelignore excluye pruebas, SQL, evidencias, datos, secretos y documentos.
+
+REPOSITORIO PERSISTENTE DE PRECIOS
+Archivo: supabase/migrations/001_web2_price_store.sql
+La migracion crea un esquema privado, cuatro tablas y tres funciones estrechas.
+No tiene precio inicial, token real ni operaciones sobre device_pairings.
+Solo debe aplicarla el administrador al proyecto Supabase aprobado.
+
+La lectura publica devuelve precio/version. La escritura y cuota compartida
+exigen una capacidad privada cuyo SHA-256 reside en la tabla privada. La API
+usa una clave anon y esa capacidad, no una service_role expuesta al navegador.
+El token humano PRICE_ADMIN_TOKEN debe ser distinto de la capacidad del almacen.
+La capacidad debe generarse con al menos 32 bytes aleatorios (base64url).
+
+Variables nuevas necesarias, todas de servidor:
+PRICE_STORE_URL                 URL HTTPS del proyecto aprobado
+PRICE_STORE_ANON_KEY            clave publica/anon de ESE MISMO proyecto
+PRICE_STORE_WRITE_CAPABILITY    capacidad privada aleatoria independiente
+PRICE_ADMIN_TOKEN               credencial humana larga (minimo 32 caracteres)
+PRICE_WRITES_ENABLED            false hasta levantar el bloqueo de activacion
+
+Reutilizables en el mismo proyecto Vercel, sin exportarlas al codigo:
+GROQ_KEYS                      claves existentes de IA
+NEXT_PUBLIC_SUPABASE_URL        URL de catalogo original
+NEXT_PUBLIC_SUPABASE_ANON_KEY   clave del catalogo de esa misma URL
+
+ATENCION: NEXT_PUBLIC_* y VITE_* fueron verificados como pares DIFERENTES.
+No mezclar URL y clave. DATABASE_URL=file: no sirve como almacen persistente
+compartido en este despliegue. El catalogo admite aliases SUPABASE_CATALOG_*
+solo si se definen URL y KEY juntos. No hay fallback cruzado entre pares.
+
+ALLOWED_ORIGINS e IMAGE_ALLOWED_HOSTS necesitan sus listas exactas aprobadas.
+GA4_MEASUREMENT_ID es opcional y solo se devuelve en el hostname principal de
+Production; la carga en navegador sigue requiriendo consentimiento.
+
+ACTIVACION REMOTA PENDIENTE
+1. Confirmar el proyecto de datos y aplicar la migracion revisada.
+2. Sembrar UNA VEZ el precio actual y el hash de la capacidad, no valores
+   supuestos de una lectura antigua; mantener el precio congelado al cortar.
+3. Configurar las variables nuevas de servidor sin modificar las antiguas.
+4. Verificar proteccion externa de POST /api/price y del proxy antiguo en los
+   aliases y URLs inmutables; el codigo nuevo no protege un deployment viejo.
+5. Probar PostgreSQL real con varias conexiones, funciones de Vercel, headers,
+   SSE, politica de IP confiable y proveedores reales con autorizacion acotada.
+6. Crear despliegue escalonado sin mover el dominio, tras autorizacion.
+7. Promover solo el candidato validado tras aprobacion final; luego levantar
+   PRICE_WRITES_ENABLED con una estrategia de coherencia/rollback confirmada.
+
+Las escrituras hospedadas en una URL de preview o Production escalonada quedan
+cerradas por defecto. No uses suites destructivas con credenciales vivas.
+Un rollback no revierte la base de datos ni los ajustes compartidos de Vercel.
+
+PRUEBAS REPRODUCIBLES
+node scripts/build.mjs
+node scripts/check.mjs
+node --test tests/api.test.mjs tests/repository.test.mjs tests/security.test.mjs
+node --test tests/sql.test.mjs tests/rpc-integration.test.mjs
+node tests/browser.test.mjs
+
+Las ultimas dos necesitan las devDependencies fijadas en package-lock.json.
+En WorkBuddy se instalaron en el workspace Node administrado, no globalmente.
+WEB2_QA_MODULES permite indicar ese node_modules aislado.
+WEB2_EVIDENCE_DIR indica donde guardar resultados y capturas, nunca secretos.
+PGlite prueba SQL secuencial; no equivale a PostgreSQL multiconexion desplegado.

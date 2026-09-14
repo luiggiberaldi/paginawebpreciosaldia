@@ -1,0 +1,10 @@
+node_modules/
+tests/local-fixture-*/
+.vercel/
+data/
+evidence/
+.env
+.env.*
+!.env.example
+*.log
+*.zip

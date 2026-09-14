@@ -1,0 +1,24 @@
+{
+  "name": "preciosaldia-commercial-release",
+  "version": "2.1.0-preparation.1",
+  "private": true,
+  "type": "module",
+  "description": "Preparación independiente de la web comercial: adaptadores Vercel y precios persistentes con versión e idempotencia.",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/api.test.mjs tests/repository.test.mjs tests/security.test.mjs",
+    "test:sql": "node --test tests/sql.test.mjs tests/rpc-integration.test.mjs",
+    "dev:isolated": "node scripts/dev-isolated.mjs",
+    "test:browser": "node tests/browser.test.mjs",
+    "check": "node scripts/check.mjs",
+    "preflight": "node scripts/preflight.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "axe-core": "4.13.0",
+    "playwright": "1.62.1"
+  }
+}

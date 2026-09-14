@@ -76,7 +76,8 @@ PRICE_STORE_URL                 URL HTTPS del proyecto aprobado
 PRICE_STORE_ANON_KEY            clave publica/anon de ESE MISMO proyecto
 PRICE_STORE_WRITE_CAPABILITY    capacidad privada aleatoria independiente
 PRICE_ADMIN_TOKEN               credencial humana larga (minimo 32 caracteres)
-PRICE_WRITES_ENABLED            false hasta levantar el bloqueo de activacion
+PRICE_WRITES_ENABLED            true en el candidato final aprobado;
+                               false solo para candidatos de preparacion
 
 Reutilizables en el mismo proyecto Vercel, sin exportarlas al codigo:
 GROQ_KEYS                      claves existentes de IA
@@ -101,13 +102,34 @@ ACTIVACION REMOTA PENDIENTE
    aliases y URLs inmutables; el codigo nuevo no protege un deployment viejo.
 5. Probar PostgreSQL real con varias conexiones, funciones de Vercel, headers,
    SSE, politica de IP confiable y proveedores reales con autorizacion acotada.
-6. Crear despliegue escalonado sin mover el dominio, tras autorizacion.
-7. Promover solo el candidato validado tras aprobacion final; luego levantar
-   PRICE_WRITES_ENABLED con una estrategia de coherencia/rollback confirmada.
+6. Antes de construir el candidato final que se va a promover, configurar
+   PRICE_WRITES_ENABLED=true con aprobacion explicita y rollback confirmado.
+   Su URL escalonada de Production sigue rechazando escritura porque no es
+   el hostname principal. La edicion se habilita al promover ese MISMO build.
+7. Validar y promover solo el candidato exacto tras aprobacion final.
+   IMPORTANTE: cambiar una variable de Vercel no modifica un deployment ya
+   construido. Si se construyo con false, se necesita un NUEVO candidato y
+   volver a validarlo; no prometer que cambiar la variable lo activara solo.
 
 Las escrituras hospedadas en una URL de preview o Production escalonada quedan
 cerradas por defecto. No uses suites destructivas con credenciales vivas.
 Un rollback no revierte la base de datos ni los ajustes compartidos de Vercel.
+
+PAQUETE DE DESPLIEGUE (SIN PROMOVER)
+node scripts/package-release.mjs <directorio-nuevo-fuera-de-la-fuente>
+El comando produce solamente runtime/assets y un manifiesto SHA-256. Conserva
+las devDependencies en el repositorio, pero las excluye del paquete remoto:
+los builders de API de Vercel pueden instalar dependencias por separado.
+Nunca se copia .env, .vercel, tests, SQL, fixtures ni credenciales al paquete.
+El script NO aplica migraciones, no configura Vercel y no ejecuta deploy.
+Antes de publicar, comparar el manifiesto con la fuente y compilar el paquete.
+
+COMPROBACION DE CONFIGURACION
+node scripts/preflight.mjs
+node scripts/preflight.mjs --promotion
+No imprime valores ni consulta servicios. La segunda forma exige que el
+candidato tenga edicion de precio activada. Un resultado sin errores solo
+certifica presencia/coherencia basica, no acceso real ni permiso para publicar.
 
 PRUEBAS REPRODUCIBLES
 node scripts/build.mjs

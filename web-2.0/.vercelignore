@@ -19,3 +19,7 @@ scripts/check.mjs
 scripts/preflight.mjs
 scripts/dev-isolated.mjs
 scripts/package-release.mjs
+scripts/deployment-config.mjs
+scripts/render-price-seed.mjs
+GUIA-PRUEBA-Y-ACTIVACION.txt
+deployment-manifest.json

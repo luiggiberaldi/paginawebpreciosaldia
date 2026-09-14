@@ -12,6 +12,8 @@
     "test:sql": "node --test tests/sql.test.mjs tests/rpc-integration.test.mjs",
     "dev:isolated": "node scripts/dev-isolated.mjs",
     "test:browser": "node tests/browser.test.mjs",
+    "test:deployment": "node --test tests/deployment.test.mjs",
+    "release:package": "node scripts/package-release.mjs",
     "check": "node scripts/check.mjs",
     "preflight": "node scripts/preflight.mjs"
   },

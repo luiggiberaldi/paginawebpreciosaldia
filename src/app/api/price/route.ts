@@ -138,6 +138,19 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
+
+    // Protección opcional con clave de administrador en servidor (ADMIN_PRICE_SECRET)
+    const adminSecret = (process.env.ADMIN_PRICE_SECRET || "").trim();
+    if (adminSecret) {
+      const provided = (
+        req.headers.get("x-admin-secret") ||
+        (typeof body.adminKey === "string" ? body.adminKey : "")
+      ).trim();
+      if (provided !== adminSecret) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers });
+      }
+    }
+
     const newPrice = parseInt(body.price, 10);
 
     if (isNaN(newPrice) || newPrice <= 0) {

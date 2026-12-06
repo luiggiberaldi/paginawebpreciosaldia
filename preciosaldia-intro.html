@@ -3118,11 +3118,25 @@
     }
     @media (max-width: 640px) {
       .wheel-fab {
-        left: 12px;
-        bottom: 74px;
-        padding: 8px 14px;
-        min-height: 44px;
-        font-size: 0.82rem;
+        left: 14px;
+        bottom: 18px;
+        width: 48px;
+        height: 48px;
+        min-height: 48px;
+        padding: 0;
+        justify-content: center;
+      }
+      .wheel-fab #wheelFabLabel {
+        display: none;
+      }
+      .wheel-fab-icon {
+        width: 34px;
+        height: 34px;
+      }
+      .sound-toggle,
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
       }
     }
 
@@ -4847,16 +4861,37 @@
 
           if (window.PadSound) {
             window.PadSound.playCashClick();
-            // Tics suaves de la ruleta desacelerando con el giro
-            var tickDelays = [120, 230, 350, 480, 630, 800, 990, 1210, 1460, 1750, 2090, 2480, 2930, 3440, 3960];
-            tickDelays.forEach(function (ms) {
-              setTimeout(function () {
-                if (window.PadSound) window.PadSound.playWheelTick();
-              }, ms);
-            });
           }
 
           rotor.style.transform = "rotate(" + finalDeg + "deg)";
+
+          // Sincronización exacta: dispara wheel-peg.wav cada vez que un gajo (45°) cruza la aguja real
+          var lastSegmentIdx = -1;
+          var startTs = performance.now();
+          function trackWheelAngle(now) {
+            if (!isSpinning) return;
+            try {
+              var st = window.getComputedStyle(rotor).transform;
+              if (st && st !== "none") {
+                var vals = st.split("(")[1].split(")")[0].split(",");
+                var a = parseFloat(vals[0]);
+                var b = parseFloat(vals[1]);
+                var deg = Math.atan2(b, a) * (180 / Math.PI);
+                if (deg < 0) deg += 360;
+                var segIdx = Math.floor(deg / 45);
+                if (segIdx !== lastSegmentIdx) {
+                  if (lastSegmentIdx !== -1 && window.PadSound) {
+                    window.PadSound.playWheelTick();
+                  }
+                  lastSegmentIdx = segIdx;
+                }
+              }
+            } catch (e) {}
+            if (now - startTs < 4250) {
+              window.requestAnimationFrame(trackWheelAngle);
+            }
+          }
+          window.requestAnimationFrame(trackWheelAngle);
 
           setTimeout(function () {
             var code = generateCode(picked.days);

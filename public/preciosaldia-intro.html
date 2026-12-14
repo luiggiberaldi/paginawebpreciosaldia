@@ -4773,13 +4773,24 @@
           try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
         }
 
+        function computePromoChecksum(days, nonce2) {
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+          var input = "PAD-RLT-2026-VE#9X:" + Number(days) + ":" + String(nonce2 || "").toUpperCase();
+          var h = 2166136261;
+          for (var i = 0; i < input.length; i++) {
+            h ^= input.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+          }
+          return chars.charAt(h & 31) + chars.charAt((h >>> 5) & 31);
+        }
+
         function generateCode(days) {
           var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var suffix = "";
-          for (var i = 0; i < 4; i++) {
-            suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+          var nonce = "";
+          for (var i = 0; i < 2; i++) {
+            nonce += chars.charAt(Math.floor(Math.random() * chars.length));
           }
-          return "PAD-" + days + "D-" + suffix;
+          return "PAD-" + days + "D-" + nonce + computePromoChecksum(days, nonce);
         }
 
         function pickWeightedSegment() {

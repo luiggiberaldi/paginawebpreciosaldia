@@ -17,6 +17,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sistema.preciosaldia.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Precios al Día · Sistema POS e Inventario Sin Internet para tu Negocio",
   description: "Precios al Día: Sistema Punto de Venta (POS) e inventario offline-first para comercios en Venezuela. Red local LAN multicaja, tasa BCV automática, USD/Bs/COP y control desde tu celular.",
   keywords: ["Precios al Día", "POS Venezuela", "Punto de Venta", "Sistema de Inventario", "Tasa BCV", "Inventario Offline", "Red Local LAN"],
@@ -27,11 +31,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Precios al Día · Sistema POS e Inventario Sin Internet",
     description: "Vende rápido con o sin internet en USD, Bolívares (BCV) y COP. Red local LAN para varias cajas, presentaciones multinivel, fiados y control desde tu celular.",
-    url: "https://preciosaldiaweb.vercel.app/",
+    url: "https://sistema.preciosaldia.com/",
     siteName: "Precios al Día",
     images: [
       {
-        url: "https://preciosaldiaweb.vercel.app/logo-pagina.webp",
+        url: "https://sistema.preciosaldia.com/logo-pagina.webp",
         width: 1200,
         height: 630,
         alt: "Precios al Día POS",
@@ -44,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Precios al Día · Sistema POS e Inventario Sin Internet",
     description: "Punto de venta offline-first en Venezuela. Varias cajas por WiFi LAN, tasa BCV automática, inventario con fotos y supervisión desde tu celular.",
-    images: ["https://preciosaldiaweb.vercel.app/logo-pagina.webp"],
+    images: ["https://sistema.preciosaldia.com/logo-pagina.webp"],
   },
 };
 

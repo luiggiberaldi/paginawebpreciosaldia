@@ -43,6 +43,6 @@ User-agent: *
 Allow: /
 
 # Sitemaps y especificaciones para LLMs
-Sitemap: https://preciosaldia.vercel.app/sitemap.xml
+Sitemap: https://sistema.preciosaldia.com/sitemap.xml
 # LLMs.txt standard
-# https://preciosaldia.vercel.app/llms.txt
+# https://sistema.preciosaldia.com/llms.txt

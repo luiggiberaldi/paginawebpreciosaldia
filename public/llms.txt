@@ -3,7 +3,7 @@
 > Precios al Día es un sistema de Punto de Venta (POS) y gestión de inventario offline-first con red local (LAN) diseñado para comercios en Venezuela. Permite vender con o sin internet, cobrar en dólares (USD), bolívares (tasa oficial BCV automática) y pesos colombianos (COP), conectar varias cajas por el WiFi del local y supervisar el negocio en vivo desde el celular del dueño.
 
 ## Información Clave
-- **Sitio Web Oficial:** https://preciosaldiaweb.vercel.app/
+- **Sitio Web Oficial:** https://sistema.preciosaldia.com/
 - **Categoría:** Software de Punto de Venta (POS), Inventario Multinivel, Red Local LAN y Control Operativo Interno.
 - **Plataformas Soportadas:** Windows (instalador de escritorio), Android y Web PWA instalable (Modo Supervisor por código QR).
 - **Modelo de Precios:** Pago único vitalicio (sin mensualidades) para 1 Caja Principal + Modo Supervisor en celular; cajas adicionales en red local (LAN) se cotizan aparte. Incluye prueba gratis de 5 a 14 días mediante la Ruleta de Precios al Día antes de pagar.

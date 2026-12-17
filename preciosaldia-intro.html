@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#01696f" />
 
   <!-- SEO Técnico y Canonicalization -->
-  <link rel="canonical" href="https://preciosaldiaweb.vercel.app/" />
+  <link rel="canonical" href="https://sistema.preciosaldia.com/" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="help" href="/llms.txt" title="Documentación para LLMs y Motores de IA" />
 
@@ -33,8 +33,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Precios al Día · Sistema POS e Inventario Sin Internet" />
   <meta property="og:description" content="Vende rápido con o sin internet en USD, Bolívares (BCV) y COP. Red local LAN para varias cajas, presentaciones multinivel, fiados y control desde tu celular." />
-  <meta property="og:image" content="https://preciosaldiaweb.vercel.app/logo-pagina.webp" />
-  <meta property="og:url" content="https://preciosaldiaweb.vercel.app/" />
+  <meta property="og:image" content="https://sistema.preciosaldia.com/logo-pagina.webp" />
+  <meta property="og:url" content="https://sistema.preciosaldia.com/" />
   <meta property="og:site_name" content="Precios al Día" />
   <meta property="og:locale" content="es_VE" />
 
@@ -42,7 +42,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Precios al Día · Sistema POS e Inventario Sin Internet" />
   <meta name="twitter:description" content="Punto de venta offline-first en Venezuela. Varias cajas por WiFi LAN, tasa BCV automática, inventario con fotos y supervisión desde tu celular." />
-  <meta name="twitter:image" content="https://preciosaldiaweb.vercel.app/logo-pagina.webp" />
+  <meta name="twitter:image" content="https://sistema.preciosaldia.com/logo-pagina.webp" />
 
   <!-- Datos Estructurados JSON-LD Multi-Entidad (AEO & GEO Schema.org) -->
   <script type="application/ld+json">
@@ -51,10 +51,10 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://preciosaldiaweb.vercel.app/#organization",
+        "@id": "https://sistema.preciosaldia.com/#organization",
         "name": "Precios al Día",
-        "url": "https://preciosaldiaweb.vercel.app/",
-        "logo": "https://preciosaldiaweb.vercel.app/logo-pagina.webp",
+        "url": "https://sistema.preciosaldia.com/",
+        "logo": "https://sistema.preciosaldia.com/logo-pagina.webp",
         "description": "Sistema de punto de venta (POS) e inventario offline-first con red local LAN y modo supervisor para comercios en Venezuela.",
         "areaServed": {
           "@type": "Country",
@@ -68,17 +68,17 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://preciosaldiaweb.vercel.app/#website",
-        "url": "https://preciosaldiaweb.vercel.app/",
+        "@id": "https://sistema.preciosaldia.com/#website",
+        "url": "https://sistema.preciosaldia.com/",
         "name": "Precios al Día",
         "inLanguage": "es-VE",
         "publisher": {
-          "@id": "https://preciosaldiaweb.vercel.app/#organization"
+          "@id": "https://sistema.preciosaldia.com/#organization"
         }
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://preciosaldiaweb.vercel.app/#software",
+        "@id": "https://sistema.preciosaldia.com/#software",
         "name": "Precios al Día",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Windows, Android, Web PWA, iOS",
@@ -364,17 +364,90 @@
     .nav-cta:hover { background: var(--primary-hover); box-shadow: var(--shadow-primary); }
     .nav-cta:active { transform: translateY(1px); }
     .nav-cta svg { width: 16px; height: 16px; }
+    .nav-downloads {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .nav-downloads:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+      box-shadow: none;
+    }
+
+    #descargas {
+      scroll-margin-top: 100px;
+    }
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .download-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding: clamp(var(--space-4), 4vw, var(--space-8));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .download-card:first-child {
+      border-top: 3px solid var(--primary);
+    }
+    .download-card h3 {
+      font-size: var(--text-xl);
+      line-height: 1.2;
+    }
+    .download-card p {
+      margin: 0;
+    }
+    .download-platform {
+      color: var(--primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .download-card .btn {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-block: var(--space-2);
+    }
+    .download-card .btn[hidden] {
+      display: none;
+    }
+    .download-help {
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+    .download-setup-link {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    @media (max-width: 650px) {
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+      .download-card .btn {
+        align-self: stretch;
+      }
+    }
+
     @media (max-width: 540px) {
       .nav {
-        padding-block: var(--space-2);
+        padding: var(--space-2) var(--space-3);
         gap: var(--space-2);
       }
-      .brand-logo {
+      .nav .brand {
+        min-width: 0;
+      }
+      .nav .brand-logo {
         height: 38px;
-        max-width: 145px;
+        max-width: min(145px, 100%);
       }
       .nav-actions {
-        gap: 6px;
+        flex: 0 0 auto;
+        gap: 4px;
       }
       .theme-toggle {
         width: 38px;
@@ -3472,6 +3545,10 @@
         <img class="brand-logo logo-dark" src="logodark.webp" alt="Precios al Día" width="267" height="58" />
       </a>
       <div class="nav-actions">
+        <a class="nav-cta nav-downloads" href="#descargas" aria-label="Descargas">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span class="nav-cta-label">Descargas</span>
+        </a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Silenciar sonidos de caja" title="Sonido de caja">
           <i class="icon-sound-on" data-lucide="volume-2" aria-hidden="true"></i>
           <i class="icon-sound-off" data-lucide="volume-x" aria-hidden="true"></i>
@@ -3699,7 +3776,7 @@
           <article class="simple-step-card reveal">
             <span class="simple-step-num">2</span>
             <h3>Te ayudamos a instalarlo</h3>
-            <p>Funciona en tu PC Windows, teléfono Android o navegador. Si quieres, te acompañamos por WhatsApp para dejar tu caja lista.</p>
+            <p>Te ayudamos por WhatsApp a instalar la Caja Principal en tu PC Windows. Si vas a usar un celular o tablet, <a class="download-setup-link" href="#descargas">elige qué instalar</a>.</p>
           </article>
           <article class="simple-step-card reveal">
             <span class="simple-step-num">3</span>
@@ -3716,6 +3793,54 @@
         </div>
       </div>
     </section>
+
+    <section id="descargas" class="section-pad" aria-labelledby="downloads-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="downloads-title">¿Qué vas a hacer en este equipo?</h2>
+        </div>
+        <div class="download-grid">
+          <article class="download-card" aria-labelledby="supervisor-download-title">
+            <p class="download-platform">iPhone y Android</p>
+            <h3 id="supervisor-download-title">Quiero supervisar mi negocio</h3>
+            <p>Revisa ventas, cierres de caja e inventario desde tu celular.</p>
+            <a class="btn btn-primary" href="https://app.preciosaldia.com/?supervisor=cloud&amp;install=1">
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              Abrir Supervisor
+            </a>
+            <p class="download-help">Si es tu primera vez, escanea el QR de Supervisor que se genera en la Caja Principal.</p>
+          </article>
+
+          <article class="download-card" aria-labelledby="android-download-title">
+            <p class="download-platform">Solo Android</p>
+            <h3 id="android-download-title">Voy a usar este equipo como caja</h3>
+            <p>Cobra, escanea productos y envía tickets a imprimir desde un teléfono o una tablet.</p>
+            <a class="btn btn-ghost" id="android-download" href="https://github.com/luiggiberaldi/precios-al-dia-lan/releases/download/v2.3.55/Precios-al-Dia-v2.3.55.apk">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Descargar Caja para Android
+            </a>
+            <p class="download-help" id="android-download-help">Instala la app, conéctate al Wi-Fi del negocio y vincúlala con tu Caja Principal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const download = document.getElementById('android-download');
+        const help = document.getElementById('android-download-help');
+        const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
+          || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        if (isAppleMobile) {
+          download.hidden = true;
+          help.textContent = 'Para usar Caja, abre esta página en el teléfono o tablet Android del negocio.';
+        } else if (!download.getAttribute('href')) {
+          download.hidden = true;
+          help.textContent = 'Descarga temporalmente no disponible. Escríbenos por WhatsApp desde el encabezado.';
+        }
+      })();
+    </script>
 
     <!-- ============ BLOQUE 5: PRECIO TRANSPARENTE Y GARANTÍA REAL ============ -->
     <section id="precios" class="section-pad animate-in fade-in" aria-labelledby="pricing-title" style="background: var(--surface-2); border-block: 1px solid var(--border);">
@@ -3874,7 +3999,7 @@
             </button>
             <div class="faq-a" id="faq-a-4" role="region">
               <div class="faq-a-inner">
-                Funciona en computadoras Windows (instalador directo), teléfonos Android y directo desde el navegador en cualquier tablet o celular. También imprime en impresoras de recibos (ticketeras 58mm y 80mm) o envía comprobantes por WhatsApp.
+                La Caja Principal se instala en una PC Windows. En <a class="download-setup-link" href="#descargas">Descargas</a> encontrarás Supervisor para iPhone y Android, y Caja para Android para vender desde otro equipo conectado al Wi-Fi del negocio.
               </div>
             </div>
           </div>

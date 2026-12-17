@@ -2,6 +2,12 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import fs from "fs";
 import path from "path";
+import {
+  checkRateLimit,
+  getCorsHeaders,
+  isOriginForbidden,
+  safeEqualSecret,
+} from "@/lib/apiSecurity";
 
 const DB_FILE_PATH = path.join(process.cwd(), "db", "price_config.json");
 const CONFIG_KEY = "GLOBAL_LICENSE_PRICE";
@@ -92,11 +98,9 @@ async function upsertPriceToSupabase(supabase: any, key: string, value: number):
   return !error;
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   const headers = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    ...getCorsHeaders(req, "GET, POST, OPTIONS", "Content-Type, x-admin-secret"),
     "Cache-Control": "no-store, max-age=0, s-maxage=0",
   };
 
@@ -130,46 +134,59 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  const headers = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-  };
+  const headers = getCorsHeaders(req, "GET, POST, OPTIONS", "Content-Type, x-admin-secret");
+
+  if (isOriginForbidden(req)) {
+    return NextResponse.json({ error: "Origen no autorizado." }, { status: 403, headers });
+  }
+
+  const rl = checkRateLimit(req, "api-price-post", 10, 15 * 60 * 1000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Demasiados intentos. Espera unos minutos antes de volver a intentar." },
+      { status: 429, headers: { ...headers, "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
 
   try {
-    const body = await req.json();
-
-    // Protección opcional con clave de administrador en servidor (ADMIN_PRICE_SECRET)
     const adminSecret = (process.env.ADMIN_PRICE_SECRET || "").trim();
-    if (adminSecret) {
-      const provided = (
-        req.headers.get("x-admin-secret") ||
-        (typeof body.adminKey === "string" ? body.adminKey : "")
-      ).trim();
-      if (provided !== adminSecret) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers });
-      }
+    if (!adminSecret) {
+      return NextResponse.json(
+        { error: "Clave de administrador (ADMIN_PRICE_SECRET) no configurada en el servidor." },
+        { status: 503, headers }
+      );
+    }
+
+    const body = await req.json();
+    const provided = (
+      req.headers.get("x-admin-secret") ||
+      (typeof body.adminKey === "string" ? body.adminKey : "")
+    ).trim();
+
+    if (!provided || !safeEqualSecret(provided, adminSecret)) {
+      return NextResponse.json(
+        { error: "Clave de administrador incorrecta." },
+        { status: 401, headers }
+      );
     }
 
     const newPrice = parseInt(body.price, 10);
-
-    if (isNaN(newPrice) || newPrice <= 0) {
-      return NextResponse.json({ error: "Invalid price" }, { status: 400, headers });
+    if (isNaN(newPrice) || newPrice < 1 || newPrice > 10000) {
+      return NextResponse.json({ error: "Precio inválido (debe ser entre 1 y 10.000 USD)." }, { status: 400, headers });
     }
 
     const config = readConfig();
     let newComparePrice = config.comparePrice;
     if (body.comparePrice !== undefined && body.comparePrice !== null && body.comparePrice !== "") {
       const parsed = parseInt(body.comparePrice, 10);
-      if (!isNaN(parsed) && parsed > 0) {
-        newComparePrice = parsed;
+      if (isNaN(parsed) || parsed < 1 || parsed > 20000) {
+        return NextResponse.json({ error: "Precio tachado inválido." }, { status: 400, headers });
       }
+      newComparePrice = parsed;
     }
 
-    // 1. Save to local file
-    saveConfig(newPrice, newComparePrice);
+    const savedInFile = saveConfig(newPrice, newComparePrice);
 
-    // 2. Save to Supabase (device_pairings)
     let savedInSupabase = false;
     try {
       const supabase = getSupabase();
@@ -187,23 +204,19 @@ export async function POST(req: Request) {
         success: true,
         price: newPrice,
         comparePrice: newComparePrice,
-        savedInFile: true,
+        savedInFile,
         savedInSupabase,
       },
       { headers }
     );
   } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Server error" }, { status: 500, headers });
+    return NextResponse.json({ error: err.message || "Error interno del servidor." }, { status: 500, headers });
   }
 }
 
-export async function OPTIONS() {
+export async function OPTIONS(req: Request) {
   return new Response(null, {
     status: 204,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-    },
+    headers: getCorsHeaders(req, "GET, POST, OPTIONS", "Content-Type, x-admin-secret"),
   });
 }

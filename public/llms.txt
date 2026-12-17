@@ -1,21 +1,22 @@
-# Precios al Día — Sistema POS e Inventario Offline-First para Comercios en Venezuela
+# Precios al Día — Actualizado donde vayas (v2.3.57)
 
-> Precios al Día es un sistema de Punto de Venta (POS) y gestión de inventario offline-first con red local (LAN) diseñado para comercios en Venezuela. Permite vender con o sin internet, cobrar en dólares (USD), bolívares (tasa oficial BCV automática) y pesos colombianos (COP), conectar varias cajas por el WiFi del local y supervisar el negocio en vivo desde el celular del dueño.
+> Precios al Día es un sistema de caja, ventas e inventario pensado para comercios en Venezuela (bodegas, abastos, minimarkets, farmacias, charcuterías, licorerías y ferreterías). Permite vender usando solo tu router aunque se caiga el internet, cobrar en dólares (USD), bolívares (tasa oficial BCV automática) y pesos colombianos (COP), conectar varias cajas (PC Windows y celulares Android) y supervisar el negocio en vivo desde el celular del dueño.
 
 ## Información Clave
+- **Lema Oficial:** Actualizado donde vayas
 - **Sitio Web Oficial:** https://sistema.preciosaldia.com/
-- **Categoría:** Software de Punto de Venta (POS), Inventario Multinivel, Red Local LAN y Control Operativo Interno.
-- **Plataformas Soportadas:** Windows (instalador de escritorio), Android y Web PWA instalable (Modo Supervisor por código QR).
-- **Modelo de Precios:** Pago único vitalicio (sin mensualidades) para 1 Caja Principal + Modo Supervisor en celular; cajas adicionales en red local (LAN) se cotizan aparte. Incluye prueba gratis de 5 a 14 días mediante la Ruleta de Precios al Día antes de pagar.
+- **Categoría:** Sistema de Punto de Venta (POS), Inventario Multinivel, Multicaja en Red Local (LAN) y Control Operativo para Comercios en Venezuela.
+- **Plataformas Soportadas:** Windows (Caja Principal y cajas adicionales), App Android APK (`v2.3.57`, con cámara escáner e impresión remota) y Web Supervisor instalable con código QR (`app.preciosaldia.com`).
+- **Modelo de Precios:** Pago único vitalicio (`$50 USD` precio promocional; regular `$99 USD`, sin mensualidades obligatorias) para 1 Caja Principal + Supervisor en celular; cajas adicionales se cotizan aparte. Prueba gratis de 7 a 14 días mediante la Ruleta antes de pagar.
 - **Monedas Admitidas:** Dólar Estadounidense (USD), Bolívar Digital (Bs, tasa BCV automática) y Peso Colombiano (COP).
-- **Soporte Directo:** WhatsApp +58 412-4051793.
+- **Contacto y Soporte Directo:** WhatsApp +58 412-4340546.
 
-## Características Principales (v2.3.2)
-- **Offline-First + Red Local (LAN):** Una PC actúa como Caja Principal con base local embebida y permite conectar cajas secundarias por WiFi del local. Si cae internet, las cajas siguen vendiendo e incluso anulando ventas y sincronizan al volver la conexión.
-- **Caja Compartida o Gaveta Separada:** El dueño elige entre cajas con gaveta individual o Gaveta Única compartida entre varias cajas LAN.
-- **Tasa BCV Automática y Vueltos Exactos:** Conversión en tiempo real a Bolívares, pagos mixtos (efectivo USD/Bs/COP, Pago Móvil, Punto de Venta, Biopago) y vueltos sugeridos en 1 toque.
-- **Inventario Multinivel y Kardex PDF:** Presentaciones de 1, 2 o 3 niveles (bulto, paquete, unidad) y venta por peso (granel); más de 1.140 fotos locales integradas; auditoría de movimientos exportable a PDF.
-- **Gestión de Clientes y Nómina Simple:** Fiados, abonos, saldo a favor y control simple de adelantos/pagos de empleados que cuadran en el cierre diario.
-- **Roles y Seguridad Offline:** Perfiles para Dueño, Encargado y Cajero con carnet o PIN (operativos sin internet) y paquetes de permisos configurables.
-- **Modo Supervisor Móvil:** El dueño enlaza su celular con un código QR para ver ventas, cierres e inventario en tiempo real.
-- **Nota Fiscal (SENIAT):** Software de control operativo interno y tickets no fiscales; no sustituye a una máquina fiscal homologada por el SENIAT.
+## Características Principales (v2.3.57)
+- **Ventas sin depender de internet:** La PC principal guarda todo localmente y conecta cajas adicionales (PC o celulares Android) usando solo el router del local aunque se caiga el internet. Si se va la luz, protege los datos y recupera automáticamente el último respaldo.
+- **Caja Compartida o Gaveta Separada:** El dueño elige entre gaveta individual por caja o gaveta única compartida entre varias cajas.
+- **Tasa BCV Automática y Vueltos Exactos:** Conversión en tiempo real a Bolívares, pagos mixtos (efectivo USD/Bs/COP, Pago Móvil, Punto de Venta, Biopago), fiados y vueltos sugeridos en 1 toque.
+- **Inventario Multinivel, 1.266 Fotos y Carga por Foto de Factura (IA):** Presentaciones de 1, 2 o 3 niveles (bulto, paquete, unidad) y venta por peso; 1.266 fotos venezolanas listas sin internet + búsqueda en vivo en Farmatodo, Locatel, InstaMarket y TuttoFarma; carga rápida sacándole foto a la factura del proveedor (IA) o importando Excel/CSV; historial de movimientos exportable a PDF.
+- **Supervisor en Celular con Alertas Reales:** Instalable con 1 código QR, lista inteligente de Compras por WhatsApp y notificaciones reales incluso con la app cerrada (anulaciones, cierres de caja, conteos enviados y productos agotados).
+- **Seguridad Anti-Fugas y Conteo Ciego:** 9 acciones delicadas en 3 estados (Libre, Con Carnet/PIN del encargado u Oculto) y Conteo Ciego para que el empleado cuente mercancía sin ver las cantidades del sistema.
+- **Respaldo Diario Automático y Paso de Datos 24h:** Copia local cada 30 min + respaldo diario automático en la nube + traspaso seguro entre equipos con código temporal de 24 horas.
+- **Preparación Fiscal Opcional (SENIAT Fase 1):** No sustituye máquina fiscal, pero incluye opciones activables de IGTF (3% en divisas), C.I./RIF (`V/J/E/G/P`), Domicilio Fiscal y exportación del Libro de Ventas en CSV para el contador.

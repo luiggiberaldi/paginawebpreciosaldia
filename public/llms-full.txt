@@ -1,30 +1,37 @@
-# Precios al Día — Documentación Completa para Buscadores e IA (v2.3.2)
+# Precios al Día — Actualizado donde vayas · Documentación Completa (v2.3.57)
 
-Precios al Día es un software de Punto de Venta (POS) e inventario **offline-first** con arquitectura de **Red Local (LAN)** creado específicamente para comercios en Venezuela (abastos, bodegas, minimarkets, charcuterías, licorerías y comercios de mostrador).
+Precios al Día es un sistema de caja, ventas e inventario creado específicamente para comercios en Venezuela (bodegas, abastos, minimarkets, farmacias, charcuterías, licorerías, quincallas y ferreterías). Funciona sin depender de internet externo, usando solo el router del local para conectar varias cajas.
 
-## 1. Arquitectura Offline + Red Local (LAN)
-- Una PC actúa como **Caja Principal** con base de datos local embebida (PostgreSQL / PGlite) y servidor LAN.
-- Las cajas secundarias se conectan por el WiFi del negocio sin depender de internet externo.
-- Si se cae internet o la señal, las cajas siguen vendiendo y anulando ventas sin bloquearse, y sincronizan automáticamente al volver la red.
-- Permite configurar **gaveta separada** por caja o **Modo Caja Compartida / Gaveta Única** entre varias cajas LAN.
+## 1. Arquitectura Sin Internet + Varias Cajas en el Local
+- Una computadora Windows actúa como **Caja Principal** con base de datos local embebida (PostgreSQL / PGlite) y servidor local.
+- Las cajas secundarias (otras PC o celulares con la **App Android `v2.3.57`**) se conectan por el mismo router del negocio aunque se caiga el internet.
+- Si se cae la señal, las cajas siguen vendiendo y anulando ventas sin bloquearse, y actualizan automáticamente al volver la conexión.
+- Si ocurre un corte eléctrico, el sistema protege los datos y restaura automáticamente el último respaldo local (copias cada 30 minutos).
+- Permite elegir entre **gaveta separada** por caja o **Caja Compartida / Gaveta Única** entre varias cajas.
 
-## 2. Caja Rápida y Multimoneda
-- Soporta **USD**, **Bolívares (Bs)** con actualización automática de la tasa oficial del Banco Central de Venezuela (**BCV**) y **Pesos Colombianos (COP)**.
+## 2. Caja Rápida, App Android y Multimoneda
+- Soporta **USD**, **Bolívares (Bs)** con tasa oficial del Banco Central de Venezuela (**BCV**) automática y **Pesos Colombianos (COP)**.
 - Pagos mixtos y métodos venezolanos: Efectivo USD/Bs/COP, Pago Móvil, Punto de Venta, Biopago y Saldo a Favor.
-- Vueltos sugeridos en 1 toque, botones de monto exacto, atajos de teclado (`F9` Cobrar / `F10` Imprimir), tickets térmicos 58mm/80mm y envío de comprobantes por WhatsApp.
+- Vueltos sugeridos en 1 toque, botones de monto exacto, atajos (`F9` Cobrar / `F10` Imprimir), tickets térmicos 58mm/80mm y recibos por WhatsApp.
+- **App Android para Caja (`v2.3.57`):** detección automática de la Caja Principal en el Wi-Fi del local, escáner de códigos de barras con la cámara del teléfono e impresión remota en la impresora de recibos.
 
-## 3. Inventario Multinivel, Fotos Locales y Kardex PDF
-- Presentaciones de **1, 2 o 3 niveles** personalizables (ejemplo: Bulto → Paquete → Unidad) y venta a granel (peso).
-- Más de **1.140 fotos `.webp`** integradas localmente para armar el catálogo sin depender de internet constante.
-- **Kardex y Movimientos de inventario** con historial inmutable filtrable por fecha, motivo o empleado y exportación directa a **PDF**.
+## 3. Inventario Multinivel, 1.266 Fotos y Carga por Foto de Factura (IA)
+- Presentaciones de **1, 2 o 3 niveles** personalizables (ejemplo: Bulto → Paquete → Unidad) y venta por peso.
+- **1.266 fotos venezolanas `.webp`** listas en 0 segundos sin internet + búsqueda en vivo en tiendas venezolanas (**Farmatodo, Locatel, InstaMarket, TuttoFarma**).
+- **Carga rápida por Foto de Factura (IA)** o archivo **Excel/CSV**: saca una foto a la factura del proveedor, revisa el cruce automático (reponer vs producto nuevo) y actualiza tu inventario en minutos.
+- **Historial de Movimientos (Kardex):** registro inmutable filtrable por fecha, motivo o empleado y exportable a **PDF**.
 
-## 4. Clientes, Nómina Simple y Roles
-- **Clientes:** Fiados, abonos parciales y saldo a favor.
-- **Nómina simple (Administrador):** Adelantos, pagos, bonos, descuentos y mercancía retirada por empleados, cuadrando en el cierre de caja diario.
-- **Seguridad y Roles:** Perfiles de **Dueño**, **Encargado** y **Cajero** con carnet o PIN (incluso offline) y paquetes de permisos personalizables.
-- **Modo Supervisor Móvil:** Web PWA instalable en el teléfono del dueño mediante código QR de 1 toque para consultar ventas, cierres e inventario en tiempo real.
+## 4. Clientes, Nómina Simple, Seguridad y Conteo Ciego
+- **Clientes:** Fiados, abonos parciales, prefijos C.I./RIF (`V/J/E/G/P`) y saldo a favor.
+- **Nómina simple (Administrador):** Adelantos, pagos, bonos, descuentos y mercancía retirada por empleados, cuadrando automáticamente en el cierre diario.
+- **Permisos de 3 niveles:** 9 acciones delicadas (quitar de cesta, anular, descuentos, venta libre, avance de efectivo, mercancía al personal, gastos, fiado y tasa manual) configurables en **Libre**, **Con Carnet/PIN** u **Oculto**, funcionando incluso sin internet.
+- **Conteo Ciego blindado:** oculta cantidades exactas al empleado para evitar descuadres maquillados y aplica solo la diferencia real al aprobar con la tienda abierta.
 
-## 5. Licenciamiento, Prueba Gratis y Aclaración Fiscal
-- **Licencia:** Pago único vitalicio (sin mensualidades) para **1 Caja Principal + Modo Supervisor en celular**; cajas adicionales en red local LAN se cotizan aparte. Pagadero en USD o Bolívares a tasa BCV.
-- **Prueba gratis antes de pagar:** Los visitantes pueden girar la **Ruleta de Precios al Día** para obtener **5, 7, 10 o 14 días gratis** de prueba completa sin tarjeta de crédito, canjeando su código por WhatsApp (`+58 412-4051793`).
-- **Aclaración SENIAT:** Precios al Día es una herramienta de control operativo interno y emisión de comprobantes no fiscales; no constituye una máquina fiscal ni sustituye la facturación fiscal exigida por el SENIAT.
+## 5. Supervisor en Celular con Alertas Reales y Respaldos
+- **Modo Supervisor (`app.preciosaldia.com`):** se instala en el celular del dueño con 1 código QR, muestra ventas de hoy, lista inteligente de **Compras** para pedir por WhatsApp y envía **alertas reales con la app cerrada** (conteos enviados, anulaciones, cierres de caja y productos agotados).
+- **Respaldo diario automático + traspaso 24h:** copia diaria automática en Cloudflare R2 y entrega/traspaso seguro entre equipos con código temporal de 8 caracteres válido 24 horas o archivo `.json.gz`.
+
+## 6. Licenciamiento, Prueba Gratis y Preparación Fiscal (SENIAT Fase 1)
+- **Licencia:** Pago único vitalicio (`$50 USD` precio promocional; regular `$99 USD`, sin mensualidades obligatorias) para **1 Caja Principal + Supervisor en celular**; cajas adicionales se cotizan aparte. Pagadero en USD o Bolívares a tasa BCV.
+- **Prueba gratis antes de pagar:** Los visitantes pueden girar la **Ruleta de Precios al Día** para obtener **7, 10, 12 o 14 días gratis** de prueba completa sin tarjeta de crédito, canjeando su código por WhatsApp oficial (`+58 412-4340546`).
+- **Preparación Fiscal Opcional (SENIAT Fase 1):** Precios al Día es una herramienta de control operativo interno y no sustituye una máquina fiscal homologada por el SENIAT, pero incluye herramientas opcionales activables: **IGTF (3%)** sobre pagos en divisas, Domicilio Fiscal, C.I./RIF y exportación del **Libro de Ventas en CSV** listo para tu contador.

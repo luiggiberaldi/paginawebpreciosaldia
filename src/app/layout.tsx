@@ -1,36 +1,31 @@
 import type { Metadata } from "next";
-import { Work_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
-
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sistema.preciosaldia.com"),
   alternates: {
     canonical: "/",
   },
-  title: "Precios al Día · Sistema POS e Inventario Sin Internet para tu Negocio",
-  description: "Precios al Día: Sistema Punto de Venta (POS) e inventario offline-first para comercios en Venezuela. Red local LAN multicaja, tasa BCV automática, USD/Bs/COP y control desde tu celular.",
-  keywords: ["Precios al Día", "POS Venezuela", "Punto de Venta", "Sistema de Inventario", "Tasa BCV", "Inventario Offline", "Red Local LAN"],
-  authors: [{ name: "Synaptica" }],
+  title: "Precios al Día · Actualizado donde vayas — Caja e Inventario para Venezuela",
+  description:
+    "Vende rápido usando solo tu router aunque se caiga el internet. Cobra en dólares, bolívares (tasa BCV automática) y pesos, carga facturas con foto IA y controla tu negocio desde el celular.",
+  keywords: [
+    "Precios al Día",
+    "Sistema de caja Venezuela",
+    "Punto de venta Venezuela",
+    "Inventario sin internet",
+    "Tasa BCV automática",
+    "Control de bodega",
+    "Caja Android Venezuela",
+  ],
+  authors: [{ name: "Precios al Día" }],
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Precios al Día · Sistema POS e Inventario Sin Internet",
-    description: "Vende rápido con o sin internet en USD, Bolívares (BCV) y COP. Red local LAN para varias cajas, presentaciones multinivel, fiados y control desde tu celular.",
+    title: "Precios al Día · Actualizado donde vayas",
+    description:
+      "Sistema de caja e inventario para Venezuela. Vende aunque se caiga el internet, cobra en USD/Bs (BCV)/COP, carga facturas con foto IA y recibe alertas en tu celular.",
     url: "https://sistema.preciosaldia.com/",
     siteName: "Precios al Día",
     images: [
@@ -38,7 +33,7 @@ export const metadata: Metadata = {
         url: "https://sistema.preciosaldia.com/logo-pagina.webp",
         width: 1200,
         height: 630,
-        alt: "Precios al Día POS",
+        alt: "Precios al Día — Actualizado donde vayas",
       },
     ],
     locale: "es_VE",
@@ -46,8 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Precios al Día · Sistema POS e Inventario Sin Internet",
-    description: "Punto de venta offline-first en Venezuela. Varias cajas por WiFi LAN, tasa BCV automática, inventario con fotos y supervisión desde tu celular.",
+    title: "Precios al Día · Actualizado donde vayas",
+    description:
+      "Sistema de caja e inventario en Venezuela. Varias cajas por tu router aunque se caiga el internet, tasa BCV automática, 1.266 fotos y control desde tu celular.",
     images: ["https://sistema.preciosaldia.com/logo-pagina.webp"],
   },
 };
@@ -59,11 +55,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body
-        className={`${workSans.variable} ${instrumentSerif.variable} antialiased bg-background text-foreground`}
-      >
+      <body className="antialiased bg-background text-foreground">
         {children}
-        <Toaster />
       </body>
     </html>
   );

@@ -1,56 +1,35 @@
-# 📋 AUDITORÍA TÉCNICA Y E2E — Página Web Precios al Día (Landing & Servicios)
+# 📋 AUDITORÍA E2E Y CIERRE — Página Web Precios al Día (`v2.3.57`)
 
-> **Fecha:** 2026-08-23  
-> **Ubicación:** `C:\Users\luigg\Desktop\precios al dia final\pagina precios al dia`  
-> **Stack:** Next.js 16 (Turbopack) + React 19 + Tailwind CSS 4 + Shadcn/Radix UI + Supabase + Groq LLM API + Prisma  
-
----
-
-## 📊 1. Resumen Ejecutivo
-
-| Dimensión | Estado | Diagnóstico |
-|---|:---:|---|
-| **Compilación Next.js** | 🟢 APROBADO | `next build` genera exitosamente todas las rutas estáticas y endpoints de API en 25.7s. |
-| **Script de Build (Windows)** | 🔴 ERROR | El script `build` en `package.json` falla al ejecutar `cp -r` en Windows (comando exclusivo de Unix). |
-| **Linter ESLint** | 🟡 4 ERRORES | 4 violaciones de `react-hooks/set-state-in-effect` en componentes Shadcn (`carousel.tsx` y `use-mobile.ts`). |
-| **Landing (`preciosaldia-intro.html`)** | 🟢 EXCELENTE | 191 kB de HTML/CSS/JS standalone de alto rendimiento, microdatos Schema.org / JSON-LD válidos. |
-| **Endpoints API Backend** | 🟢 OPERATIVOS | `/api/chat` (Groq Llama 3.3 70B), `/api/price` (Supabase + Local fallback), `/api/image-proxy`. |
-| **Integración con POS Bodega** | 🟢 CONECTADO | Modal secreto de precios (`MODO ADMIN`), sincronización de licencias y pasarela de asistencia IA. |
+> **Última auditoría y ejecución:** 2026-12-17 (actualización sobre la auditoría base del 2026-08-23)  
+> **Ubicación:** `c:\Users\luigg\Desktop\precios al dia suite\pagina precios al dia`  
+> **Estado:** ✅ **10 de 10 mejoras aplicadas y verificadas** (`bun run lint`: 0 errores · `bun run build` + TypeScript estricto: verde en 14.4 s · JSON-LD válido)
 
 ---
 
-## 🔍 2. Hallazgos y Errores Detectados
+## 1. Resumen Antes vs Después
 
-### 🔴 A. Script de Build Incompatible con Windows (`package.json`)
-- **Problema:** En la línea 7 de `package.json`, el comando es:
-  ```json
-  "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/"
-  ```
-- **Impacto:** En plataformas Windows, `cp` no existe de forma nativa, provocando que `npm run build` termine con código de error 1 tras compilar Next.js.
-- **Solución:** Reemplazar `cp -r` por una utilidad multiplataforma como `shx cp -r`, un script Node en `.js`, o delegar la copia standalone a la configuración nativa de Next.js `output: 'standalone'`.
-
-### 🟡 B. Errores de ESLint React Compiler v19 (4 Errores)
-- **Archivos:**
-  - `src/components/ui/carousel.tsx:98:5`
-  - `src/hooks/use-mobile.ts:14:5` (y copia en `.freebuff`)
-- **Problema:** La regla `react-hooks/set-state-in-effect` detecta llamadas directas a `setState()` en el cuerpo síncrono del `useEffect`.
-- **Solución:** Ajustar la inicialización del listener de media query o desactivar la regla para componentes UI de terceros en `eslint.config.mjs`.
-
-### 🟡 C. Consistencia de Dominios y URLs
-- En `public/preciosaldia-intro.html`, `sitemap.xml` y `robots.txt`, validar que los enlaces canónicos y los botones de llamada a la acción (CTA) apunten al dominio de producción definitivo (`preciosaldiaoficial.vercel.app` vs `preciosaldia.vercel.app`).
+| Dimensión | Antes (2026-12-17 inicio) | Después (aplicado hoy) |
+|---|---|---|
+| **Seguridad del servidor (`/api/*`)** | `/api/price` abierto sin clave obligatoria + bug que sobrescribía el precio desde `localStorage`; `/api/chat` con CORS `*` sin límites ni prompt en servidor; `/api/image-proxy` sin filtro contra direcciones internas (SSRF) | `src/lib/apiSecurity.ts` con CORS por origen permitido + límite de peticiones (rate limit); `ADMIN_PRICE_SECRET` obligatorio en `/api/price`; prompt `v2.3.57` fijado en servidor en `/api/chat`; filtro anti-SSRF + límite 5 MB + validación `image/*` en `/api/image-proxy`; firma de Ruleta en servidor (`/api/roulette`) |
+| **Oferta y marca (`v2.3.57`)** | Decía `+1.140 fotos`, faltaba lema oficial, omitía foto de factura IA, alertas push, Conteo Ciego y ayuda fiscal opcional | Alineada a `v2.3.57`: lema *"Actualizado donde vayas"*, **1.266 fotos venezolanas + Farmatodo/Locatel/InstaMarket/TuttoFarma**, carga por **foto de factura IA**, alertas reales en celular con la app cerrada, **Conteo Ciego**, ayuda fiscal opcional (IGTF 3% + Libro de Ventas CSV) y tarjeta de **PC Windows** en `#descargas` |
+| **UX móvil (`360×800`) y errores** | Botón de Ruleta (`z-index: 950`) tapaba el Chat IA (`195`); botones de `32–38px`; chat móvil `100vh` sin `Escape`; error crudo `⚠️ Error 503: Groq...`; modal admin casi invisible en modo claro | Chat (`z-index: 980`, `100dvh`, cierra con `Escape`) despejado sobre Ruleta (`180`); botones `≥ 44px`; error humano con botón directo a WhatsApp; respaldo si cae DolarAPI; modal admin con contraste alto, campo clave, candado `Guardando...` y confirmación al restablecer |
+| **SEO y buscadores IA** | `llms.txt` y `llms-full.txt` tenían otro WhatsApp (`+58 412-4051793`) y versión `v2.3.2`; `sitemap.xml` duplicaba `/` y `/preciosaldia-intro.html` | Un único WhatsApp oficial (`+58 412-4340546`), `llms.txt`/`llms-full.txt` en `v2.3.57` y `sitemap.xml` con única URL canónica `https://sistema.preciosaldia.com/` (`2026-12-17`) |
+| **Peso, dependencias y build** | 68 librerías en `package.json`, 4 errores ESLint, `ignoreBuildErrors: true`, ~5,95 MB de PNGs huérfanos, HTML duplicado en raíz, build en 25.7 s | 4 dependencias reales (`63` librerías eliminadas), **0 errores ESLint**, TypeScript estricto activo, **~5,95 MB de PNGs eliminados**, 1 sola fuente HTML (`public/preciosaldia-intro.html`), `lucide` con `defer`, build en **14.4 s** |
 
 ---
 
-## 🚀 3. Funcionalidades y Servicios Integrados
+## 2. Verificaciones ejecutadas
 
-1. **Pasarela de Asistente IA (`/api/chat`):**
-   - Implementa rotación Round-Robin de múltiples claves `GROQ_KEYS`.
-   - Streaming SSE (`text/event-stream`) con modelo `llama-3.3-70b-versatile` y fallback a claves individuales secundarias.
-   - Cabeceras CORS abiertas (`*`) para permitir consumo tanto desde la web como desde el POS instalado en cliente.
-2. **Gestor Dinámico de Precios (`/api/price`):**
-   - Almacenamiento bidireccional en archivo local `db/price_config.json` y Supabase (`device_pairings`).
-   - Modal secreto de administración en la landing (atajo de teclado / trigger de administración) que actualiza los precios en vivo en Hero, Tablas, FAQ y conversor a tasa BCV.
-3. **Cálculo de Tasa BCV en Tiempo Real:**
-   - Consulta a la API de DolarAPI (`ve.dolarapi.com/v1/dolares/oficial`) con caché en memoria y formateo numérico localizado `es-VE`.
-4. **Proxy y Búsqueda de Imágenes:**
-   - `/api/image-proxy` y `/api/search-image` listos para resolver imágenes de productos y optimizarlas para el catálogo.
+- ✅ **Validación JSON-LD (`ConvertFrom-Json`):** válido (`Organization`, `WebSite`, `SoftwareApplication` v2.3.57).
+- ✅ **Instalación limpia (`bun install`):** 63 paquetes sin uso eliminados.
+- ✅ **ESLint (`bun run lint`):** 0 errores, 0 advertencias.
+- ✅ **Compilación + TypeScript estricto (`bun run build`):** `✓ Compiled successfully in 14.4s` + copia `standalone` exitosa.
+- ⚠️ **No verificado en esta sesión:** prueba visual en navegador real (`localhost:3000` en `1366×768` y `360×800`) y prueba en vivo de `POST /api/price` con la variable `ADMIN_PRICE_SECRET` configurada en el entorno de producción (Vercel / servidor).
+
+---
+
+## 3. Nota importante antes de publicar
+
+Configura en tu panel de publicación (Vercel o `.env` de producción) las dos variables nuevas documentadas en `.env.example`:
+- `ADMIN_PRICE_SECRET` (obligatoria para poder cambiar precios desde el panel secreto `5 clics en logo`).
+- `ROULETTE_SECRET` (opcional pero recomendada para firmar los códigos de días gratis de la Ruleta en el servidor).

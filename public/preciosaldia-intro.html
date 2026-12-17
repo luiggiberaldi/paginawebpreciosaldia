@@ -13,8 +13,8 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Precios al Día · Sistema POS e Inventario Sin Internet para tu Negocio</title>
-  <meta name="description" content="Precios al Día: Sistema Punto de Venta (POS) e inventario offline-first para comercios en Venezuela. Varias cajas por WiFi LAN, tasa BCV automática, USD/Bs/COP y control desde tu celular." />
+  <title>Precios al Día · Actualizado donde vayas — Caja e Inventario para Venezuela</title>
+  <meta name="description" content="Precios al Día: sistema de caja e inventario para comercios en Venezuela. Vende usando solo tu router aunque se caiga el internet, cobra en USD/Bs (BCV)/COP, carga facturas con foto IA y controla tu negocio desde tu celular." />
   <meta name="theme-color" content="#01696f" />
 
   <!-- SEO Técnico y Canonicalization -->
@@ -31,8 +31,8 @@
 
   <!-- Metadatos Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Precios al Día · Sistema POS e Inventario Sin Internet" />
-  <meta property="og:description" content="Vende rápido con o sin internet en USD, Bolívares (BCV) y COP. Red local LAN para varias cajas, presentaciones multinivel, fiados y control desde tu celular." />
+  <meta property="og:title" content="Precios al Día · Actualizado donde vayas" />
+  <meta property="og:description" content="Vende rápido aunque se caiga el internet en USD, Bolívares (BCV) y COP. Varias cajas en PC o Android, carga facturas con foto IA, 1.266 fotos venezolanas y alertas en tu celular." />
   <meta property="og:image" content="https://sistema.preciosaldia.com/logo-pagina.webp" />
   <meta property="og:url" content="https://sistema.preciosaldia.com/" />
   <meta property="og:site_name" content="Precios al Día" />
@@ -40,8 +40,8 @@
 
   <!-- Metadatos Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Precios al Día · Sistema POS e Inventario Sin Internet" />
-  <meta name="twitter:description" content="Punto de venta offline-first en Venezuela. Varias cajas por WiFi LAN, tasa BCV automática, inventario con fotos y supervisión desde tu celular." />
+  <meta name="twitter:title" content="Precios al Día · Actualizado donde vayas" />
+  <meta name="twitter:description" content="Sistema de caja e inventario para Venezuela. Varias cajas por tu router aunque se caiga el internet, tasa BCV automática, foto de facturas con IA y supervisión desde tu celular." />
   <meta name="twitter:image" content="https://sistema.preciosaldia.com/logo-pagina.webp" />
 
   <!-- Datos Estructurados JSON-LD Multi-Entidad (AEO & GEO Schema.org) -->
@@ -53,15 +53,17 @@
         "@type": "Organization",
         "@id": "https://sistema.preciosaldia.com/#organization",
         "name": "Precios al Día",
+        "slogan": "Actualizado donde vayas",
         "url": "https://sistema.preciosaldia.com/",
         "logo": "https://sistema.preciosaldia.com/logo-pagina.webp",
-        "description": "Sistema de punto de venta (POS) e inventario offline-first con red local LAN y modo supervisor para comercios en Venezuela.",
+        "description": "Sistema de caja e inventario sin internet para comercios en Venezuela, con varias cajas en red local, App Android, carga por foto de factura IA y control en vivo desde el celular.",
         "areaServed": {
           "@type": "Country",
           "name": "Venezuela"
         },
         "contactPoint": {
           "@type": "ContactPoint",
+          "telephone": "+58-412-4340546",
           "contactType": "customer support",
           "availableLanguage": ["Spanish"]
         }
@@ -80,10 +82,11 @@
         "@type": "SoftwareApplication",
         "@id": "https://sistema.preciosaldia.com/#software",
         "name": "Precios al Día",
+        "softwareVersion": "2.3.57",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows, Android, Web PWA, iOS",
+        "operatingSystem": "Windows, Android, Web, iOS",
         "inLanguage": "es",
-        "description": "Sistema de punto de venta (POS) e inventario offline-first con red local LAN multicaja, soporte multimoneda (USD/Bs/COP), tasa oficial BCV automática, presentaciones multinivel, Kardex en PDF y Modo Supervisor móvil.",
+        "description": "Sistema de caja e inventario sin internet para comercios en Venezuela: varias cajas por router local, soporte USD/Bs (BCV)/COP, 1.266 fotos venezolanas, carga por foto de factura IA, Conteo Ciego, ayuda fiscal opcional y alertas en vivo al celular.",
         "offers": {
           "@type": "Offer",
           "price": "50.00",
@@ -110,8 +113,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Lucide icons -->
-  <script src="https://unpkg.com/lucide@0.525.0"></script>
+  <!-- Lucide icons (defer para no frenar la primera pantalla en internet lento) -->
+  <script defer src="https://unpkg.com/lucide@0.525.0"></script>
 
   <style>
     /* ============================================================
@@ -380,7 +383,7 @@
     }
     .download-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-4);
     }
     .download-card {
@@ -424,7 +427,7 @@
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
-    @media (max-width: 650px) {
+    @media (max-width: 900px) {
       .download-grid {
         grid-template-columns: 1fr;
       }
@@ -436,37 +439,59 @@
     @media (max-width: 540px) {
       .nav {
         padding: var(--space-2) var(--space-3);
-        gap: var(--space-2);
+        gap: 6px;
       }
       .nav .brand {
         min-width: 0;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
       }
       .nav .brand-logo {
-        height: 38px;
-        max-width: min(145px, 100%);
+        height: 32px;
+        max-width: min(112px, 100%);
       }
       .nav-actions {
         flex: 0 0 auto;
-        gap: 4px;
+        gap: 5px;
       }
+      .sound-toggle,
       .theme-toggle {
-        width: 38px;
-        height: 38px;
-        min-height: 38px;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
       }
-      .theme-toggle svg {
+      .theme-toggle svg,
+      .sound-toggle svg {
         width: 18px;
         height: 18px;
       }
       .nav-cta {
-        width: 38px;
-        height: 38px;
-        min-height: 38px;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
         padding: 0;
         justify-content: center;
         border-radius: 50%;
+        flex-shrink: 0;
       }
       .nav-cta .nav-cta-label { display: none; }
+      .nav-cta.nav-cta-primary-mobile {
+        width: auto;
+        padding: 0 10px;
+        border-radius: var(--radius-full);
+        white-space: nowrap;
+      }
+      .nav-cta.nav-cta-primary-mobile .nav-cta-label {
+        display: inline;
+        font-size: 0.76rem;
+      }
+      .nav-downloads {
+        display: none;
+      }
     }
 
     /* ============================================================
@@ -2359,7 +2384,7 @@
     .chat-overlay {
       position: fixed;
       inset: 0;
-      z-index: 190;
+      z-index: 970;
       background: oklch(0 0 0 / 0.3);
       opacity: 0;
       pointer-events: none;
@@ -2371,9 +2396,9 @@
       position: fixed;
       bottom: calc(60px + var(--space-6) + var(--space-4));
       right: var(--space-6);
-      z-index: 195;
+      z-index: 980;
       width: min(420px, calc(100vw - var(--space-8)));
-      height: min(580px, calc(100vh - 140px));
+      height: min(580px, calc(100dvh - 140px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
@@ -2439,7 +2464,7 @@
       gap: var(--space-1);
     }
     .chat-panel-header-actions button {
-      width: 32px; height: 32px;
+      width: 44px; height: 44px;
       display: grid; place-items: center;
       border-radius: var(--radius-full);
       border: none;
@@ -2705,8 +2730,12 @@
       }
       .smart-dock-trigger {
         height: 48px;
-        padding: 0 var(--space-4) 0 var(--space-3);
+        padding: 0 14px;
+        gap: 8px;
         font-size: 0.82rem;
+      }
+      .smart-dock-badge {
+        display: none;
       }
       .smart-dock-menu {
         right: 0;
@@ -2718,7 +2747,7 @@
         right: 12px;
         bottom: 74px;
         width: auto;
-        height: min(520px, calc(100vh - 100px));
+        height: min(540px, calc(100dvh - 96px));
         border-radius: var(--radius-lg);
       }
 
@@ -2775,6 +2804,68 @@
       }
     }
 
+    .demo-video-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(8, 16, 18, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .demo-video-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .demo-video-card {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .demo-video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 10px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-video-bar span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .demo-video-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .demo-video-card video {
+      display: block;
+      width: 100%;
+      max-height: 78dvh;
+      background: #0a1415;
+    }
+
     /* Modal Secret Admin Styles */
     .secret-modal-backdrop {
       position: fixed;
@@ -2795,13 +2886,14 @@
       pointer-events: auto;
     }
     .secret-modal-card {
-      width: 90%;
-      max-width: 420px;
-      background: var(--surface, #1e293b);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 92%;
+      max-width: 430px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md, 16px);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      overflow-y: auto;
       transform: scale(0.92);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -2813,8 +2905,11 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
     .secret-modal-badge {
       font-size: 10px;
@@ -2827,14 +2922,20 @@
     }
     .secret-modal-close {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-full);
       color: var(--text-muted);
       font-size: 24px;
       cursor: pointer;
       line-height: 1;
-      padding: 0 4px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
     }
     .secret-modal-close:hover {
+      background: var(--surface);
+      border-color: var(--border);
       color: var(--text-heading);
     }
     .secret-modal-body {
@@ -3145,7 +3246,7 @@
       position: fixed;
       left: 18px;
       bottom: 20px;
-      z-index: 950;
+      z-index: 180;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -3208,8 +3309,8 @@
       }
       .sound-toggle,
       .theme-toggle {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
       }
     }
 
@@ -3255,10 +3356,10 @@
     }
     .wheel-close-btn {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 38px;
-      height: 38px;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -3513,23 +3614,6 @@
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-  <!-- ============ INTRO ANIMADO TIPO APP (1.3s · SALTABLE) ============ -->
-  <div class="pad-splash" id="padSplash" role="status" aria-label="Cargando Precios al Día" title="Toca o presiona Esc para saltar">
-    <svg class="pad-splash-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M22 14 H62 C92 14 106 34 106 60 C106 86 92 106 62 106 H22 Z" fill="var(--primary)" />
-      <circle cx="60" cy="60" r="35" fill="var(--bg)" />
-      <rect class="pad-splash-bar b1" x="40" y="64" width="9" height="24" rx="2" fill="var(--primary)" />
-      <rect class="pad-splash-bar b2" x="54" y="50" width="9" height="38" rx="2" fill="var(--primary)" />
-      <g class="pad-splash-bar b3">
-        <rect x="68" y="42" width="9" height="46" rx="2" fill="var(--primary)" />
-        <polygon points="72.5,27 62,44 83,44" fill="var(--primary)" />
-      </g>
-    </svg>
-    <p class="pad-splash-title">PRECIOS AL DÍA</p>
-    <p class="pad-splash-sub">Actualizado donde vayas</p>
-    <span class="pad-splash-hint">Toca o presiona Esc para saltar</span>
-  </div>
-
   <!-- Icono WhatsApp compartido (T-14) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="icon-wa" viewBox="0 0 24 24">
@@ -3545,10 +3629,6 @@
         <img class="brand-logo logo-dark" src="logodark.webp" alt="Precios al Día" width="267" height="58" />
       </a>
       <div class="nav-actions">
-        <a class="nav-cta nav-downloads" href="#descargas" aria-label="Descargas">
-          <i data-lucide="download" aria-hidden="true"></i>
-          <span class="nav-cta-label">Descargas</span>
-        </a>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Silenciar sonidos de caja" title="Sonido de caja">
           <i class="icon-sound-on" data-lucide="volume-2" aria-hidden="true"></i>
           <i class="icon-sound-off" data-lucide="volume-x" aria-hidden="true"></i>
@@ -3565,7 +3645,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px" aria-hidden="true"><use href="#icon-wa"></use></svg>
           <span class="nav-cta-label">WhatsApp</span>
         </a>
-        <button class="nav-cta" type="button" data-open-wheel aria-label="Girar ruleta para ganar días gratis">
+        <button class="nav-cta nav-cta-primary-mobile" type="button" data-open-wheel aria-label="Girar ruleta para ganar días gratis">
           <i data-lucide="gift" aria-hidden="true"></i>
           <span class="nav-cta-label">Probar Gratis</span>
         </button>
@@ -3580,7 +3660,7 @@
         <div class="hero-content reveal">
           <div class="hero-eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            <span>Abastos · Bodegas · Minimarkets</span>
+            <span>Actualizado donde vayas</span>
             <span class="eyebrow-sep">•</span>
             <span>Pago Único <strong data-price-dollar>$50</strong></span>
           </div>
@@ -3623,7 +3703,7 @@
                 <span class="mock-dot red"></span>
                 <span class="mock-dot yellow"></span>
                 <span class="mock-dot green"></span>
-                <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-left: 8px;">Precios al Día · Punto de Venta</span>
+                <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-left: 8px;">Precios al Día · Actualizado donde vayas</span>
               </div>
               <span class="sync-pill"><span class="dot"></span> Funciona sin internet</span>
             </div>
@@ -3688,13 +3768,13 @@
           <article class="pillar-card reveal">
             <div class="what-icon"><i data-lucide="monitor-smartphone" aria-hidden="true"></i></div>
             <h3>¿Sales del local y pierdes el control?</h3>
-            <p>Escanea un código QR con tu celular y revisa ventas, ganancias y cierres en vivo estés donde estés. Protege tu caja con 3 roles claros (Dueño, Encargado y Cajero) con PIN o carnet.</p>
+            <p>Escanea un código QR con tu celular y recibe <strong>alertas reales incluso con la app cerrada</strong> (anulaciones, cierres y agotados), lista inteligente de compras por WhatsApp y <strong>Conteo Ciego</strong> con 9 acciones protegidas por carnet o PIN.</p>
           </article>
 
           <article class="pillar-card reveal">
             <div class="what-icon"><i data-lucide="package-check" aria-hidden="true"></i></div>
-            <h3>¿Descuadres, cuadernos rotos y mercancía que se pierde?</h3>
-            <p>Vende por bulto, paquete, unidad o peso; arma tu catálogo con más de 1.140 fotos listas; lleva fiados, abonos y nómina simple; y audita cada movimiento de inventario en PDF cuando quieras.</p>
+            <h3>¿Horas cargando facturas y mercancía que se pierde?</h3>
+            <p>Saca una <strong>foto a la factura del proveedor (IA)</strong> o sube Excel para cargar tu mercancía en minutos. Vende por bulto, paquete, unidad o peso, usa <strong>1.266 fotos venezolanas listas</strong> (más búsqueda en Farmatodo y Locatel) y audita cada movimiento en PDF.</p>
           </article>
         </div>
       </div>
@@ -3707,10 +3787,16 @@
           <span class="section-eyebrow">Pantallas Reales</span>
           <h2 class="section-title" id="showcase-title">Así de limpio se ve en tu mostrador</h2>
           <p class="section-lead" style="max-width: 54ch; margin-inline: auto;">Toca cualquier pestaña para ver el sistema por dentro. Haz clic en la imagen si quieres ampliarla.</p>
+          <div style="margin-top: var(--space-4);">
+            <button class="btn btn-primary" type="button" id="openDemoVideoBtn">
+              <i data-lucide="play-circle" aria-hidden="true"></i>
+              Ver demo rápida en video (35 seg)
+            </button>
+          </div>
         </div>
 
         <div class="showcase-tabs reveal" role="tablist" aria-label="Pantallas del sistema">
-          <button class="showcase-tab active" data-img="screenshots/pos.webp" data-title="Punto de Venta (Caja)" data-desc="Busca por foto, nombre o código de barras. Totales en dólares y bolívares siempre claros y botón de cobro rápido." type="button" role="tab" aria-selected="true">
+          <button class="showcase-tab active" data-img="screenshots/pos.webp?v=232" data-title="Caja Rápida" data-desc="Busca por foto, nombre o código de barras. Totales en dólares y bolívares siempre claros y botón de cobro rápido." type="button" role="tab" aria-selected="true">
             <i data-lucide="shopping-cart" aria-hidden="true"></i>
             Caja Rápida
           </button>
@@ -3718,15 +3804,15 @@
             <i data-lucide="calculator" aria-hidden="true"></i>
             Vueltos y Cobro
           </button>
-          <button class="showcase-tab" data-img="screenshots/inventory.webp" data-title="Inventario por bulto, unidad y peso" data-desc="Controla bulto, paquete, unidad o peso, historial de movimientos en PDF y más de 1.140 fotos listas sin internet." type="button" role="tab" aria-selected="false">
+          <button class="showcase-tab" data-img="screenshots/inventory.webp" data-title="Inventario, 1.266 Fotos y Facturas por Foto" data-desc="Carga mercancía con foto de factura (IA) o Excel, vende por bulto, paquete, unidad o peso y usa 1.266 fotos venezolanas listas sin internet." type="button" role="tab" aria-selected="false">
             <i data-lucide="package" aria-hidden="true"></i>
             Inventario
           </button>
-          <button class="showcase-tab" data-img="screenshots/dashboard.webp" data-title="Resumen y Modo Supervisor" data-desc="Consulta ventas del día, ganancias, cierres de caja y productos más vendidos desde tu PC o desde tu celular." type="button" role="tab" aria-selected="false">
+          <button class="showcase-tab" data-img="screenshots/dashboard.webp" data-title="Resumen, Compras y Alertas en Celular" data-desc="Consulta ventas del día, lista inteligente de compras por WhatsApp y recibe alertas reales en tu celular aunque tengas la app cerrada." type="button" role="tab" aria-selected="false">
             <i data-lucide="layout-dashboard" aria-hidden="true"></i>
             Resumen del Dueño
           </button>
-          <button class="showcase-tab" data-img="screenshots/login.webp?v=234" data-title="Empleados, PIN y Permisos" data-desc="Cada empleado entra con su perfil, carnet o PIN (incluso sin internet) y solo ve lo que tú le permites." type="button" role="tab" aria-selected="false">
+          <button class="showcase-tab" data-img="screenshots/login.webp?v=234" data-title="Empleados, Conteo Ciego y Permisos" data-desc="Configura 9 acciones clave en Libre, Con Carnet/PIN u Oculto (incluso sin internet) y activa el Conteo Ciego para evitar fugas." type="button" role="tab" aria-selected="false">
             <i data-lucide="shield-check" aria-hidden="true"></i>
             Seguridad y Roles
           </button>
@@ -3776,7 +3862,7 @@
           <article class="simple-step-card reveal">
             <span class="simple-step-num">2</span>
             <h3>Te ayudamos a instalarlo</h3>
-            <p>Te ayudamos por WhatsApp a instalar la Caja Principal en tu PC Windows. Si vas a usar un celular o tablet, <a class="download-setup-link" href="#descargas">elige qué instalar</a>.</p>
+            <p>Te acompañamos por WhatsApp en 5 minutos para dejar lista tu Caja Principal en PC Windows y enlazar tu celular o cajas Android adicionales.</p>
           </article>
           <article class="simple-step-card reveal">
             <span class="simple-step-num">3</span>
@@ -3793,54 +3879,6 @@
         </div>
       </div>
     </section>
-
-    <section id="descargas" class="section-pad" aria-labelledby="downloads-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="downloads-title">¿Qué vas a hacer en este equipo?</h2>
-        </div>
-        <div class="download-grid">
-          <article class="download-card" aria-labelledby="supervisor-download-title">
-            <p class="download-platform">iPhone y Android</p>
-            <h3 id="supervisor-download-title">Quiero supervisar mi negocio</h3>
-            <p>Revisa ventas, cierres de caja e inventario desde tu celular.</p>
-            <a class="btn btn-primary" href="https://app.preciosaldia.com/?supervisor=cloud&amp;install=1">
-              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-              Abrir Supervisor
-            </a>
-            <p class="download-help">Si es tu primera vez, escanea el QR de Supervisor que se genera en la Caja Principal.</p>
-          </article>
-
-          <article class="download-card" aria-labelledby="android-download-title">
-            <p class="download-platform">Solo Android</p>
-            <h3 id="android-download-title">Voy a usar este equipo como caja</h3>
-            <p>Cobra, escanea productos y envía tickets a imprimir desde un teléfono o una tablet.</p>
-            <a class="btn btn-ghost" id="android-download" href="https://github.com/luiggiberaldi/precios-al-dia-lan/releases/download/v2.3.57/Precios-al-Dia-v2.3.57.apk">
-              <i data-lucide="download" aria-hidden="true"></i>
-              Descargar Caja para Android
-            </a>
-            <p class="download-help" id="android-download-help">Instala la app, conéctate al Wi-Fi del negocio y vincúlala con tu Caja Principal.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <script>
-      (() => {
-        const download = document.getElementById('android-download');
-        const help = document.getElementById('android-download-help');
-        const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
-          || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-        if (isAppleMobile) {
-          download.hidden = true;
-          help.textContent = 'Para usar Caja, abre esta página en el teléfono o tablet Android del negocio.';
-        } else if (!download.getAttribute('href')) {
-          download.hidden = true;
-          help.textContent = 'Descarga temporalmente no disponible. Escríbenos por WhatsApp desde el encabezado.';
-        }
-      })();
-    </script>
 
     <!-- ============ BLOQUE 5: PRECIO TRANSPARENTE Y GARANTÍA REAL ============ -->
     <section id="precios" class="section-pad animate-in fade-in" aria-labelledby="pricing-title" style="background: var(--surface-2); border-block: 1px solid var(--border);">
@@ -3871,22 +3909,22 @@
               <div class="pricing-benefit-item">
                 <i data-lucide="check-circle-2" aria-hidden="true"></i>
                 <div class="pricing-benefit-text">
-                  <h4>Vigila tu negocio desde tu celular</h4>
-                  <p>Escanea un código QR con tu teléfono y mira ventas, ganancias, cierres e inventario en tiempo real estés donde estés.</p>
+                  <h4>Vigila tu negocio y recibe alertas en tu celular</h4>
+                  <p>Escanea un código QR con tu teléfono para ver ventas, usar la lista inteligente de compras y recibir alertas reales incluso con la app cerrada.</p>
                 </div>
               </div>
               <div class="pricing-benefit-item">
                 <i data-lucide="check-circle-2" aria-hidden="true"></i>
                 <div class="pricing-benefit-text">
-                  <h4>Vende por bulto, paquete, unidad o peso y audita en PDF</h4>
-                  <p>USD, Bs (tasa BCV automática) y COP; +1.140 fotos listas; control de fiados, nómina simple y reporte de movimientos en PDF.</p>
+                  <h4>Carga facturas con foto (IA), 1.266 fotos y Conteo Ciego</h4>
+                  <p>USD, Bs (tasa BCV automática) y COP; 1.266 fotos venezolanas listas sin internet + búsqueda en Farmatodo y Locatel; fiados, nómina simple, ayuda fiscal opcional (IGTF 3% y Libro de Ventas) y auditoría en PDF.</p>
                 </div>
               </div>
               <div class="pricing-benefit-item">
                 <i data-lucide="check-circle-2" aria-hidden="true"></i>
                 <div class="pricing-benefit-text">
-                  <h4>Respaldos automáticos y soporte humano por WhatsApp</h4>
-                  <p>Respaldos automáticos en tu equipo y en internet (por si se daña tu PC o teléfono), más atención directa con personas reales cuando necesites ayuda.</p>
+                  <h4>Respaldos automáticos cada 30 min y soporte humano</h4>
+                  <p>Copia automática en tu equipo cada 30 min + respaldo diario automático en internet y traspaso seguro entre equipos con código temporal de 24 horas.</p>
                 </div>
               </div>
             </div>
@@ -3905,7 +3943,7 @@
             <span style="display:block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">¿Necesitas cajas adicionales conectadas a tu mismo router? Se cotizan aparte.</span>
             <div class="price-bs" id="priceBsContainer" style="font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: var(--space-2) 0; text-align: center; display: none;">
               o <span id="priceBsAmount">...</span> Bs.
-              <div style="font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px;">
+              <div id="bcvRateNote" style="font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px;">
                 Tasa oficial BCV de hoy: <span id="bcvRateValue">...</span> Bs/$
               </div>
             </div>
@@ -3999,7 +4037,7 @@
             </button>
             <div class="faq-a" id="faq-a-4" role="region">
               <div class="faq-a-inner">
-                La Caja Principal se instala en una PC Windows. En <a class="download-setup-link" href="#descargas">Descargas</a> encontrarás Supervisor para iPhone y Android, y Caja para Android para vender desde otro equipo conectado al Wi-Fi del negocio.
+                La Caja Principal se instala en una PC Windows. Además, puedes ver tu negocio desde iPhone o Android (Supervisor por código QR) y conectar teléfonos o tablets Android como cajas adicionales usando solo el router del local (aunque se caiga el internet). Al escribirnos por WhatsApp te pasamos los instaladores oficiales y te guiamos paso a paso.
               </div>
             </div>
           </div>
@@ -4023,7 +4061,7 @@
             </button>
             <div class="faq-a" id="faq-a-6" role="region">
               <div class="faq-a-inner">
-                No. Precios al Día es un software de control interno de caja, inventario y comprobantes no fiscales. Está diseñado para que vendas rápido y lleves tus cuentas claras junto a tu facturación fiscal habitual.
+                No sustituye una máquina fiscal homologada por el SENIAT, pero <strong>sí te facilita el trabajo con tu contador</strong>: incluye opciones activables de <strong>IGTF (3%)</strong> en divisas, registro de C.I./RIF, Domicilio Fiscal y exportación del <strong>Libro de Ventas en Excel (CSV)</strong>.
               </div>
             </div>
           </div>
@@ -4071,7 +4109,7 @@
             <img class="brand-logo logo-light" src="logo-pagina.webp" alt="Precios al Día" width="267" height="58" loading="lazy" />
             <img class="brand-logo logo-dark" src="logodark.webp" alt="Precios al Día" width="267" height="58" loading="lazy" />
           </span>
-          <span class="footer-copy">© 2026 Precios al Día. Todos los derechos reservados.</span>
+          <span class="footer-copy">© 2026 Precios al Día · Actualizado donde vayas. Todos los derechos reservados.</span>
         </div>
         <nav class="footer-links" aria-label="Enlaces del pie de página">
           <a href="https://wa.me/584124340546?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Precios%20al%20D%C3%ADa" target="_blank" rel="noopener noreferrer">
@@ -4134,10 +4172,10 @@
   <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistente IA" aria-hidden="true">
     <div class="chat-panel-header">
       <div class="chat-panel-header-left">
-        <div class="chat-panel-avatar"><img src="bot-avatar.png" alt="Bot Avatar" /></div>
+        <div class="chat-panel-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div>
         <div>
-          <h3>Asistente IA</h3>
-          <span class="status"><span class="status-dot"></span> Conexión segura · IA</span>
+          <h3>Asistente Precios al Día</h3>
+          <span class="status"><span class="status-dot"></span> Respuesta al instante</span>
         </div>
       </div>
       <div class="chat-panel-header-actions">
@@ -4150,22 +4188,22 @@
       </div>
     </div>
     <div class="chat-suggestions" id="chatSuggestions">
-      <button data-prompt="¿Cómo hago una venta en el POS?">Venta POS</button>
-      <button data-prompt="¿Cómo funciona el modo offline?">Modo offline</button>
-      <button data-prompt="¿Cómo agrego un producto al inventario?">Agregar producto</button>
-      <button data-prompt="¿Qué es el cierre de caja?">Cierre de caja</button>
+      <button data-prompt="¿Cómo se cobra en caja y se calculan vueltos en dólares y bolívares?">Cómo se cobra</button>
+      <button data-prompt="¿Cómo funciona si se cae el internet en el local?">Sin internet</button>
+      <button data-prompt="¿Cómo cargo mercancía con foto de factura o Excel?">Foto de factura</button>
+      <button data-prompt="¿Cómo veo las ventas y alertas desde mi celular?">Ver en celular</button>
     </div>
     <div class="chat-panel-msgs" id="chatMsgs">
       <div class="cmsg assistant">
-        <div class="cmsg-avatar"><img src="bot-avatar.png" alt="Bot Avatar" /></div>
+        <div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div>
         <div class="cmsg-bubble">
           <strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />
-          Pregúntame sobre POS, inventario, usuarios, cierres y más.
+          Pregúntame cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.
         </div>
       </div>
     </div>
     <div class="ctyping" id="chatTyping">
-      <div class="cmsg-avatar"><img src="bot-avatar.png" alt="Bot Avatar" /></div>
+      <div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div>
       <div class="cmsg-bubble">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
@@ -4313,160 +4351,6 @@
         });
       }
 
-      /* ---------- Stepper Optimizado UI/UX ---------- */
-      var TOTAL_STEPS = 6;
-      var currentStep = 0;
-      var stepBtns = document.querySelectorAll(".step-btn");
-      var panels = document.querySelectorAll(".step-panel");
-      var progressLine = document.getElementById("stepperProgress");
-      var progressText = document.getElementById("stepperProgressText");
-      var prevBtn = document.getElementById("prevBtn");
-      var nextBtn = document.getElementById("nextBtn");
-      var prevMiniBtns = document.querySelectorAll(".prev-mini");
-      var nextMiniBtns = document.querySelectorAll(".next-mini");
-      var counterBadges = document.querySelectorAll(".step-counter-badge");
-
-      function updateStepper() {
-        // Botones de círculo en barra superior
-        stepBtns.forEach(function (btn, i) {
-          btn.classList.remove("active", "done");
-          btn.setAttribute("aria-selected", "false");
-          if (i < currentStep) btn.classList.add("done");
-          if (i === currentStep) {
-            btn.classList.add("active");
-            btn.setAttribute("aria-selected", "true");
-          }
-        });
-
-        // Paneles de contenido
-        panels.forEach(function (panel, i) {
-          if (i === currentStep) {
-            panel.classList.add("active");
-            panel.removeAttribute("hidden");
-          } else {
-            panel.classList.remove("active");
-            panel.setAttribute("hidden", "");
-          }
-        });
-
-        // Línea de progreso superior
-        var pct = TOTAL_STEPS > 1 ? (currentStep / (TOTAL_STEPS - 1)) * 100 : 0;
-        if (progressLine) progressLine.style.width = pct + "%";
-
-        // Badges y textos de progreso
-        var stepText = "Paso " + (currentStep + 1) + " de " + TOTAL_STEPS;
-        if (progressText) progressText.textContent = stepText;
-        counterBadges.forEach(function (badge) {
-          badge.textContent = stepText;
-        });
-
-        // Estado de botones principales inferiores
-        if (prevBtn) prevBtn.disabled = currentStep === 0;
-        if (nextBtn) {
-          if (currentStep === TOTAL_STEPS - 1) {
-            nextBtn.innerHTML = '<i data-lucide="check" aria-hidden="true"></i> Ver Precios y Comprar';
-          } else {
-            nextBtn.innerHTML = 'Siguiente <i data-lucide="arrow-right" aria-hidden="true"></i>';
-          }
-        }
-
-        // Estado de botones rápidos en encabezado de tarjeta
-        prevMiniBtns.forEach(function (btn) {
-          btn.disabled = currentStep === 0;
-        });
-        nextMiniBtns.forEach(function (btn) {
-          btn.disabled = currentStep === TOTAL_STEPS - 1;
-        });
-
-        renderIcons();
-      }
-
-      function goToStep(i, focusBtn, autoScroll) {
-        currentStep = Math.max(0, Math.min(TOTAL_STEPS - 1, i));
-        updateStepper();
-        if (focusBtn && stepBtns[currentStep]) {
-          stepBtns[currentStep].focus();
-        }
-        if (autoScroll) {
-          var stepperWrap = document.querySelector(".stepper-wrap");
-          if (stepperWrap) {
-            var rect = stepperWrap.getBoundingClientRect();
-            if (rect.top < 60 || rect.top > 250) {
-              stepperWrap.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          }
-        }
-      }
-
-      // Eventos botones superiores
-      stepBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var step = parseInt(btn.getAttribute("data-step"), 10);
-          goToStep(step, false, true);
-        });
-      });
-
-      // Eventos botones rápidos en cabecera
-      prevMiniBtns.forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.preventDefault();
-          goToStep(currentStep - 1, false, true);
-        });
-      });
-      nextMiniBtns.forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.preventDefault();
-          goToStep(currentStep + 1, false, true);
-        });
-      });
-
-      // Eventos botones inferiores
-      if (prevBtn) {
-        prevBtn.addEventListener("click", function () { goToStep(currentStep - 1, false, true); });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          if (currentStep < TOTAL_STEPS - 1) {
-            goToStep(currentStep + 1, false, true);
-          } else {
-            var pricing = document.getElementById("precios");
-            if (pricing) pricing.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      }
-
-      // Navegación con teclado (Flechas Izq/Der dentro del tutorial)
-      var tutorialSection = document.querySelector(".tutorial");
-      if (tutorialSection) {
-        tutorialSection.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowRight") { e.preventDefault(); goToStep(currentStep + 1, false, true); }
-          if (e.key === "ArrowLeft") { e.preventDefault(); goToStep(currentStep - 1, false, true); }
-        });
-      }
-
-      // Soporte táctil / Deslizar (Swipe) en móviles
-      var stepPanelsContainer = document.getElementById("stepPanels");
-      if (stepPanelsContainer) {
-        var touchStartX = 0;
-        var touchEndX = 0;
-        stepPanelsContainer.addEventListener("touchstart", function (e) {
-          touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        stepPanelsContainer.addEventListener("touchend", function (e) {
-          touchEndX = e.changedTouches[0].screenX;
-          var diff = touchStartX - touchEndX;
-          if (Math.abs(diff) > 50) {
-            if (diff > 0 && currentStep < TOTAL_STEPS - 1) {
-              goToStep(currentStep + 1, false, true);
-            } else if (diff < 0 && currentStep > 0) {
-              goToStep(currentStep - 1, false, true);
-            }
-          }
-        }, { passive: true });
-      }
-
-      updateStepper();
-
       /* ---------- FAQ acordeón ---------- */
       var faqItems = document.querySelectorAll(".faq-item");
       faqItems.forEach(function (item) {
@@ -4535,35 +4419,14 @@
       });
 
       /* ================================================================
-         CHATBOT — PROXY SEGURO
+         CHATBOT — PROXY SEGURO (Prompt oficial protegido en servidor)
          ================================================================ */
       var CHAT_API_URL = window.location.protocol === "file:"
         ? "http://localhost:3000/api/chat"
         : "/api/chat";
-      var MAX_HIST = 20;
+      var MAX_HIST = 14;
       var chatHistory = [];
       var chatProcessing = false;
-
-      var CHAT_SYSTEM = [
-        "Eres el asistente amable y claro de \"Precios al Día\", un sistema Punto de Venta (POS) e inventario offline-first para comercios en Venezuela.",
-        "",
-        "## CONOCIMIENTO ACTUAL DEL SISTEMA (v2.3.2)",
-        "- **Funciona sin internet y en Red Local (LAN):** Una PC actúa como Caja Principal y puedes conectar cajas secundarias por el WiFi del local. Si se va internet, las cajas siguen vendiendo e incluso anulando ventas y sincronizan solas al volver la conexión.",
-        "- **Caja Compartida o Gaveta Separada:** El dueño elige en Ajustes si cada caja lleva su propia gaveta o si varias cajas LAN comparten una Gaveta Única.",
-        "- **Multimoneda exacta:** Dinero en USD, Bolívares con tasa oficial BCV automática y Pesos Colombianos (COP). Acepta efectivo, Pago Móvil, Biopago, punto de venta, pagos mixtos y vueltos sugeridos en 1 toque.",
-        "- **Inventario profesional:** Presentaciones multinivel (1, 2 o 3 niveles: bulto, paquete, unidad) y venta por peso (granel); buscador con más de 1.140 fotos locales integradas; Kardex y Movimientos de inventario exportables a PDF.",
-        "- **Clientes y Nómina simple:** Fiados, abonos, saldo a favor (monedero) y control simple de adelantos/pagos de empleados que cuadran en el cierre diario.",
-        "- **Modo Supervisor móvil:** El dueño instala la web/PWA en su celular escaneando un código QR y ve ventas, cierres e inventario en tiempo real.",
-        "- **Seguridad y Respaldos:** Perfiles con carnet o PIN (funciona offline), paquetes de rol configurables, y respaldos diarios locales y en la nube.",
-        "- **Precio y Ruleta de Días Gratis:** Pago único vitalicio (sin mensualidades) para 1 Caja Principal + Modo Supervisor en tu celular (cajas adicionales por WiFi LAN se cotizan aparte), pagadero en USD o Bolívares a tasa BCV. Además, los visitantes tienen 1 tirada gratis en la Ruleta de Precios al Día para ganar 5, 7, 10 o 14 días de prueba completa antes de pagar, que se canjean con su código único por WhatsApp.",
-        "- **Control interno (SENIAT):** Es un software de control operativo interno y comprobantes no fiscales; no sustituye a la máquina fiscal del SENIAT.",
-        "- **Soporte y contacto:** WhatsApp directo al +58 412-4340546 (soporte secundario: +58 412-4051793).",
-        "",
-        "## REGLAS DE CONDUCTA",
-        "- Responde en español sencillo, cálido y directo, sin tecnicismos.",
-        "- Usa \"tú\" y mantén respuestas cortas y prácticas.",
-        "- Si el cliente quiere activar días gratis o comprar, invítalo a girar la ruleta o escribir por WhatsApp."
-      ].join("\n");
 
       // DOM
       var overlay = document.getElementById("chatOverlay");
@@ -4817,44 +4680,6 @@
           priceObserver.observe(pricingSec);
         }
 
-        // Splash Intro (1.35s, solo 1 vez por sesión, saltable con clic o Esc)
-        var splashEl = document.getElementById("padSplash");
-        if (splashEl) {
-          var alreadySeen = false;
-          try { alreadySeen = window.sessionStorage.getItem(SPLASH_KEY) === "1"; } catch (e) {}
-          if (alreadySeen && window.location.hash !== "#intro") {
-            splashEl.style.display = "none";
-          } else {
-            // Intentar reproducir el logo sonoro si el navegador ya permite audio
-            if (!isMuted) {
-              var ctxTry = ensureCtx();
-              if (ctxTry && ctxTry.state === "running") {
-                window.PadSound.playIntro();
-              }
-            }
-            var hidden = false;
-            function hideSplash(withSound) {
-              if (hidden) return;
-              hidden = true;
-              try { window.sessionStorage.setItem(SPLASH_KEY, "1"); } catch (e) {}
-              if (withSound) {
-                unlocked = true;
-                preloadAll();
-                window.PadSound.playIntro();
-              }
-              splashEl.classList.add("is-hidden");
-              setTimeout(function () { splashEl.style.display = "none"; }, 420);
-            }
-            splashEl.addEventListener("click", function () { hideSplash(true); });
-            document.addEventListener("keydown", function onSplashEsc(e) {
-              if (e.key === "Escape" && !hidden) {
-                hideSplash(true);
-                document.removeEventListener("keydown", onSplashEsc);
-              }
-            });
-            setTimeout(function () { hideSplash(false); }, 1350);
-          }
-        }
       })();
 
       /* ---------- Ruleta Elegante de Precios al Día (5, 7, 10 y 14 días gratis) ---------- */
@@ -4898,24 +4723,19 @@
           try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
         }
 
-        function computePromoChecksum(days, nonce2) {
+        function generateFallbackCode(days) {
           var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var input = "PAD-RLT-2026-VE#9X:" + Number(days) + ":" + String(nonce2 || "").toUpperCase();
-          var h = 2166136261;
-          for (var i = 0; i < input.length; i++) {
-            h ^= input.charCodeAt(i);
-            h = Math.imul(h, 16777619) >>> 0;
+          var rand = "";
+          for (var i = 0; i < 4; i++) {
+            rand += chars.charAt(Math.floor(Math.random() * chars.length));
           }
-          return chars.charAt(h & 31) + chars.charAt((h >>> 5) & 31);
+          return "PAD-" + days + "D-" + rand;
         }
 
-        function generateCode(days) {
-          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          var nonce = "";
-          for (var i = 0; i < 2; i++) {
-            nonce += chars.charAt(Math.floor(Math.random() * chars.length));
-          }
-          return "PAD-" + days + "D-" + nonce + computePromoChecksum(days, nonce);
+        function findSegmentForDays(days) {
+          var matches = SEGMENTS.filter(function (s) { return s.days === days; });
+          if (matches.length > 0) return matches[Math.floor(Math.random() * matches.length)];
+          return pickWeightedSegment();
         }
 
         function pickWeightedSegment() {
@@ -4989,66 +4809,103 @@
           spinBtn.disabled = true;
           spinBtn.textContent = "Girando...";
 
-          var picked = pickWeightedSegment();
-          var targetCenter = picked.index * 45 + 22.5;
-          var spins = 5 * 360;
-          var jitter = (Math.random() * 14) - 7;
-          var finalDeg = spins + (360 - targetCenter) + jitter;
+          var serverPromise = (window.location.protocol !== "file:"
+            ? fetch("/api/roulette", { method: "POST", headers: { "Content-Type": "application/json" } })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; })
+            : Promise.resolve(null));
 
-          if (window.PadSound) {
-            window.PadSound.playCashClick();
-          }
+          serverPromise.then(function (serverData) {
+            var picked = (serverData && serverData.days)
+              ? findSegmentForDays(Number(serverData.days))
+              : pickWeightedSegment();
+            var finalDays = (serverData && serverData.days) ? Number(serverData.days) : picked.days;
+            var finalCode = (serverData && serverData.code) ? String(serverData.code) : generateFallbackCode(finalDays);
 
-          rotor.style.transform = "rotate(" + finalDeg + "deg)";
+            var targetCenter = picked.index * 45 + 22.5;
+            var spins = 5 * 360;
+            var jitter = (Math.random() * 14) - 7;
+            var finalDeg = spins + (360 - targetCenter) + jitter;
 
-          // Sincronización exacta: dispara wheel-peg.wav cada vez que un gajo (45°) cruza la aguja real
-          var lastSegmentIdx = -1;
-          var startTs = performance.now();
-          function trackWheelAngle(now) {
-            if (!isSpinning) return;
-            try {
-              var st = window.getComputedStyle(rotor).transform;
-              if (st && st !== "none") {
-                var vals = st.split("(")[1].split(")")[0].split(",");
-                var a = parseFloat(vals[0]);
-                var b = parseFloat(vals[1]);
-                var deg = Math.atan2(b, a) * (180 / Math.PI);
-                if (deg < 0) deg += 360;
-                var segIdx = Math.floor(deg / 45);
-                if (segIdx !== lastSegmentIdx) {
-                  if (lastSegmentIdx !== -1 && window.PadSound) {
-                    window.PadSound.playWheelTick();
+            if (window.PadSound) {
+              window.PadSound.playCashClick();
+            }
+
+            rotor.style.transform = "rotate(" + finalDeg + "deg)";
+
+            // Sincronización exacta: dispara wheel-peg.wav cada vez que un gajo (45°) cruza la aguja real
+            var lastSegmentIdx = -1;
+            var startTs = performance.now();
+            function trackWheelAngle(now) {
+              if (!isSpinning) return;
+              try {
+                var st = window.getComputedStyle(rotor).transform;
+                if (st && st !== "none") {
+                  var vals = st.split("(")[1].split(")")[0].split(",");
+                  var a = parseFloat(vals[0]);
+                  var b = parseFloat(vals[1]);
+                  var deg = Math.atan2(b, a) * (180 / Math.PI);
+                  if (deg < 0) deg += 360;
+                  var segIdx = Math.floor(deg / 45);
+                  if (segIdx !== lastSegmentIdx) {
+                    if (lastSegmentIdx !== -1 && window.PadSound) {
+                      window.PadSound.playWheelTick();
+                    }
+                    lastSegmentIdx = segIdx;
                   }
-                  lastSegmentIdx = segIdx;
                 }
+              } catch (e) {}
+              if (now - startTs < 4250) {
+                window.requestAnimationFrame(trackWheelAngle);
               }
-            } catch (e) {}
-            if (now - startTs < 4250) {
-              window.requestAnimationFrame(trackWheelAngle);
             }
-          }
-          window.requestAnimationFrame(trackWheelAngle);
+            window.requestAnimationFrame(trackWheelAngle);
 
-          setTimeout(function () {
-            var code = generateCode(picked.days);
-            saveState({ days: picked.days, code: code, wonAt: Date.now() });
-            showWonState(picked.days, code);
-            if (window.PadSound) window.PadSound.playCashRegister();
-            isSpinning = false;
-            if (typeof gtag === "function") {
-              gtag("event", "ruleta_premio_ganado", { event_category: "engagement", value: picked.days });
-            }
-          }, 4300);
+            setTimeout(function () {
+              saveState({ days: finalDays, code: finalCode, wonAt: Date.now() });
+              showWonState(finalDays, finalCode);
+              if (window.PadSound) window.PadSound.playCashRegister();
+              isSpinning = false;
+              if (typeof gtag === "function") {
+                gtag("event", "ruleta_premio_ganado", { event_category: "engagement", value: finalDays });
+              }
+            }, 4300);
+          });
         });
 
         if (copyBtn && codeText) {
           copyBtn.addEventListener("click", function () {
             var code = codeText.textContent || "";
+            function markCopied() {
+              copyBtn.textContent = "¡Copiado!";
+              setTimeout(function () { copyBtn.textContent = "Copiar"; }, 2000);
+            }
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(code).then(function () {
-                copyBtn.textContent = "¡Copiado!";
-                setTimeout(function () { copyBtn.textContent = "Copiar"; }, 2000);
+              navigator.clipboard.writeText(code).then(markCopied).catch(function () {
+                try {
+                  var ta = document.createElement("textarea");
+                  ta.value = code;
+                  ta.style.position = "fixed";
+                  ta.style.opacity = "0";
+                  document.body.appendChild(ta);
+                  ta.select();
+                  document.execCommand("copy");
+                  document.body.removeChild(ta);
+                  markCopied();
+                } catch (e) {}
               });
+            } else {
+              try {
+                var ta2 = document.createElement("textarea");
+                ta2.value = code;
+                ta2.style.position = "fixed";
+                ta2.style.opacity = "0";
+                document.body.appendChild(ta2);
+                ta2.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta2);
+                markCopied();
+              } catch (e) {}
             }
           });
         }
@@ -5068,7 +4925,7 @@
         if (initialState && initialState.days && initialState.code) {
           if (fabLabel) fabLabel.textContent = "Tu premio: " + initialState.days + " días gratis";
         } else {
-          // Apertura automática suave a los 9 segundos solo si no la cerró ni giró en los últimos 14 días
+          // Apertura automática suave a los 28 segundos (sin interrumpir la lectura inicial) solo si no la cerró ni giró en los últimos 14 días
           var fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
           var recentlyDismissed = initialState && initialState.dismissedAt && (Date.now() - initialState.dismissedAt < fourteenDaysMs);
           if (!recentlyDismissed) {
@@ -5080,7 +4937,7 @@
               if (!chatOpenNow && !lightboxOpenNow && !modal.classList.contains("is-open")) {
                 openWheel();
               }
-            }, 9000);
+            }, 28000);
           }
         }
       })();
@@ -5139,7 +4996,7 @@
       }
 
       function chatBuildHistory(text) {
-        var msgs = [{ role: "system", content: CHAT_SYSTEM }];
+        var msgs = [];
         var recent = chatHistory.slice(-10);
         for (var i = 0; i < recent.length; i++) {
           msgs.push(recent[i]);
@@ -5161,8 +5018,12 @@
         });
 
         if (!resp.ok) {
-          var errText = await resp.text();
-          throw new Error("Error " + resp.status + ": " + errText);
+          var friendly = "Ahora mismo el asistente está ocupado.";
+          try {
+            var errJson = await resp.json();
+            if (errJson && errJson.error) friendly = errJson.error;
+          } catch (_) {}
+          throw new Error(friendly);
         }
 
         var reader = resp.body.getReader();
@@ -5173,7 +5034,7 @@
         d.className = "cmsg assistant";
         var a = document.createElement("div");
         a.className = "cmsg-avatar";
-        a.innerHTML = '<img src="/bot-avatar.png" alt="Bot Avatar" />';
+        a.innerHTML = '<img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" />';
         var b = document.createElement("div");
         b.className = "cmsg-bubble";
         d.appendChild(a); d.appendChild(b);
@@ -5226,7 +5087,12 @@
           await chatSendGroq(text);
         } catch (err) {
           chatSetTyping(false);
-          chatAddMsg("assistant", "⚠️ Error: " + chatEscape(err.message), true);
+          var waHelpHtml =
+            '<p style="margin:0 0 8px;">' + chatEscape(err.message || "No pudimos conectar con el asistente en este momento.") + '</p>' +
+            '<a href="https://wa.me/584124340546?text=Hola%2C%20tengo%20una%20duda%20sobre%20Precios%20al%20D%C3%ADa" target="_blank" rel="noopener noreferrer" ' +
+            'style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:12px;text-decoration:none;">' +
+            'Escribir directo por WhatsApp</a>';
+          chatAddMsg("assistant", waHelpHtml, true);
         } finally {
           chatSetTyping(false);
           chatProcessing = false;
@@ -5270,22 +5136,40 @@
         msgs.innerHTML = "";
         var w = document.createElement("div");
         w.className = "cmsg assistant";
-        w.innerHTML = '<div class="cmsg-avatar"><img src="bot-avatar.png" alt="Bot Avatar" /></div><div class="cmsg-bubble"><strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />Pregúntame sobre POS, inventario, usuarios, cierres y m&aacute;s.</div>';
+        w.innerHTML = '<div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div><div class="cmsg-bubble"><strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />Pregúntame cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.</div>';
         msgs.appendChild(w);
         renderIcons();
         suggestions.style.display = "flex";
       });
 
-      // Keyboard shortcut: Ctrl+Shift+K to open
+      // Keyboard shortcuts: Ctrl+Shift+K to toggle, Escape to close
       document.addEventListener("keydown", function (e) {
         if (e.ctrlKey && e.shiftKey && e.key === "K") {
           e.preventDefault();
           if (panel.classList.contains("is-visible")) chatClose();
           else chatOpen();
+        } else if (e.key === "Escape" && panel.classList.contains("is-visible")) {
+          chatClose();
         }
       });
     })();
   </script>
+
+  <!-- ============ MODAL VIDEO DEMO (35 SEG · CARGA BAJO DEMANDA) ============ -->
+  <div id="demoVideoModal" class="demo-video-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video demo de Precios al Día">
+    <div class="demo-video-card">
+      <div class="demo-video-bar">
+        <span>Precios al Día en 35 segundos · Actualizado donde vayas</span>
+        <button type="button" id="demoVideoCloseBtn" class="demo-video-close" aria-label="Cerrar video">
+          <i data-lucide="x" style="width:18px;height:18px;" aria-hidden="true"></i>
+        </button>
+      </div>
+      <video id="demoVideoPlayer" controls playsinline preload="none" poster="demo-poster.webp">
+        <source src="demo-precios-al-dia.mp4" type="video/mp4" />
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+  </div>
 
   <!-- ============ MODAL EXPANDIR IMAGEN (LIGHTBOX) ============ -->
   <div id="imageLightboxModal" class="lightbox-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visualizador de imagen ampliada">
@@ -5296,7 +5180,7 @@
       <div class="lightbox-img-wrapper">
         <img id="lightboxImg" class="lightbox-img" src="" alt="Captura ampliada" />
       </div>
-      <div id="lightboxCaption" class="lightbox-caption">Precios al Día POS</div>
+      <div id="lightboxCaption" class="lightbox-caption">Precios al Día · Vista Real</div>
     </div>
   </div>
 
@@ -5314,32 +5198,37 @@
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
           Este menú secreto permite cambiar el precio de la licencia y su precio de comparación (tachado) en tiempo real en toda la página (Hero, Tarjeta, FAQ y cálculo Tasa BCV).
         </p>
-        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
+          <label for="secretAdminKeyInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Clave de Administrador (obligatoria):</label>
+          <input type="password" id="secretAdminKeyInput" autocomplete="current-password" placeholder="Ingresa ADMIN_PRICE_SECRET"
+                 style="width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 0.95rem; font-weight: 600; outline: none;" />
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
           <label for="secretPriceInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Nuevo Precio en USD ($):</label>
           <div style="position: relative; display: flex; align-items: center;">
             <span style="position: absolute; left: 12px; font-weight: 700; color: var(--primary);">$</span>
-            <input type="number" id="secretPriceInput" min="1" max="9999" step="1" placeholder="Ej. 70"
-                   style="width: 100%; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.15); background: var(--surface); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
+            <input type="number" id="secretPriceInput" min="1" max="10000" step="1" placeholder="Ej. 50"
+                   style="width: 100%; min-height: 44px; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
           </div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
           <label for="secretComparePriceInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Precio de Comparación (tachado) en USD ($):</label>
           <div style="position: relative; display: flex; align-items: center;">
             <span style="position: absolute; left: 12px; font-weight: 700; color: var(--text-muted);">$</span>
-            <input type="number" id="secretComparePriceInput" min="1" max="99999" step="1" placeholder="Ej. 99"
-                   style="width: 100%; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.15); background: var(--surface); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
+            <input type="number" id="secretComparePriceInput" min="1" max="20000" step="1" placeholder="Ej. 99"
+                   style="width: 100%; min-height: 44px; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
           </div>
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" id="secretPriceSaveBtn" class="btn btn-primary" style="flex: 1; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="secretPriceSaveBtn" class="btn btn-primary" style="flex: 1; min-height: 44px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;">
             Guardar y Aplicar
           </button>
-          <button type="button" id="secretPriceResetBtn" style="padding: 10px 14px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); border-radius: var(--radius-sm); cursor: pointer; transition: background 0.2s;">
+          <button type="button" id="secretPriceResetBtn" style="min-height: 44px; padding: 10px 14px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1.5px solid var(--border-strong); color: var(--text); border-radius: var(--radius-full); cursor: pointer; transition: background 0.2s;">
             Restablecer ($50 / $99)
           </button>
         </div>
-        <div id="secretPriceToast" style="display: none; margin-top: 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: color-mix(in oklch, var(--success) 15%, transparent); border: 1px solid var(--success); color: var(--success); font-size: 12px; font-weight: 600; text-align: center;">
-          ✓ ¡Precio actualizado correctamente!
+        <div id="secretPriceToast" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: color-mix(in oklch, var(--success) 15%, transparent); border: 1px solid var(--success); color: var(--success); font-size: 12px; font-weight: 600; text-align: center;">
+          Precio actualizado correctamente.
         </div>
       </div>
     </div>
@@ -5353,11 +5242,15 @@
         var container = document.getElementById("priceBsContainer");
         var amountSpan = document.getElementById("priceBsAmount");
         var rateSpan = document.getElementById("bcvRateValue");
+        var rateNote = document.getElementById("bcvRateNote");
         if (!container || !amountSpan || !rateSpan) return;
 
         try {
           if (cachedBcvRate <= 0) {
-            var res = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+            var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+            var res = await fetch("https://ve.dolarapi.com/v1/dolares/oficial", controller ? { signal: controller.signal } : undefined);
+            if (timer) clearTimeout(timer);
             if (!res.ok) throw new Error("API response error");
             var data = await res.json();
             cachedBcvRate = parseFloat(data.promedio);
@@ -5368,10 +5261,14 @@
             var rateFormatted = cachedBcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             amountSpan.textContent = totalBs;
             rateSpan.textContent = rateFormatted;
+            if (rateNote) rateNote.style.display = "block";
             container.style.display = "block";
           }
         } catch (err) {
           console.warn("Error fetching BCV rate:", err);
+          amountSpan.textContent = "al cambio BCV del día";
+          if (rateNote) rateNote.style.display = "none";
+          container.style.display = "block";
         }
       }
 
@@ -5387,21 +5284,25 @@
         try { window.localStorage.setItem(key, value); } catch (err) {}
       }
 
-      async function savePriceToApi(price, comparePrice) {
-        try {
-          await fetch("/api/price", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ price: price, comparePrice: comparePrice })
-          });
-        } catch (err) {
-          console.warn("Error syncing price with API:", err);
+      function showSecretToast(message, isError) {
+        var secretToast = document.getElementById("secretPriceToast");
+        if (!secretToast) return;
+        secretToast.style.display = "block";
+        secretToast.textContent = message;
+        if (isError) {
+          secretToast.style.background = "rgba(220, 38, 38, 0.12)";
+          secretToast.style.borderColor = "#dc2626";
+          secretToast.style.color = "#dc2626";
+        } else {
+          secretToast.style.background = "color-mix(in oklch, var(--success) 15%, transparent)";
+          secretToast.style.borderColor = "var(--success)";
+          secretToast.style.color = "var(--success)";
         }
       }
 
-      function updateGlobalPrice(newPrice, showToast, skipApiSync, newComparePrice) {
+      function applyPriceToDom(newPrice, newComparePrice) {
         newPrice = parseInt(newPrice, 10);
-        if (isNaN(newPrice) || newPrice <= 0) return;
+        if (isNaN(newPrice) || newPrice <= 0) return false;
 
         var comparePrice;
         if (newComparePrice !== undefined && newComparePrice !== null && newComparePrice !== "") {
@@ -5416,7 +5317,6 @@
         safeLocalSet("psd_custom_price", newPrice);
         safeLocalSet("psd_custom_compare_price", comparePrice);
 
-        // Update all price tags across the page
         document.querySelectorAll("[data-price-dollar]").forEach(function (el) {
           el.textContent = "$" + newPrice;
         });
@@ -5430,25 +5330,68 @@
           el.textContent = "$" + comparePrice + ".00 USD";
         });
 
-        // Recalculate BCV Bolivares amount
         fetchBcvRate();
 
         var secretInput = document.getElementById("secretPriceInput");
         var secretCompareInput = document.getElementById("secretComparePriceInput");
-        var secretToast = document.getElementById("secretPriceToast");
         if (secretInput) secretInput.value = newPrice;
         if (secretCompareInput) secretCompareInput.value = comparePrice;
+        return true;
+      }
 
-        if (showToast && secretToast) {
-          secretToast.style.display = "block";
-          secretToast.textContent = "✓ ¡Precios actualizados a $" + newPrice + " USD (comparación $" + comparePrice + ") · guardados en Supabase!";
-          setTimeout(function () {
-            secretToast.style.display = "none";
-          }, 3000);
+      var isSavingPrice = false;
+      async function saveAndApplyAdminPrice(newPriceVal, newCompareVal) {
+        if (isSavingPrice) return;
+        var parsedPrice = parseInt(newPriceVal, 10);
+        var parsedCompare = parseInt(newCompareVal, 10);
+        var adminKeyInput = document.getElementById("secretAdminKeyInput");
+        var adminKey = adminKeyInput ? adminKeyInput.value.trim() : "";
+
+        if (!adminKey) {
+          showSecretToast("Ingresa la clave de administrador para guardar el precio.", true);
+          if (adminKeyInput) adminKeyInput.focus();
+          return;
+        }
+        if (isNaN(parsedPrice) || parsedPrice < 1 || parsedPrice > 10000) {
+          showSecretToast("Ingresa un precio válido entre $1 y $10.000 USD.", true);
+          return;
+        }
+        if (isNaN(parsedCompare) || parsedCompare < 1) {
+          parsedCompare = window.CURRENT_COMPARE_PRICE || 99;
         }
 
-        if (!skipApiSync) {
-          savePriceToApi(newPrice, comparePrice);
+        var saveBtn = document.getElementById("secretPriceSaveBtn");
+        var resetBtn = document.getElementById("secretPriceResetBtn");
+        isSavingPrice = true;
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Guardando..."; }
+        if (resetBtn) resetBtn.disabled = true;
+
+        try {
+          var res = await fetch("/api/price", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-admin-secret": adminKey
+            },
+            body: JSON.stringify({ price: parsedPrice, comparePrice: parsedCompare })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok) {
+            showSecretToast(data.error || "No se pudo guardar en el servidor (HTTP " + res.status + ").", true);
+            return;
+          }
+          applyPriceToDom(parsedPrice, parsedCompare);
+          showSecretToast(
+            "Precios actualizados a $" + parsedPrice + " USD (comparación $" + parsedCompare + ")" +
+            (data.savedInSupabase ? " y sincronizados." : " en el servidor."),
+            false
+          );
+        } catch (err) {
+          showSecretToast("Sin conexión con el servidor. No se guardó el cambio.", true);
+        } finally {
+          isSavingPrice = false;
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Guardar y Aplicar"; }
+          if (resetBtn) resetBtn.disabled = false;
         }
       }
 
@@ -5457,14 +5400,17 @@
       function openSecretModal() {
         var secretModal = document.getElementById("secretPriceModal");
         var secretInput = document.getElementById("secretPriceInput");
+        var secretToast = document.getElementById("secretPriceToast");
         if (!secretModal) return;
         lastFocusedBeforeModal = document.activeElement;
+        if (secretToast) secretToast.style.display = "none";
         if (secretInput) secretInput.value = window.CURRENT_PRICE || 50;
         var secretCompareInput = document.getElementById("secretComparePriceInput");
         if (secretCompareInput) secretCompareInput.value = window.CURRENT_COMPARE_PRICE || 99;
         secretModal.classList.add("is-open");
         secretModal.setAttribute("aria-hidden", "false");
-        setTimeout(function() { if (secretInput) secretInput.focus(); }, 100);
+        var adminKeyInput = document.getElementById("secretAdminKeyInput");
+        setTimeout(function() { if (adminKeyInput) adminKeyInput.focus(); else if (secretInput) secretInput.focus(); }, 100);
       }
 
       function closeSecretModal() {
@@ -5505,12 +5451,14 @@
           secretSaveBtn.addEventListener("click", function () {
             var secretCompareInput = document.getElementById("secretComparePriceInput");
             var compareVal = secretCompareInput ? secretCompareInput.value : undefined;
-            if (secretInput) updateGlobalPrice(secretInput.value, true, false, compareVal);
+            if (secretInput) saveAndApplyAdminPrice(secretInput.value, compareVal);
           });
         }
         if (secretResetBtn) {
           secretResetBtn.addEventListener("click", function () {
-            updateGlobalPrice(50, true, false, 99);
+            if (window.confirm("¿Seguro que deseas restablecer el precio global a $50 USD (tachado $99)?")) {
+              saveAndApplyAdminPrice(50, 99);
+            }
           });
         }
 
@@ -5560,28 +5508,23 @@
         }
       });
 
-      // Initialize BCV rate and restore saved prices from localStorage / Supabase
+      // Initialize BCV rate and fetch live prices from Server / Supabase API (nunca sobrescribe el servidor desde localStorage)
       fetchBcvRate();
       var localSavedPrice = safeLocalGet("psd_custom_price");
       var localSavedComparePrice = safeLocalGet("psd_custom_compare_price");
-      var startPrice = localSavedPrice ? parseInt(localSavedPrice, 10) : (window.CURRENT_PRICE || 50);
-      var startComparePrice = localSavedComparePrice ? parseInt(localSavedComparePrice, 10) : (window.CURRENT_COMPARE_PRICE || 99);
       if (localSavedPrice || localSavedComparePrice) {
-        updateGlobalPrice(startPrice, false, true, startComparePrice);
+        applyPriceToDom(
+          localSavedPrice ? parseInt(localSavedPrice, 10) : 50,
+          localSavedComparePrice ? parseInt(localSavedComparePrice, 10) : 99
+        );
       }
 
-      // Fetch live prices from Server / Supabase API
       fetch("/api/price")
-        .then(function (res) { return res.json(); })
+        .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (data && data.price) {
-            var serverComparePrice = data.comparePrice ? parseInt(data.comparePrice, 10) : null;
-            if (data.price !== 50 || !localSavedPrice) {
-              updateGlobalPrice(data.price, false, true, serverComparePrice || startComparePrice);
-            } else if (localSavedPrice && parseInt(localSavedPrice, 10) !== 50) {
-              // Sync local custom price to server if server returned default 50
-              savePriceToApi(startPrice, startComparePrice);
-            }
+            var serverComparePrice = data.comparePrice ? parseInt(data.comparePrice, 10) : 99;
+            applyPriceToDom(data.price, serverComparePrice);
           }
         })
         .catch(function (err) {
@@ -5601,7 +5544,7 @@
         lightboxImg.src = src;
         lightboxImg.alt = alt || "Captura ampliada de Precios al Día";
         if (lightboxCaption) {
-          lightboxCaption.textContent = alt || "Precios al Día POS · Sistema en Vivo";
+          lightboxCaption.textContent = alt || "Precios al Día · Vista Real";
         }
         lightboxModal.classList.add("is-open");
         lightboxModal.setAttribute("aria-hidden", "false");
@@ -5657,6 +5600,46 @@
       } else {
         initZoomableImages();
       }
+
+      /* ---------- Modal Video Demo (35 seg) ---------- */
+      var demoBtn = document.getElementById("openDemoVideoBtn");
+      var demoModal = document.getElementById("demoVideoModal");
+      var demoCloseBtn = document.getElementById("demoVideoCloseBtn");
+      var demoPlayer = document.getElementById("demoVideoPlayer");
+
+      function openDemoVideo() {
+        if (!demoModal) return;
+        demoModal.classList.add("is-open");
+        demoModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (demoPlayer) {
+          demoPlayer.currentTime = 0;
+          demoPlayer.play().catch(function () {});
+        }
+      }
+
+      function closeDemoVideo() {
+        if (!demoModal) return;
+        demoModal.classList.remove("is-open");
+        demoModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (demoPlayer) {
+          demoPlayer.pause();
+        }
+      }
+
+      if (demoBtn) demoBtn.addEventListener("click", openDemoVideo);
+      if (demoCloseBtn) demoCloseBtn.addEventListener("click", closeDemoVideo);
+      if (demoModal) {
+        demoModal.addEventListener("click", function (e) {
+          if (e.target === demoModal) closeDemoVideo();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && demoModal && demoModal.classList.contains("is-open")) {
+          closeDemoVideo();
+        }
+      });
     })();
   </script>
 </body>

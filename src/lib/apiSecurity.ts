@@ -7,7 +7,14 @@ const DEFAULT_ALLOWED_ORIGINS = [
   "https://www.preciosaldia.com",
 ];
 
-function isAllowedOrigin(origin: string | null): boolean {
+function getRequestHost(req?: Request): string | null {
+  if (!req) return null;
+  const raw = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  if (!raw) return null;
+  return raw.split(",")[0].trim().toLowerCase() || null;
+}
+
+function isAllowedOrigin(origin: string | null, req?: Request): boolean {
   if (!origin) return false;
   if (DEFAULT_ALLOWED_ORIGINS.includes(origin)) return true;
 
@@ -19,10 +26,12 @@ function isAllowedOrigin(origin: string | null): boolean {
 
   try {
     const u = new URL(origin);
-    if (
-      (u.protocol === "http:" || u.protocol === "https:") &&
-      (u.hostname === "localhost" || u.hostname === "127.0.0.1")
-    ) {
+    if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+    if (u.hostname === "localhost" || u.hostname === "127.0.0.1") {
+      return true;
+    }
+    const reqHost = getRequestHost(req);
+    if (reqHost && u.host.toLowerCase() === reqHost) {
       return true;
     }
   } catch {
@@ -37,7 +46,7 @@ export function getCorsHeaders(
   allowHeaders = "Content-Type"
 ): Record<string, string> {
   const origin = req.headers.get("origin");
-  const allowedOrigin = isAllowedOrigin(origin)
+  const allowedOrigin = isAllowedOrigin(origin, req)
     ? (origin as string)
     : DEFAULT_ALLOWED_ORIGINS[0];
 
@@ -53,7 +62,7 @@ export function isOriginForbidden(req: Request): boolean {
   const origin = req.headers.get("origin");
   // Same-origin / server requests may omit Origin; if provided, must be allowed.
   if (!origin) return false;
-  return !isAllowedOrigin(origin);
+  return !isAllowedOrigin(origin, req);
 }
 
 // In-memory sliding-window rate limiter per IP + bucket

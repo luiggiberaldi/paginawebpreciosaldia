@@ -2578,9 +2578,9 @@
     .chat-panel-input {
       flex: 1;
       resize: none;
-      min-height: 40px;
-      max-height: 80px;
-      padding: var(--space-2) var(--space-3);
+      min-height: 44px;
+      max-height: 88px;
+      padding: 10px var(--space-3);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--bg);
@@ -2594,7 +2594,7 @@
     .chat-panel-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 20%, transparent); }
     .chat-panel-input::placeholder { color: var(--text-faint); }
     .chat-panel-send {
-      width: 40px; height: 40px;
+      width: 44px; height: 44px;
       display: grid; place-items: center;
       border-radius: var(--radius);
       border: none;
@@ -2610,34 +2610,78 @@
     .chat-panel-footer-text {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       margin-top: var(--space-1);
-      font-size: 0.6rem;
-      color: var(--text-faint);
+      font-size: 0.7rem;
+      color: var(--text-muted);
     }
-    .chat-panel-footer-text span:last-child { font-family: var(--font-mono); }
 
-    /* Sugerencias rápidas dentro del chat */
+    /* Sugerencias rápidas dentro del chat (tira deslizable siempre accesible) */
     .chat-suggestions {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-1);
-      padding: var(--space-2) var(--space-3);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px var(--space-3);
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
+      flex-shrink: 0;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .chat-suggestions::-webkit-scrollbar { display: none; }
     .chat-suggestions button {
-      padding: var(--space-1) var(--space-2);
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: var(--radius-full);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
-      font-size: 0.6rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
       cursor: pointer;
       transition: all var(--transition);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .chat-suggestions button:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    /* Botones de acción directa dentro de respuestas del bot */
+    .chat-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chat-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: all var(--transition);
+    }
+    .chat-action-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chat-action-btn--primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+    .chat-action-btn--primary:hover { background: var(--primary-hover); color: var(--primary-contrast); }
+    .chat-action-btn--wa {
+      background: #25D366;
+      border-color: #25D366;
+      color: #ffffff;
+    }
+    .chat-action-btn--wa:hover { background: #1fb858; border-color: #1fb858; color: #ffffff; }
 
     /* Confirm Modal Personalizado */
     .chat-confirm-modal {
@@ -4368,18 +4412,19 @@
         </button>
       </div>
     </div>
-    <div class="chat-suggestions" id="chatSuggestions">
-      <button data-prompt="¿Cómo se cobra en caja y se calculan vueltos en dólares y bolívares?">Cómo se cobra</button>
-      <button data-prompt="¿Cómo funciona si se cae el internet en el local?">Sin internet</button>
-      <button data-prompt="¿Cómo cargo mercancía con foto de factura o Excel?">Foto de factura</button>
-      <button data-prompt="¿Cómo veo las ventas y alertas desde mi celular?">Ver en celular</button>
+    <div class="chat-suggestions" id="chatSuggestions" aria-label="Preguntas frecuentes rápidas">
+      <button type="button" data-prompt="¿Cuál es el precio de Precios al Día y cómo puedo probarlo gratis?">Precio y prueba</button>
+      <button type="button" data-prompt="¿Cómo se cobra en caja y se calculan vueltos en dólares y bolívares?">Cómo se cobra</button>
+      <button type="button" data-prompt="¿Cómo funciona si se cae el internet en el local?">Sin internet</button>
+      <button type="button" data-prompt="¿Cómo cargo mercancía con foto de factura o Excel?">Foto de factura</button>
+      <button type="button" data-prompt="¿Cómo veo las ventas y alertas desde mi celular?">Ver en celular</button>
     </div>
-    <div class="chat-panel-msgs" id="chatMsgs">
+    <div class="chat-panel-msgs" id="chatMsgs" role="log" aria-live="polite">
       <div class="cmsg assistant">
         <div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div>
         <div class="cmsg-bubble">
           <strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />
-          Pregúntame cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.
+          Pregúntame sobre precios, cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.
         </div>
       </div>
     </div>
@@ -4391,21 +4436,21 @@
     </div>
     <div class="chat-panel-foot">
       <div class="chat-panel-input-row">
-        <textarea class="chat-panel-input" id="chatInput" rows="1" placeholder="Escribe tu pregunta..." maxlength="2000"></textarea>
+        <textarea class="chat-panel-input" id="chatInput" rows="1" placeholder="Escribe tu pregunta..." maxlength="1200"></textarea>
         <button class="chat-panel-send" id="chatSendBtn" type="button" aria-label="Enviar">
           <i data-lucide="send"></i>
         </button>
       </div>
       <div class="chat-panel-footer-text">
         <span>Asistente Precios al Día · 24/7</span>
-        <span id="chatKeyDisplay">Seguro</span>
+        <span id="chatKeyDisplay">En línea</span>
       </div>
     </div>
     <!-- Confirm Modal -->
     <div class="chat-confirm-modal" id="chatConfirmModal">
       <div class="chat-confirm-content">
-        <h4>Reiniciar Conversación</h4>
-        <p>¿Está seguro de que desea restablecer el chat? Se borrará el historial de la conversación actual.</p>
+        <h4>Reiniciar conversación</h4>
+        <p>¿Quieres borrar esta conversación y empezar de cero?</p>
         <div class="chat-confirm-actions">
           <button id="chatConfirmCancel" class="btn-cancel" type="button">Cancelar</button>
           <button id="chatConfirmOk" class="btn-confirm" type="button">Reiniciar</button>
@@ -4629,6 +4674,10 @@
       }
 
       function chatClose() {
+        if (chatAbortController) {
+          try { chatAbortController.abort(); } catch (_) {}
+          chatAbortController = null;
+        }
         overlay.classList.remove("is-visible");
         panel.classList.remove("is-visible");
         panel.setAttribute("aria-hidden", "true");
@@ -5123,28 +5172,98 @@
         }
       })();
 
+      var CHAT_SESSION_KEY = "pad_web_chat_v2";
+      var CHAT_WA_PHONE = "584124340546";
+      var chatAbortController = null;
+      var lastUserQuestion = "";
+
+      function chatGetLivePriceLabel() {
+        var el = document.querySelector("[data-price-amount]");
+        var val = el ? (el.textContent || "").trim() : "50";
+        return "$" + (val || "50") + " USD";
+      }
+
+      function chatBuildWaUrl(question) {
+        var q = (question || lastUserQuestion || "").trim();
+        var msg = q
+          ? "Hola, pregunté en la web de Precios al Día sobre: \"" + q.slice(0, 180) + "\". Quiero más información."
+          : "Hola, tengo una duda sobre Precios al Día.";
+        return "https://wa.me/" + CHAT_WA_PHONE + "?text=" + encodeURIComponent(msg);
+      }
+
+      function chatSaveSession() {
+        try {
+          window.sessionStorage.setItem(CHAT_SESSION_KEY, JSON.stringify(chatHistory.slice(-MAX_HIST)));
+        } catch (_) {}
+      }
+
+      function chatBuildActionButtonsHtml(userText, botReply, forceWa) {
+        var combined = ((userText || "") + " " + (botReply || "")).toLowerCase();
+        var btns = [];
+        if (/(probar|prueba|ruleta|gratis|demo|dias gratis|días gratis)/.test(combined)) {
+          btns.push('<button type="button" class="chat-action-btn chat-action-btn--primary" data-chat-action="wheel">Girar Ruleta gratis</button>');
+        }
+        if (/(descarg|instalar|android|windows|apk|computadora|pc)/.test(combined)) {
+          btns.push('<button type="button" class="chat-action-btn" data-chat-action="downloads">Ver Descargas</button>');
+        }
+        if (forceWa || /(precio|costo|cuesta|pagar|comprar|licencia|whatsapp|asesor|caja adicional|varias cajas|cotiz)/.test(combined)) {
+          btns.push(
+            '<a class="chat-action-btn chat-action-btn--wa" href="' + chatBuildWaUrl(userText) + '" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>'
+          );
+        }
+        if (!btns.length) return "";
+        return '<div class="chat-action-row">' + btns.join("") + '</div>';
+      }
+
+      function chatGetLocalFallbackReply(text) {
+        var q = (text || "").toLowerCase();
+        var price = chatGetLivePriceLabel();
+        if (/(precio|costo|cuesta|mensualidad|pago|cuanto vale|cuánto vale|plan)/.test(q)) {
+          return "El sistema cuesta **" + price + " pago único de por vida** (sin mensualidades) para 1 Caja Principal + Modo Supervisor en tu celular. Puedes pagar en dólares, Bolívares a tasa BCV, Pago Móvil o Binance. Si necesitas cajas adicionales en el mismo local, te las cotizamos aparte.";
+        }
+        if (/(internet|offline|sin señal|sin conexion|sin conexión|luz|router|wifi)/.test(q)) {
+          return "Funciona **100% sin internet** usando solo el router de tu local: tu PC principal lleva las ventas y las demás cajas (otras PC o celulares Android) se conectan por Wi-Fi interno aunque se caiga el internet. Si se va la luz, guarda copias cada 30 minutos y recupera el último respaldo sola.";
+        }
+        if (/(cobrar|vuelto|dolar|dólar|bolivar|bolívar|bcv|peso|cop|pago movil|pago móvil|fiado)/.test(q)) {
+          return "Trabaja en **USD, Bolívares con tasa BCV automática y Pesos (COP)**. Permite pagos mixtos (efectivo, Pago Móvil, punto y Biopago), calcula el vuelto exacto en 1 toque y lleva control de fiados y saldo a favor de cada cliente.";
+        }
+        if (/(factura|foto|excel|csv|inventario|mercancia|mercancía|cargar|producto)/.test(q)) {
+          return "Puedes cargar mercancía **sacándole una foto a la factura del proveedor** o importando tu archivo **Excel/CSV** sin internet. Además incluye **1.266 fotos venezolanas listas** y buscador en vivo en Farmatodo, Locatel, InstaMarket y TuttoFarma.";
+        }
+        if (/(celular|supervisor|alertas|dueño|dueno|remoto|ver las ventas|android|varias cajas)/.test(q)) {
+          return "Como dueño escaneas un **código QR** desde tu celular para ver ventas del día, lista de compras y recibir alertas incluso con la app cerrada (cierres, anulaciones y agotados). Y si quieres otra caja, la **App Android** convierte un celular en caja con escáner de cámara.";
+        }
+        if (/(probar|prueba|ruleta|gratis|descarg|instalar|hola|buenas)/.test(q)) {
+          return "¡Hola! Puedes **probar Precios al Día gratis de 5 a 14 días** girando la Ruleta en esta página, o bajar el instalador desde la sección Descargas. Si me cuentas qué tipo de negocio tienes y cuántas cajas usas, te oriento al instante.";
+        }
+        return null;
+      }
+
       function chatNextKey() {
-        if (keyDisplay) keyDisplay.textContent = "Seguro";
+        if (keyDisplay) keyDisplay.textContent = "En línea";
         return "";
       }
 
-      function chatAddMsg(role, html, isErr) {
+      function chatRenderMsgElement(role, html, isErr) {
         var d = document.createElement("div");
         d.className = "cmsg " + role + (isErr ? " error" : "");
         var a = document.createElement("div");
         a.className = "cmsg-avatar";
-        a.innerHTML = role === "user" ? '<i data-lucide="user"></i>' : '<i data-lucide="bot"></i>';
+        a.innerHTML = role === "user"
+          ? '<i data-lucide="user"></i>'
+          : '<img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" />';
         var b = document.createElement("div");
         b.className = "cmsg-bubble";
         b.innerHTML = html;
         d.appendChild(a); d.appendChild(b);
         msgs.appendChild(d);
         msgs.scrollTop = msgs.scrollHeight;
-        if (!isErr) {
-          chatHistory.push({ role: role, content: html });
-          if (chatHistory.length > MAX_HIST) chatHistory = chatHistory.slice(-MAX_HIST);
-        }
         renderIcons();
+        return b;
+      }
+
+      function chatAddMsg(role, html, isErr) {
+        return chatRenderMsgElement(role, html, isErr);
       }
 
       function chatSetTyping(active) {
@@ -5176,26 +5295,26 @@
         return h;
       }
 
-      function chatBuildHistory(text) {
-        var msgs = [];
-        var recent = chatHistory.slice(-10);
-        for (var i = 0; i < recent.length; i++) {
-          msgs.push(recent[i]);
-        }
-        msgs.push({ role: "user", content: text });
-        return msgs;
+      function chatBuildHistory() {
+        return chatHistory.slice(-MAX_HIST);
       }
 
       async function chatSendGroq(text) {
         chatNextKey();
+        if (chatAbortController) {
+          try { chatAbortController.abort(); } catch (_) {}
+        }
+        chatAbortController = typeof AbortController !== "undefined" ? new AbortController() : null;
+
         var body = JSON.stringify({
-          messages: chatBuildHistory(text)
+          messages: chatBuildHistory()
         });
 
         var resp = await fetch(CHAT_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: body
+          body: body,
+          signal: chatAbortController ? chatAbortController.signal : undefined
         });
 
         if (!resp.ok) {
@@ -5210,16 +5329,7 @@
         var reader = resp.body.getReader();
         var decoder = new TextDecoder();
         var full = "";
-
-        var d = document.createElement("div");
-        d.className = "cmsg assistant";
-        var a = document.createElement("div");
-        a.className = "cmsg-avatar";
-        a.innerHTML = '<img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" />';
-        var b = document.createElement("div");
-        b.className = "cmsg-bubble";
-        d.appendChild(a); d.appendChild(b);
-        msgs.appendChild(d);
+        var b = chatRenderMsgElement("assistant", "", false);
 
         var buf = "";
         while (true) {
@@ -5245,9 +5355,16 @@
           }
         }
 
-        if (!full) b.innerHTML = "(sin respuesta)";
-        chatHistory.push({ role: "assistant", content: full || "(sin respuesta)" });
+        if (!full.trim()) {
+          if (b && b.parentNode) b.parentNode.remove();
+          throw new Error("No recibimos respuesta completa. Intenta de nuevo.");
+        }
+
+        var actionsHtml = chatBuildActionButtonsHtml(text, full, false);
+        b.innerHTML = chatRenderMd(full) + actionsHtml;
+        chatHistory.push({ role: "assistant", content: full });
         if (chatHistory.length > MAX_HIST) chatHistory = chatHistory.slice(-MAX_HIST);
+        chatSaveSession();
         renderIcons();
         msgs.scrollTop = msgs.scrollHeight;
       }
@@ -5257,35 +5374,92 @@
         if (!text || chatProcessing) return;
         input.value = "";
         input.style.height = "auto";
-        chatAddMsg("user", chatEscape(text));
+        lastUserQuestion = text;
+
+        chatRenderMsgElement("user", chatEscape(text), false);
+        chatHistory.push({ role: "user", content: text });
+        if (chatHistory.length > MAX_HIST) chatHistory = chatHistory.slice(-MAX_HIST);
+        chatSaveSession();
+
         chatProcessing = true;
         sendBtn.disabled = true;
         input.disabled = true;
         chatSetTyping(true);
-        suggestions.style.display = "none";
 
         try {
           await chatSendGroq(text);
         } catch (err) {
+          if (err && err.name === "AbortError") {
+            return;
+          }
           chatSetTyping(false);
-          var waHelpHtml =
-            '<p style="margin:0 0 8px;">' + chatEscape(err.message || "No pudimos conectar con el asistente en este momento.") + '</p>' +
-            '<a href="https://wa.me/584124340546?text=Hola%2C%20tengo%20una%20duda%20sobre%20Precios%20al%20D%C3%ADa" target="_blank" rel="noopener noreferrer" ' +
-            'style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:12px;text-decoration:none;">' +
-            'Escribir directo por WhatsApp</a>';
-          chatAddMsg("assistant", waHelpHtml, true);
+          var localAnswer = chatGetLocalFallbackReply(text);
+          if (localAnswer) {
+            var localHtml = chatRenderMd(localAnswer) + chatBuildActionButtonsHtml(text, localAnswer, true);
+            chatRenderMsgElement("assistant", localHtml, false);
+            chatHistory.push({ role: "assistant", content: localAnswer });
+            if (chatHistory.length > MAX_HIST) chatHistory = chatHistory.slice(-MAX_HIST);
+            chatSaveSession();
+          } else {
+            var waHelpHtml =
+              '<p style="margin:0 0 8px;">' + chatEscape(err.message || "No pudimos conectar con el asistente en este momento.") + '</p>' +
+              chatBuildActionButtonsHtml(text, "", true);
+            chatAddMsg("assistant", waHelpHtml, true);
+          }
         } finally {
+          chatAbortController = null;
           chatSetTyping(false);
           chatProcessing = false;
           sendBtn.disabled = false;
           input.disabled = false;
-          input.focus();
+          if (panel.classList.contains("is-visible")) input.focus();
         }
       }
 
+      // Acciones clicables dentro de las burbujas del chat (Ruleta / Descargas)
+      msgs.addEventListener("click", function (e) {
+        var actionBtn = e.target.closest("[data-chat-action]");
+        if (!actionBtn) return;
+        var act = actionBtn.getAttribute("data-chat-action");
+        if (act === "wheel") {
+          chatClose();
+          var wheelTrigger = document.querySelector("[data-open-wheel]");
+          if (wheelTrigger) wheelTrigger.click();
+        } else if (act === "downloads") {
+          chatClose();
+          var dl = document.getElementById("descargas");
+          if (dl) dl.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      // Restaurar conversación de esta pestaña al recargar
+      (function restoreChatSession() {
+        try {
+          var raw = window.sessionStorage.getItem(CHAT_SESSION_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || !parsed.length) return;
+          chatHistory = parsed
+            .filter(function (m) {
+              return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim();
+            })
+            .slice(-MAX_HIST);
+          for (var i = 0; i < chatHistory.length; i++) {
+            var item = chatHistory[i];
+            if (item.role === "user") {
+              lastUserQuestion = item.content;
+              chatRenderMsgElement("user", chatEscape(item.content), false);
+            } else {
+              var prevQ = i > 0 && chatHistory[i - 1].role === "user" ? chatHistory[i - 1].content : "";
+              chatRenderMsgElement("assistant", chatRenderMd(item.content) + chatBuildActionButtonsHtml(prevQ, item.content, false), false);
+            }
+          }
+        } catch (_) {}
+      })();
+
       input.addEventListener("input", function () {
         input.style.height = "auto";
-        input.style.height = Math.min(input.scrollHeight, 80) + "px";
+        input.style.height = Math.min(input.scrollHeight, 88) + "px";
       });
       input.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatHandleSend(); }
@@ -5313,11 +5487,16 @@
 
       confirmOk.addEventListener("click", function () {
         confirmModal.classList.remove("is-visible");
+        if (chatAbortController) {
+          try { chatAbortController.abort(); } catch (_) {}
+        }
         chatHistory = [];
+        lastUserQuestion = "";
+        try { window.sessionStorage.removeItem(CHAT_SESSION_KEY); } catch (_) {}
         msgs.innerHTML = "";
         var w = document.createElement("div");
         w.className = "cmsg assistant";
-        w.innerHTML = '<div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div><div class="cmsg-bubble"><strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />Pregúntame cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.</div>';
+        w.innerHTML = '<div class="cmsg-avatar"><img src="bot-avatar.png" alt="Asistente Precios al Día" width="34" height="34" /></div><div class="cmsg-bubble"><strong>¡Hola!</strong> Soy el asistente de <strong>Precios al Día</strong>.<br />Pregúntame sobre precios, cómo cobrar en caja, cargar facturas con foto, conectar varias cajas o ver tu negocio desde el celular.</div>';
         msgs.appendChild(w);
         renderIcons();
         suggestions.style.display = "flex";

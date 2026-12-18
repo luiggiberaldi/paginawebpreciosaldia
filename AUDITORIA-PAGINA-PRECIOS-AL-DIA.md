@@ -33,3 +33,23 @@
 Configura en tu panel de publicación (Vercel o `.env` de producción) las dos variables nuevas documentadas en `.env.example`:
 - `ADMIN_PRICE_SECRET` (obligatoria para poder cambiar precios desde el panel secreto `5 clics en logo`).
 - `ROULETTE_SECRET` (opcional pero recomendada para firmar los códigos de días gratis de la Ruleta en el servidor).
+
+---
+
+## 4. Actualización E2E — Bot de Página Web 2.0 (`2026-12-18`)
+
+- **Causa raíz resuelta:** El bot devolvía *"No pudimos procesar tu pregunta"* en todos los mensajes porque `src/app/api/chat/route.ts` llamaba a `llama-3.3-70b-versatile` (retirado por Groq en agosto 2026 → `404`), y además `public/preciosaldia-intro.html` enviaba cada mensaje del visitante duplicado.
+- **Servidor (`/api/chat` + `apiSecurity.ts`):**
+  - Migrado a `openai/gpt-oss-120b` (`reasoning_effort: "low"`) con respaldo automático a `openai/gpt-oss-20b` y `llama-3.1-8b-instant`, configurable por `AI_MODEL` / `GROQ_MODEL` y compatible con otro proveedor vía `AI_BASE_URL` / `AI_API_KEYS`.
+  - Corte rápido si todas las llaves responden `401/403` (evita esperar 3 rondas) y registro limpio en log del servidor.
+  - Precio sincronizado en vivo con la misma fuente de `/api/price` (caché 60 s) y prompt actualizado a `v2.3.62`.
+  - `apiSecurity.ts` ahora permite automáticamente peticiones del mismo dominio (`Origin` === `Host`) para vistas previas en Vercel/Cloudflare sin abrir acceso a sitios ajenos.
+- **Interfaz Bot 2.0 (`public/preciosaldia-intro.html`):**
+  - Eliminado el envío duplicado de mensajes y el guardado de HTML escapado en el historial.
+  - Barra de atajos siempre visible (5 preguntas rápidas, texto `12 px`, deslizable en celular), botón Enviar de `44×44 px`, logo oficial unificado incluso en errores y modal de reinicio en tuteo venezolano.
+  - Botones de acción directa dentro de las respuestas (*Girar Ruleta gratis*, *Ver Descargas* y *Hablar por WhatsApp* con la última pregunta del cliente preescrita).
+  - Respaldo local instantáneo para las 6 dudas clave de ventas si la IA externa no responde, memoria por pestaña (`sessionStorage`) y cancelación limpia (`AbortController`) al cerrar el panel.
+- **Verificación (`2026-12-18`):**
+  - ✅ `bun run lint`: 0 errores.
+  - ✅ `bun run build` (Next.js + TypeScript estricto + `copy-standalone`): verde.
+  - ⚠️ **Prueba en vivo con Groq desde esta PC local:** `api.groq.com` respondió `HTTP 403 Forbidden` a las 13 llaves desde IP local (bloqueo regional de Groq a Venezuela o cuenta bloqueada). Confirmar en producción (Vercel/servidor US) al publicar, o configurar `AI_BASE_URL` / `AI_API_KEYS` con otro proveedor compatible si las llaves están bloqueadas también en producción.

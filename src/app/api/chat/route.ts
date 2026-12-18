@@ -1,21 +1,91 @@
 import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import fs from "fs";
+import path from "path";
 import { checkRateLimit, getCorsHeaders, isOriginForbidden } from "@/lib/apiSecurity";
 
 // Contador en memoria para rotación round-robin de llaves
 let keyIndex = 0;
 
-const SERVER_SYSTEM_PROMPT = `Eres el asistente de ventas y soporte oficial de Precios al Día ("Actualizado donde vayas"), el sistema de caja, ventas e inventario diseñado para comercios en Venezuela (bodegas, abastos, minimarkets, farmacias, charcuterías, quincallas, licorerías, ferreterías y tiendas).
+// Caché corta (60s) del precio vigente para que el bot siempre coincida con /api/price
+const PRICE_CACHE_TTL_MS = 60 * 1000;
+let priceCache: { price: number; comparePrice: number; fetchedAt: number } | null = null;
+
+const DEFAULT_PRICE = 50;
+const DEFAULT_COMPARE_PRICE = 99;
+const DB_FILE_PATH = path.join(process.cwd(), "db", "price_config.json");
+
+function readLocalPrice(): { price: number; comparePrice: number } {
+  try {
+    if (fs.existsSync(DB_FILE_PATH)) {
+      const json = JSON.parse(fs.readFileSync(DB_FILE_PATH, "utf-8"));
+      const price =
+        json && typeof json.price === "number" && json.price > 0
+          ? json.price
+          : DEFAULT_PRICE;
+      const comparePrice =
+        json && typeof json.comparePrice === "number" && json.comparePrice > 0
+          ? json.comparePrice
+          : DEFAULT_COMPARE_PRICE;
+      return { price, comparePrice };
+    }
+  } catch {
+    // fallback silencioso al precio por defecto
+  }
+  return { price: DEFAULT_PRICE, comparePrice: DEFAULT_COMPARE_PRICE };
+}
+
+async function getLivePrice(): Promise<{ price: number; comparePrice: number }> {
+  const now = Date.now();
+  if (priceCache && now - priceCache.fetchedAt < PRICE_CACHE_TTL_MS) {
+    return { price: priceCache.price, comparePrice: priceCache.comparePrice };
+  }
+
+  const local = readLocalPrice();
+  let price = local.price;
+  let comparePrice = local.comparePrice;
+
+  try {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+    if (supabaseUrl && supabaseKey) {
+      const supabase = createClient(supabaseUrl, supabaseKey);
+      const { data } = await supabase
+        .from("device_pairings")
+        .select("primary_device_id, monitor_device_id")
+        .in("primary_device_id", ["GLOBAL_LICENSE_PRICE", "GLOBAL_COMPARE_PRICE"]);
+
+      if (Array.isArray(data)) {
+        for (const row of data) {
+          const parsed = parseInt(String(row.monitor_device_id || ""), 10);
+          if (!isNaN(parsed) && parsed > 0) {
+            if (row.primary_device_id === "GLOBAL_LICENSE_PRICE") price = parsed;
+            if (row.primary_device_id === "GLOBAL_COMPARE_PRICE") comparePrice = parsed;
+          }
+        }
+      }
+    }
+  } catch (err: unknown) {
+    console.warn("[api/chat] No se pudo leer precio de Supabase, usando respaldo local:", err instanceof Error ? err.message : err);
+  }
+
+  priceCache = { price, comparePrice, fetchedAt: now };
+  return { price, comparePrice };
+}
+
+function buildSystemPrompt(price: number, comparePrice: number): string {
+  return `Eres el asistente de ventas y soporte oficial de Precios al Día ("Actualizado donde vayas"), el sistema de caja, ventas e inventario diseñado para comercios en Venezuela (bodegas, abastos, minimarkets, farmacias, charcuterías, quincallas, licorerías, ferreterías y tiendas).
 
 REGLAS DE ESTILO:
 - Responde siempre en español venezolano cercano, claro y breve (máximo 2 o 3 párrafos cortos o viñetas).
 - Cero tecnicismos raros: evita palabras como "LAN", "PWA", "offline-first", "Kardex" o "stock" sueltas; usa palabras de mostrador ("mercancía", "usando solo tu router aunque se caiga el internet", "historial de movimientos", "recibo").
 - Nunca inventes funciones ni precios distintos a los reales.
-- Si el cliente quiere probar, instalar o comprar, invítalo a girar la Ruleta de Días Gratis en la página o escribir directo al WhatsApp oficial +58 412-4340546.
+- Si el cliente quiere probar, instalar o comprar, invítalo a girar la Ruleta de Días Gratis en la página, bajar la app en Descargas o escribir directo al WhatsApp oficial +58 412-4340546.
 
-DATOS REALES DE PRECIOS AL DÍA (v2.3.57):
-- Precio: $50 USD pago único de por vida por negocio (sin mensualidades obligatorias; precio regular $99 USD). Se paga al cambio oficial BCV en Bolívares, Pago Móvil, divisas o Binance.
+DATOS REALES DE PRECIOS AL DÍA (v2.3.62):
+- Precio vigente en la web: $${price} USD pago único de por vida para 1 Caja Principal + Modo Supervisor en tu celular (sin mensualidades obligatorias; precio regular $${comparePrice} USD). Se paga al cambio oficial BCV en Bolívares, Pago Móvil, divisas o Binance. Si el negocio necesita varias cajas adicionales conectadas al mismo router, se cotizan aparte según la cantidad de cajas.
 - Sin internet: la Caja Principal corre en una computadora Windows y las demás cajas (otras PC o celulares Android con la App oficial) se conectan por el mismo router del local aunque se caiga el internet. Si se va la luz, protege los datos y recupera automáticamente el último respaldo.
-- App Android para Caja (v2.3.57): descarga directa desde la sección Descargas de la web; convierte un celular Android en caja adicional con escáner por cámara e impresión remota por Wi-Fi del local.
+- App Android para Caja (v2.3.62): descarga directa desde la sección Descargas de la web; convierte un celular Android en caja adicional con escáner por cámara e impresión remota por Wi-Fi del local.
 - Monedas y cobro: USD, Bolívares con tasa oficial BCV automática y Pesos Colombianos (COP). Vueltos exactos en 1 toque, pagos mixtos (efectivo, Pago Móvil, punto, Biopago), fiados y saldo a favor de clientes. Soporta Caja Compartida (gaveta única entre varias cajas) o gavetas separadas.
 - Inventario y carga ultra rápida: presentaciones multinivel (bulto, paquete, unidad) y venta por peso. Trae 1.266 fotos venezolanas listas sin internet + búsqueda en vivo en tiendas venezolanas (Farmatodo, Locatel, InstaMarket, TuttoFarma). Además permite cargar mercancía sacándole una foto a la factura del proveedor (IA) o importando Excel/CSV.
 - Control desde el celular del dueño (Supervisor): se instala con 1 código QR sin ocupar memoria, muestra ventas del día, lista inteligente de Compras por WhatsApp y envía alertas al celular incluso con la app cerrada (anulaciones, cierres de caja, conteos y agotados).
@@ -23,6 +93,21 @@ DATOS REALES DE PRECIOS AL DÍA (v2.3.57):
 - Respaldos: copia automática cada 30 min en la computadora + respaldo diario automático en internet + traspaso seguro entre equipos con código temporal de 24 horas.
 - Fiscal (SENIAT): no sustituye máquina fiscal, pero incluye ayuda fiscal opcional (IGTF 3% en divisas, C.I./RIF, Domicilio Fiscal y Libro de Ventas en Excel/CSV listo para tu contador).
 - Contacto oficial único: WhatsApp +58 412-4340546.`;
+}
+
+const DEFAULT_MODEL_CHAIN = [
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "llama-3.1-8b-instant",
+];
+
+function getModelChain(): string[] {
+  const envModels = (process.env.AI_MODEL || process.env.GROQ_MODEL || "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+  return Array.from(new Set([...envModels, ...DEFAULT_MODEL_CHAIN]));
+}
 
 const MAX_MESSAGES = 14;
 const MAX_CHARS_PER_MESSAGE = 1200;
@@ -66,15 +151,20 @@ export async function POST(req: Request) {
     // Ignorar cualquier prompt de sistema enviado por el cliente y limitar tamaño/historial
     const sanitized = rawMessages
       .filter(
-        (m: any) =>
-          m &&
-          (m.role === "user" || m.role === "assistant") &&
-          typeof m.content === "string" &&
-          m.content.trim().length > 0
+        (m: unknown): m is { role: "user" | "assistant"; content: string } =>
+          Boolean(
+            m &&
+              typeof m === "object" &&
+              ("role" in m) &&
+              ("content" in m) &&
+              ((m as { role: unknown }).role === "user" || (m as { role: unknown }).role === "assistant") &&
+              typeof (m as { content: unknown }).content === "string" &&
+              (m as { content: string }).content.trim().length > 0
+          )
       )
       .slice(-MAX_MESSAGES)
-      .map((m: any) => ({
-        role: m.role as "user" | "assistant",
+      .map((m) => ({
+        role: m.role,
         content: m.content.trim().slice(0, MAX_CHARS_PER_MESSAGE),
       }));
 
@@ -85,12 +175,14 @@ export async function POST(req: Request) {
       );
     }
 
+    const { price, comparePrice } = await getLivePrice();
     const finalMessages = [
-      { role: "system", content: SERVER_SYSTEM_PROMPT },
+      { role: "system", content: buildSystemPrompt(price, comparePrice) },
       ...sanitized,
     ];
 
-    const groqKeysStr = process.env.GROQ_KEYS || "";
+    const aiBaseUrl = (process.env.AI_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
+    const groqKeysStr = process.env.AI_API_KEYS || process.env.GROQ_KEYS || "";
     const keys = groqKeysStr.split(",").map((k) => k.trim()).filter(Boolean);
 
     if (keys.length === 0) {
@@ -99,58 +191,101 @@ export async function POST(req: Request) {
     }
 
     if (keys.length === 0) {
+      console.error("[api/chat] Sin claves AI_API_KEYS / GROQ_KEYS configuradas.");
       return NextResponse.json(
         { error: "El asistente está en mantenimiento en este momento. Escríbenos directo por WhatsApp." },
         { status: 503, headers: corsHeaders }
       );
     }
 
+    const models = getModelChain();
     let response: Response | null = null;
-    const startIndex = keyIndex;
+    let lastFailInfo = "";
 
-    for (let attempt = 0; attempt < keys.length; attempt++) {
-      const currentIdx = (startIndex + attempt) % keys.length;
-      keyIndex = (currentIdx + 1) % keys.length;
-      const apiKey = keys[currentIdx];
+    for (const model of models) {
+      const startIndex = keyIndex;
+      let authBlockedCount = 0;
+      const payload: Record<string, unknown> = {
+        model,
+        messages: finalMessages,
+        temperature: 0.5,
+        max_tokens: 1100,
+        stream: true,
+      };
+      if (model.startsWith("openai/gpt-oss")) {
+        payload.reasoning_effort = "low";
+      }
+      const payloadStr = JSON.stringify(payload);
 
-      try {
-        response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
-            messages: finalMessages,
-            temperature: 0.6,
-            max_tokens: 900,
-            stream: true,
-          }),
-          signal: AbortSignal.timeout(20000),
-        });
+      for (let attempt = 0; attempt < keys.length; attempt++) {
+        const currentIdx = (startIndex + attempt) % keys.length;
+        keyIndex = (currentIdx + 1) % keys.length;
+        const apiKey = keys[currentIdx];
 
-        if (response.ok) {
+        try {
+          response = await fetch(`${aiBaseUrl}/chat/completions`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+            },
+            body: payloadStr,
+            signal: AbortSignal.timeout(20000),
+          });
+
+          if (response.ok) {
+            break;
+          }
+
+          const errBody = await response.text().catch(() => "");
+          lastFailInfo = `model=${model} key#${currentIdx} HTTP ${response.status}: ${errBody.slice(0, 300)}`;
+          console.warn(`[api/chat] Groq fallo: ${lastFailInfo}`);
+
+          // Si el modelo fue retirado o no existe (404 / 400 model_*), pasar directo al siguiente modelo
+          if (
+            response.status === 404 ||
+            (response.status === 400 && /model_not_found|decommissioned|not supported/i.test(errBody))
+          ) {
+            response = null;
+            break;
+          }
+
+          // Errores recuperables por llave (429 cuota, 401/403 llave/región bloqueada, 5xx servidor) → rotar llave
+          if (
+            response.status === 429 ||
+            response.status === 401 ||
+            response.status === 403 ||
+            response.status >= 500
+          ) {
+            if (response.status === 401 || response.status === 403) {
+              authBlockedCount += 1;
+            }
+            response = null;
+            continue;
+          }
+
+          // Otro 4xx distinto: probar siguiente modelo por si es incompatibilidad de parámetro
+          response = null;
           break;
+        } catch (err: unknown) {
+          lastFailInfo = `model=${model} key#${currentIdx} exception: ${err instanceof Error ? err.message : String(err)}`;
+          console.warn(`[api/chat] Groq intento fallido: ${lastFailInfo}`);
+          response = null;
         }
+      }
 
-        if (
-          response.status !== 429 &&
-          response.status !== 401 &&
-          response.status !== 403 &&
-          response.status < 500
-        ) {
-          return NextResponse.json(
-            { error: "No pudimos procesar tu pregunta. Intenta de nuevo o escríbenos por WhatsApp." },
-            { status: 400, headers: corsHeaders }
-          );
-        }
-      } catch (err: any) {
-        console.warn("[api/chat] Groq attempt failed:", err?.message || err);
+      if (response && response.ok) {
+        break;
+      }
+
+      // Si TODAS las llaves devolvieron 401/403 (región o cuenta bloqueada), no repetir con otros modelos
+      if (authBlockedCount === keys.length) {
+        break;
       }
     }
 
     if (!response || !response.ok) {
+      console.error("[api/chat] Todos los modelos y llaves fallaron:", lastFailInfo);
       return NextResponse.json(
         { error: "El asistente está ocupado en este momento. Escríbenos directo por WhatsApp para atenderte al instante." },
         { status: 503, headers: corsHeaders }
@@ -165,8 +300,8 @@ export async function POST(req: Request) {
         Connection: "keep-alive",
       },
     });
-  } catch (error: any) {
-    console.error("[api/chat] Unexpected error:", error?.message || error);
+  } catch (error: unknown) {
+    console.error("[api/chat] Error inesperado:", error instanceof Error ? error.message : error);
     return NextResponse.json(
       { error: "Ocurrió un problema momentáneo. Escríbenos directo por WhatsApp." },
       { status: 500, headers: corsHeaders }

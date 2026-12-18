@@ -1,97 +1,42 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
-import fs from "fs";
-import path from "path";
 import { checkRateLimit, getCorsHeaders, isOriginForbidden } from "@/lib/apiSecurity";
+import { getLivePricingConfig, type GlobalPricingConfig } from "@/lib/pricingConfig";
 
 // Contador en memoria para rotación round-robin de llaves
 let keyIndex = 0;
 
-// Caché corta (60s) del precio vigente para que el bot siempre coincida con /api/price
-const PRICE_CACHE_TTL_MS = 60 * 1000;
-let priceCache: { price: number; comparePrice: number; fetchedAt: number } | null = null;
+function buildSystemPrompt(pricing: GlobalPricingConfig): string {
+  const b = pricing.packages.bodega;
+  const c = pricing.packages.comercial;
+  const p = pricing.packages.pro;
+  const fmt = (pkg: typeof b, tag = "") =>
+    `${pkg.label}${tag} — $${pkg.price} USD (pago único) · ${pkg.cajasLabel}: ${pkg.description} Incluye: ${pkg.features.join("; ")}. Renovación anual opcional de soporte y servicios en internet: $${pkg.renewal} USD/año.`;
 
-const DEFAULT_PRICE = 50;
-const DEFAULT_COMPARE_PRICE = 99;
-const DB_FILE_PATH = path.join(process.cwd(), "db", "price_config.json");
-
-function readLocalPrice(): { price: number; comparePrice: number } {
-  try {
-    if (fs.existsSync(DB_FILE_PATH)) {
-      const json = JSON.parse(fs.readFileSync(DB_FILE_PATH, "utf-8"));
-      const price =
-        json && typeof json.price === "number" && json.price > 0
-          ? json.price
-          : DEFAULT_PRICE;
-      const comparePrice =
-        json && typeof json.comparePrice === "number" && json.comparePrice > 0
-          ? json.comparePrice
-          : DEFAULT_COMPARE_PRICE;
-      return { price, comparePrice };
-    }
-  } catch {
-    // fallback silencioso al precio por defecto
-  }
-  return { price: DEFAULT_PRICE, comparePrice: DEFAULT_COMPARE_PRICE };
-}
-
-async function getLivePrice(): Promise<{ price: number; comparePrice: number }> {
-  const now = Date.now();
-  if (priceCache && now - priceCache.fetchedAt < PRICE_CACHE_TTL_MS) {
-    return { price: priceCache.price, comparePrice: priceCache.comparePrice };
-  }
-
-  const local = readLocalPrice();
-  let price = local.price;
-  let comparePrice = local.comparePrice;
-
-  try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-    if (supabaseUrl && supabaseKey) {
-      const supabase = createClient(supabaseUrl, supabaseKey);
-      const { data } = await supabase
-        .from("device_pairings")
-        .select("primary_device_id, monitor_device_id")
-        .in("primary_device_id", ["GLOBAL_LICENSE_PRICE", "GLOBAL_COMPARE_PRICE"]);
-
-      if (Array.isArray(data)) {
-        for (const row of data) {
-          const parsed = parseInt(String(row.monitor_device_id || ""), 10);
-          if (!isNaN(parsed) && parsed > 0) {
-            if (row.primary_device_id === "GLOBAL_LICENSE_PRICE") price = parsed;
-            if (row.primary_device_id === "GLOBAL_COMPARE_PRICE") comparePrice = parsed;
-          }
-        }
-      }
-    }
-  } catch (err: unknown) {
-    console.warn("[api/chat] No se pudo leer precio de Supabase, usando respaldo local:", err instanceof Error ? err.message : err);
-  }
-
-  priceCache = { price, comparePrice, fetchedAt: now };
-  return { price, comparePrice };
-}
-
-function buildSystemPrompt(price: number, comparePrice: number): string {
   return `Eres el asistente de ventas y soporte oficial de Precios al Día ("Actualizado donde vayas"), el sistema de caja, ventas e inventario diseñado para comercios en Venezuela (bodegas, abastos, minimarkets, farmacias, charcuterías, quincallas, licorerías, ferreterías y tiendas).
 
 REGLAS DE ESTILO:
 - Responde siempre en español venezolano cercano, claro y breve (máximo 2 o 3 párrafos cortos o viñetas).
-- Cero tecnicismos raros: evita palabras como "LAN", "PWA", "offline-first", "Kardex" o "stock" sueltas; usa palabras de mostrador ("mercancía", "usando solo tu router aunque se caiga el internet", "historial de movimientos", "recibo").
+- Cero tecnicismos raros: evita palabras como "LAN", "PWA", "offline-first", "Kardex" o "stock" sueltas; usa palabras de mostrador ("mercancía", "usando solo tu router aunque se caiga el internet", "historial de movimientos", "recibo", "a tasa oficial BCV" o "al cambio oficial BCV" — nunca digas "al tipo oficial del BCV").
 - Nunca inventes funciones ni precios distintos a los reales.
 - Si el cliente quiere probar, instalar o comprar, invítalo a girar la Ruleta de Días Gratis en la página, bajar la app en Descargas o escribir directo al WhatsApp oficial +58 412-4340546.
 
+PAQUETES OFICIALES VIGENTES (pago único permanente de por vida, sin mensualidades obligatorias):
+1) ${fmt(b)}
+2) ${fmt(c, " (Más elegido)")}
+3) ${fmt(p)}
+
+REGLA DE TRANQUILIDAD DE LOS PAQUETES:
+- Si el cliente decide no renovar el año de Servicio Técnico y servicios en internet, su caja local NUNCA se apaga y sigue vendiendo normal; solo se pausan los servicios que usan internet (respaldo diario en internet, Supervisor remoto y Foto IA) hasta que decida renovar.
+- Formas de pago: dólares, Bolívares a tasa oficial BCV, Pago Móvil o Binance.
+
 DATOS REALES DE PRECIOS AL DÍA (v2.3.62):
-- Precio vigente en la web: $${price} USD pago único de por vida para 1 Caja Principal + Modo Supervisor en tu celular (sin mensualidades obligatorias; precio regular $${comparePrice} USD). Se paga al cambio oficial BCV en Bolívares, Pago Móvil, divisas o Binance. Si el negocio necesita varias cajas adicionales conectadas al mismo router, se cotizan aparte según la cantidad de cajas.
 - Sin internet: la Caja Principal corre en una computadora Windows y las demás cajas (otras PC o celulares Android con la App oficial) se conectan por el mismo router del local aunque se caiga el internet. Si se va la luz, protege los datos y recupera automáticamente el último respaldo.
-- App Android para Caja (v2.3.62): descarga directa desde la sección Descargas de la web; convierte un celular Android en caja adicional con escáner por cámara e impresión remota por Wi-Fi del local.
-- Monedas y cobro: USD, Bolívares con tasa oficial BCV automática y Pesos Colombianos (COP). Vueltos exactos en 1 toque, pagos mixtos (efectivo, Pago Móvil, punto, Biopago), fiados y saldo a favor de clientes. Soporta Caja Compartida (gaveta única entre varias cajas) o gavetas separadas.
-- Inventario y carga ultra rápida: presentaciones multinivel (bulto, paquete, unidad) y venta por peso. Trae 1.266 fotos venezolanas listas sin internet + búsqueda en vivo en tiendas venezolanas (Farmatodo, Locatel, InstaMarket, TuttoFarma). Además permite cargar mercancía sacándole una foto a la factura del proveedor (IA) o importando Excel/CSV.
-- Control desde el celular del dueño (Supervisor): se instala con 1 código QR sin ocupar memoria, muestra ventas del día, lista inteligente de Compras por WhatsApp y envía alertas al celular incluso con la app cerrada (anulaciones, cierres de caja, conteos y agotados).
+- App Android para Caja (v2.3.62): descarga directa desde la sección Descargas de la web; convierte un celular Android en caja adicional con escáner por cámara e impresión remota en el mismo router.
+- Monedas y cobro: USD, Bolívares a tasa oficial BCV automática y Pesos Colombianos (COP). Vueltos exactos en 1 toque, pagos mixtos (efectivo, Pago Móvil, punto, Biopago), fiados y saldo a favor de clientes.
+- Inventario y carga ultra rápida: presentaciones por bulto, paquete, unidad y venta por peso. Trae 1.266 fotos venezolanas listas sin internet + búsqueda en vivo en tiendas venezolanas (Farmatodo, Locatel, InstaMarket, TuttoFarma). Además permite cargar mercancía sacándole una foto a la factura del proveedor (IA, en Plan Dueño Total) o importando Excel/CSV.
 - Seguridad anti-fugas: 9 acciones delicadas configurables en 3 niveles (Libre, Con Carnet/PIN del encargado u Oculto) y Conteo Ciego para que el empleado cuente mercancía sin ver las cantidades del sistema.
-- Respaldos: copia automática cada 30 min en la computadora + respaldo diario automático en internet + traspaso seguro entre equipos con código temporal de 24 horas.
-- Fiscal (SENIAT): no sustituye máquina fiscal, pero incluye ayuda fiscal opcional (IGTF 3% en divisas, C.I./RIF, Domicilio Fiscal y Libro de Ventas en Excel/CSV listo para tu contador).
+- Respaldos: copia automática cada 30 min en la computadora + respaldo diario automático en internet (Plan Comercial y Dueño Total) + traspaso seguro entre equipos con código temporal de 24 horas.
+- Fiscal (SENIAT): no sustituye máquina fiscal, pero incluye ayuda fiscal opcional (IGTF 3% en divisas, C.I./RIF, Domicilio Fiscal y Libro de Ventas en Excel/CSV listo para tu contador en Plan Dueño Total).
 - Contacto oficial único: WhatsApp +58 412-4340546.`;
 }
 
@@ -175,9 +120,9 @@ export async function POST(req: Request) {
       );
     }
 
-    const { price, comparePrice } = await getLivePrice();
+    const { config: livePricing } = await getLivePricingConfig();
     const finalMessages = [
-      { role: "system", content: buildSystemPrompt(price, comparePrice) },
+      { role: "system", content: buildSystemPrompt(livePricing) },
       ...sanitized,
     ];
 

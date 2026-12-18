@@ -3755,6 +3755,280 @@
     .sound-toggle .icon-sound-off { display: none; }
     .sound-toggle.is-muted .icon-sound-on { display: none; }
     .sound-toggle.is-muted .icon-sound-off { display: block; color: var(--text-muted); }
+    /* ========================================================
+       GRID DE 3 PAQUETES COMERCIALES (CASO-023)
+       ======================================================== */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+      align-items: stretch;
+      margin-top: var(--space-5);
+    }
+    @media (max-width: 980px) {
+      .packages-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-inline: auto;
+      }
+    }
+    .pkg-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .pkg-card--featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, color-mix(in oklch, var(--primary-soft) 55%, var(--bg)) 0%, var(--bg) 38%);
+      box-shadow: 0 18px 40px rgba(1, 105, 111, 0.14);
+    }
+    .pkg-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      color: var(--primary-contrast);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(1, 105, 111, 0.28);
+    }
+    .pkg-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pkg-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .pkg-cajas {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pkg-cajas i,
+    .pkg-cajas svg {
+      width: 14px;
+      height: 14px;
+    }
+    .pkg-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 2px 0 0;
+    }
+    .pkg-price-wrap {
+      padding: 12px 0 10px;
+      border-block: 1px solid var(--border);
+    }
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .pkg-currency {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .pkg-amount {
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .pkg-period {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .pkg-bs {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .pkg-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .pkg-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .pkg-list li i,
+    .pkg-list li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pkg-renewal {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+    .pkg-renewal strong {
+      color: var(--text);
+    }
+    .pkg-cta {
+      width: 100%;
+      min-height: 46px;
+      justify-content: center;
+    }
+    .pkg-rule-banner {
+      margin-top: var(--space-5);
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .pkg-rule-banner i,
+    .pkg-rule-banner svg {
+      width: 22px;
+      height: 22px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .pkg-bcv-foot {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: var(--space-3);
+    }
+    .secret-pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .secret-pkg-row {
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .secret-pkg-row-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .secret-field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .secret-field-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-heading);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      font-family: var(--font-body);
+    }
+    .secret-field-textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-heading);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      outline: none;
+      resize: vertical;
+      font-family: var(--font-body);
+    }
+    .secret-pkg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .secret-pkg-tab {
+      min-height: 36px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .secret-pkg-tab.is-active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+    .secret-pkg-panel {
+      display: none;
+    }
+    .secret-pkg-panel.is-active {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -3808,7 +4082,7 @@
             <span class="dot" aria-hidden="true"></span>
             <span>Actualizado donde vayas</span>
             <span class="eyebrow-sep">•</span>
-            <span>Pago Único <strong data-price-dollar>$50</strong></span>
+            <span>Desde <strong data-price-dollar>$100</strong></span>
           </div>
           <h1 class="hero-title" id="hero-title" style="font-size: clamp(2.35rem, 1.85rem + 2.6vw, 4.1rem);">
             Cobra sin descuadres.<br />
@@ -3832,7 +4106,7 @@
             </a>
           </div>
           <div class="hero-trust-badge">
-            <span class="trust-item"><i data-lucide="check-circle-2" aria-hidden="true"></i> Un solo pago de <strong data-price-dollar>$50</strong></span>
+            <span class="trust-item"><i data-lucide="check-circle-2" aria-hidden="true"></i> Pago único desde <strong data-price-dollar>$100</strong></span>
             <span class="trust-dot">•</span>
             <span class="trust-item"><i data-lucide="wifi-off" aria-hidden="true"></i> Funciona sin internet</span>
             <span class="trust-dot">•</span>
@@ -4108,98 +4382,142 @@
     <!-- ============ BLOQUE 5: PRECIO TRANSPARENTE Y GARANTÍA REAL ============ -->
     <section id="precios" class="section-pad animate-in fade-in" aria-labelledby="pricing-title" style="background: var(--surface-2); border-block: 1px solid var(--border);">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Precio Claro y Sin Sorpresas</span>
-          <h2 class="section-title" id="pricing-title">Un solo pago. Sin mensualidades.</h2>
-          <p class="section-lead">Deja de regalar dinero en rentas mensuales. Pagas una sola vez y trabajas tranquilo para siempre.</p>
+        <div class="section-head reveal" style="text-align: center; margin-inline: auto;">
+          <span class="section-eyebrow">Paquetes Claros y Sin Sorpresas</span>
+          <h2 class="section-title" id="pricing-title">Un solo pago según el tamaño de tu negocio</h2>
+          <p class="section-lead" style="max-width: 60ch; margin-inline: auto;">Elige tu paquete hoy. Todos incluyen <strong>licencia local permanente</strong> y <strong>1 año de Soporte Técnico</strong> — sin mensualidades obligatorias.</p>
         </div>
 
         <div class="roi-anchor-banner reveal">
           <i data-lucide="piggy-bank" aria-hidden="true"></i>
-          <span><strong>Haz la cuenta:</strong> otros sistemas cobran entre $25 y $40 todos los meses ($300+ al año). Aquí pagas <strong data-price-dollar>$50</strong> una sola vez — menos de lo que cuesta un solo descuadre de caja.</span>
+          <span><strong>Haz la cuenta:</strong> otros sistemas cobran entre $25 y $40 todos los meses ($300+ al año). Aquí pagas <strong>una sola vez desde <span data-price-dollar>$100</span></strong> y la caja es tuya para siempre.</span>
         </div>
 
-        <div class="pricing-wrap reveal">
-          <div class="pricing-content">
-            <h3>Todo lo que necesitas incluido desde el día 1</h3>
-            <p>Sin letras pequeñas ni cobros ocultos por actualizaciones.</p>
-            <div class="pricing-benefit-list">
-              <div class="pricing-benefit-item">
-                <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                <div class="pricing-benefit-text">
-                  <h4>Vende sin internet y crece a varias cajas</h4>
-                  <p>Tu PC principal trabaja 100% sin conexión y cuando quieras puedes sumar cajas adicionales conectadas a tu mismo router (con gaveta separada o Caja Compartida).</p>
-                </div>
-              </div>
-              <div class="pricing-benefit-item">
-                <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                <div class="pricing-benefit-text">
-                  <h4>Vigila tu negocio y recibe alertas en tu celular</h4>
-                  <p>Escanea un código QR con tu teléfono para ver ventas, usar la lista inteligente de compras y recibir alertas reales incluso con la app cerrada.</p>
-                </div>
-              </div>
-              <div class="pricing-benefit-item">
-                <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                <div class="pricing-benefit-text">
-                  <h4>Carga facturas con foto (IA), 1.266 fotos y Conteo Ciego</h4>
-                  <p>USD, Bs (tasa BCV automática) y COP; 1.266 fotos venezolanas listas sin internet + búsqueda en Farmatodo y Locatel; fiados, nómina simple, ayuda fiscal opcional (IGTF 3% y Libro de Ventas) y auditoría en PDF.</p>
-                </div>
-              </div>
-              <div class="pricing-benefit-item">
-                <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                <div class="pricing-benefit-text">
-                  <h4>Respaldos automáticos cada 30 min y soporte humano</h4>
-                  <p>Copia automática en tu equipo cada 30 min + respaldo diario automático en internet y traspaso seguro entre equipos con código temporal de 24 horas.</p>
-                </div>
-              </div>
+        <div class="packages-grid reveal" id="packagesGrid">
+          <!-- PLAN BODEGA -->
+          <article class="pkg-card">
+            <div class="pkg-head">
+              <h3 class="pkg-name" data-pkg-name="bodega">Plan Bodega</h3>
+              <span class="pkg-cajas"><i data-lucide="monitor" aria-hidden="true"></i> <span data-pkg-cajas="bodega">1 caja</span></span>
+              <p class="pkg-desc" data-pkg-desc="bodega">Ideal para bodegas y negocios de un solo mostrador que quieren dejar el cuaderno.</p>
             </div>
-          </div>
-
-          <div class="pricing-box">
-            <span class="pricing-badge">Pago Único</span>
-
-            <span class="price-anchor" data-price-compare>$99.00 USD</span>
-            <div class="price-main">
-              <span class="price-currency">$</span>
-              <span class="price-amount" data-price-amount>50</span>
-              <span class="price-period">/ Un solo pago (Sin rentas)</span>
-            </div>
-            <span class="price-note">1 Caja Principal + Modo Supervisor en tu celular</span>
-            <span style="display:block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">¿Necesitas cajas adicionales conectadas a tu mismo router? Se cotizan aparte.</span>
-            <div class="price-bs" id="priceBsContainer" style="font-size: 1.15rem; font-weight: 700; color: var(--primary); margin: var(--space-2) 0; text-align: center; display: none;">
-              o <span id="priceBsAmount">...</span> Bs.
-              <div id="bcvRateNote" style="font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px;">
-                Tasa oficial BCV de hoy: <span id="bcvRateValue">...</span> Bs/$
+            <div class="pkg-price-wrap">
+              <div class="pkg-price-row">
+                <span class="pkg-currency">$</span>
+                <span class="pkg-amount" data-pkg-price="bodega">100</span>
+                <span class="pkg-period">USD · pago único</span>
               </div>
+              <div class="pkg-bs" data-pkg-bs="bodega">Pagadero en Bs a tasa oficial BCV</div>
             </div>
-            <div class="price-bcv">
-              <i data-lucide="info" style="display:inline-block; width:14px; height:14px; vertical-align:middle; margin-right:4px;" aria-hidden="true"></i>
-              Puedes pagar en USD o Bolívares a tasa BCV
+            <ul class="pkg-list" data-pkg-list="bodega">
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Caja completa sin internet (USD, Bs BCV y COP)</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Vueltos exactos en 1 toque, pagos mixtos y fiados</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>1.266 fotos venezolanas listas sin internet</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Venta por bulto, paquete, unidad o peso</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Roles con PIN/carnet y respaldos en tu PC</span></li>
+            </ul>
+            <div class="pkg-renewal">
+              <strong>Soporte anual opcional:</strong> <span data-pkg-renewal="bodega">$35</span>/año después del primer año.
             </div>
-
-            <button class="btn btn-primary" type="button" data-open-wheel style="width: 100%; justify-content: center;">
-              <i data-lucide="gift" aria-hidden="true"></i>
-              Probar Gratis Primero (Ruleta)
-            </button>
-            <a class="btn btn-wa"
-               href="https://wa.me/584124340546?text=Hola%2C%20quiero%20adquirir%20la%20licencia%20de%20Precios%20al%20D%C3%ADa"
+            <a class="btn btn-wa pkg-cta"
+               data-pkg-wa="bodega"
+               href="https://wa.me/584124340546?text=Hola%2C%20me%20interesa%20el%20Plan%20Bodega%20(%24100%20USD%2C%201%20caja)%20de%20Precios%20al%20D%C3%ADa."
                target="_blank" rel="noopener noreferrer"
-               onclick="if(typeof gtag==='function'){gtag('event','click_whatsapp_asesor',{'event_category':'lead','event_label':'Tarjeta Precios WhatsApp'});}"
-               style="margin-top: var(--space-2); width: 100%;">
+               onclick="if(typeof gtag==='function'){gtag('event','click_plan_bodega',{'event_category':'lead'});}">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px" aria-hidden="true"><use href="#icon-wa"></use></svg>
-              Activar mi Licencia por WhatsApp
+              <span data-pkg-cta-label="bodega">Elegir Plan Bodega</span>
             </a>
+          </article>
 
-            <div class="pricing-guarantee">
-              <div class="pricing-guarantee-header">
-                <i data-lucide="shield-check" aria-hidden="true"></i>
-                <span>Pruébalo antes de pagar (5 a 14 días gratis)</span>
-              </div>
-              <p class="pricing-guarantee-text">
-                Usa el sistema real en tu negocio con tu premio de la ruleta y activa tu licencia solo cuando estés 100% seguro.
-              </p>
+          <!-- PLAN COMERCIAL (MÁS ELEGIDO) -->
+          <article class="pkg-card pkg-card--featured">
+            <span class="pkg-badge">Más elegido</span>
+            <div class="pkg-head">
+              <h3 class="pkg-name" data-pkg-name="comercial">Plan Comercial</h3>
+              <span class="pkg-cajas"><i data-lucide="layers" aria-hidden="true"></i> <span data-pkg-cajas="comercial">Hasta 3 cajas</span></span>
+              <p class="pkg-desc" data-pkg-desc="comercial">Para abastos, minimarkets y charcuterías con varios empleados vendiendo al mismo tiempo.</p>
             </div>
-          </div>
+            <div class="pkg-price-wrap">
+              <div class="pkg-price-row">
+                <span class="pkg-currency">$</span>
+                <span class="pkg-amount" data-pkg-price="comercial">200</span>
+                <span class="pkg-period">USD · pago único</span>
+              </div>
+              <div class="pkg-bs" data-pkg-bs="comercial">Pagadero en Bs a tasa oficial BCV</div>
+            </div>
+            <ul class="pkg-list" data-pkg-list="comercial">
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span><strong>Todo lo del Plan Bodega</strong></span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Varias cajas conectadas al mismo router (PC o Android)</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Caja Compartida (gaveta única) o gavetas separadas</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Conteo Ciego para evitar robos y faltantes</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Nómina simple (adelantos, pagos y descuentos)</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Respaldo diario automático en internet (1er año incluido)</span></li>
+            </ul>
+            <div class="pkg-renewal">
+              <strong>Soporte y respaldo en internet opcional:</strong> <span data-pkg-renewal="comercial">$60</span>/año después del 1er año.
+            </div>
+            <a class="btn btn-primary pkg-cta"
+               data-pkg-wa="comercial"
+               href="https://wa.me/584124340546?text=Hola%2C%20me%20interesa%20el%20Plan%20Comercial%20(%24200%20USD%2C%20hasta%203%20cajas)%20de%20Precios%20al%20D%C3%ADa."
+               target="_blank" rel="noopener noreferrer"
+               onclick="if(typeof gtag==='function'){gtag('event','click_plan_comercial',{'event_category':'lead'});}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px" aria-hidden="true"><use href="#icon-wa"></use></svg>
+              <span data-pkg-cta-label="comercial">Elegir Plan Comercial</span>
+            </a>
+          </article>
+
+          <!-- PLAN DUEÑO TOTAL -->
+          <article class="pkg-card">
+            <div class="pkg-head">
+              <h3 class="pkg-name" data-pkg-name="pro">Plan Dueño Total</h3>
+              <span class="pkg-cajas"><i data-lucide="crown" aria-hidden="true"></i> <span data-pkg-cajas="pro">Hasta 5 cajas</span></span>
+              <p class="pkg-desc" data-pkg-desc="pro">Control total desde tu celular con alertas, foto de facturas y reportes listos para tu contador.</p>
+            </div>
+            <div class="pkg-price-wrap">
+              <div class="pkg-price-row">
+                <span class="pkg-currency">$</span>
+                <span class="pkg-amount" data-pkg-price="pro">350</span>
+                <span class="pkg-period">USD · pago único</span>
+              </div>
+              <div class="pkg-bs" data-pkg-bs="pro">Pagadero en Bs a tasa oficial BCV</div>
+            </div>
+            <ul class="pkg-list" data-pkg-list="pro">
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span><strong>Todo lo del Plan Comercial</strong></span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Hasta 5 cajas conectadas al mismo router (PC o Android)</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Modo Supervisor remoto en tu celular con alertas en vivo</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Carga de facturas por foto (IA) en segundos</span></li>
+              <li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>Libro de Ventas en Excel/CSV listo para tu contador</span></li>
+            </ul>
+            <div class="pkg-renewal">
+              <strong>Soporte, Supervisor y Foto IA opcional:</strong> <span data-pkg-renewal="pro">$90</span>/año después del 1er año.
+            </div>
+            <a class="btn btn-wa pkg-cta"
+               data-pkg-wa="pro"
+               href="https://wa.me/584124340546?text=Hola%2C%20me%20interesa%20el%20Plan%20Due%C3%B1o%20Total%20(%24350%20USD%2C%20hasta%205%20cajas)%20de%20Precios%20al%20D%C3%ADa."
+               target="_blank" rel="noopener noreferrer"
+               onclick="if(typeof gtag==='function'){gtag('event','click_plan_pro',{'event_category':'lead'});}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px" aria-hidden="true"><use href="#icon-wa"></use></svg>
+              <span data-pkg-cta-label="pro">Elegir Plan Dueño Total</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="pkg-rule-banner reveal">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <span><strong>Tranquilidad garantizada:</strong> si después del primer año decides no renovar el Servicio Técnico y servicios en internet, <strong>tu caja nunca se apaga</strong> y sigues vendiendo normal. Solo se pausan los servicios que usan internet (respaldo diario, Supervisor remoto y Foto IA) hasta que quieras renovar.</span>
+        </div>
+
+        <div class="pkg-bcv-foot reveal" id="priceBsContainer" style="display: none;">
+          Montos en Bolívares calculados con la tasa oficial BCV de hoy: <strong id="bcvRateValue">...</strong> Bs/$ · También aceptamos USD, Pago Móvil y Binance.
+          <span id="priceBsAmount" style="display:none;"></span>
+          <span id="bcvRateNote" style="display:none;"></span>
+        </div>
+
+        <div style="text-align: center; margin-top: var(--space-5);" class="reveal">
+          <button class="btn btn-primary" type="button" data-open-wheel>
+            <i data-lucide="gift" aria-hidden="true"></i>
+            Pruébalo gratis antes de pagar (Ruleta 5 a 14 días)
+          </button>
         </div>
 
         <div class="trust-strip reveal">
@@ -5218,8 +5536,13 @@
       function chatGetLocalFallbackReply(text) {
         var q = (text || "").toLowerCase();
         var price = chatGetLivePriceLabel();
-        if (/(precio|costo|cuesta|mensualidad|pago|cuanto vale|cuánto vale|plan)/.test(q)) {
-          return "El sistema cuesta **" + price + " pago único de por vida** (sin mensualidades) para 1 Caja Principal + Modo Supervisor en tu celular. Puedes pagar en dólares, Bolívares a tasa BCV, Pago Móvil o Binance. Si necesitas cajas adicionales en el mismo local, te las cotizamos aparte.";
+        if (/(precio|costo|cuesta|mensualidad|pago|cuanto vale|cuánto vale|plan|paquete|bodega|comercial|dueño total|dueno total)/.test(q)) {
+          var pkgs = window.CURRENT_PACKAGES || {
+            bodega: { label: "Plan Bodega", cajasLabel: "1 caja", price: 100, renewal: 35 },
+            comercial: { label: "Plan Comercial", cajasLabel: "Hasta 3 cajas", price: 200, renewal: 60 },
+            pro: { label: "Plan Dueño Total", cajasLabel: "Hasta 5 cajas", price: 350, renewal: 90 }
+          };
+          return "Tenemos **3 paquetes de pago único permanente** (sin mensualidades obligatorias):\n- **" + pkgs.bodega.label + " ($" + pkgs.bodega.price + " USD · " + pkgs.bodega.cajasLabel + ").** Soporte anual opcional: $" + pkgs.bodega.renewal + "/año.\n- **" + pkgs.comercial.label + " ($" + pkgs.comercial.price + " USD · " + pkgs.comercial.cajasLabel + " · Más elegido).** Renovación opcional: $" + pkgs.comercial.renewal + "/año.\n- **" + pkgs.pro.label + " ($" + pkgs.pro.price + " USD · " + pkgs.pro.cajasLabel + ").** Renovación opcional: $" + pkgs.pro.renewal + "/año.\n\nSi no renuevas el año de soporte, tu caja **nunca se apaga**. Puedes pagar en USD, Bolívares a tasa oficial BCV, Pago Móvil o Binance.";
         }
         if (/(internet|offline|sin señal|sin conexion|sin conexión|luz|router|wifi)/.test(q)) {
           return "Funciona **100% sin internet** usando solo el router de tu local: tu PC principal lleva las ventas y las demás cajas (otras PC o celulares Android) se conectan por Wi-Fi interno aunque se caiga el internet. Si se va la luz, guarda copias cada 30 minutos y recupera el último respaldo sola.";
@@ -5544,51 +5867,149 @@
     </div>
   </div>
 
-  <!-- ============ MODAL ZONA OCULTA (ADMIN PRECIO) ============ -->
+  <!-- ============ MODAL ZONA OCULTA (ADMIN MODULAR DE PAQUETES) ============ -->
   <div id="secretPriceModal" class="secret-modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="secretModalTitle">
-    <div class="secret-modal-card">
+    <div class="secret-modal-card" style="max-width: 500px;">
       <div class="secret-modal-header">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span class="secret-modal-badge">MODO ADMIN</span>
-          <h3 id="secretModalTitle" style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--text-heading);">Configurar Precio de Licencia</h3>
+          <h3 id="secretModalTitle" style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--text-heading);">Editar Paquetes (Global)</h3>
         </div>
         <button type="button" id="secretModalClose" class="secret-modal-close" aria-label="Cerrar modal">&times;</button>
       </div>
-      <div class="secret-modal-body">
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-          Este menú secreto permite cambiar el precio de la licencia y su precio de comparación (tachado) en tiempo real en toda la página (Hero, Tarjeta, FAQ y cálculo Tasa BCV).
+      <div class="secret-modal-body" style="max-height: 82vh; overflow-y: auto;">
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+          Edita nombre, cantidad de cajas, precio, renovación, descripción y beneficios de cada paquete. Al guardar en <strong>Supabase</strong> se actualiza para <strong>todos los clientes y el bot</strong>.
         </p>
-        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
-          <label for="secretAdminKeyInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Clave de Administrador (obligatoria):</label>
-          <input type="password" id="secretAdminKeyInput" autocomplete="current-password" placeholder="Ingresa ADMIN_PRICE_SECRET"
-                 style="width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 0.95rem; font-weight: 600; outline: none;" />
+        <div style="margin-bottom: 12px;">
+          <label for="secretAdminKeyInput" class="secret-field-label">Clave de Administrador (obligatoria):</label>
+          <input type="password" id="secretAdminKeyInput" autocomplete="current-password" placeholder="Ingresa ADMIN_PRICE_SECRET" class="secret-field-input" />
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
-          <label for="secretPriceInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Nuevo Precio en USD ($):</label>
-          <div style="position: relative; display: flex; align-items: center;">
-            <span style="position: absolute; left: 12px; font-weight: 700; color: var(--primary);">$</span>
-            <input type="number" id="secretPriceInput" min="1" max="10000" step="1" placeholder="Ej. 50"
-                   style="width: 100%; min-height: 44px; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
+
+        <div class="secret-pkg-tabs" role="tablist" aria-label="Seleccionar paquete a editar">
+          <button type="button" class="secret-pkg-tab is-active" data-secret-tab="bodega" role="tab" aria-selected="true">Bodega</button>
+          <button type="button" class="secret-pkg-tab" data-secret-tab="comercial" role="tab" aria-selected="false">Comercial</button>
+          <button type="button" class="secret-pkg-tab" data-secret-tab="pro" role="tab" aria-selected="false">Dueño Total</button>
+        </div>
+
+        <!-- TAB BODEGA -->
+        <div class="secret-pkg-panel is-active" data-secret-panel="bodega">
+          <div style="margin-bottom: 8px;">
+            <label for="pkgLabel_bodega" class="secret-field-label">Nombre del paquete</label>
+            <input type="text" id="pkgLabel_bodega" class="secret-field-input" />
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgCajas_bodega" class="secret-field-label">Cantidad de cajas</label>
+              <input type="number" id="pkgCajas_bodega" min="1" max="100" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgCajasLabel_bodega" class="secret-field-label">Texto de cajas (visible)</label>
+              <input type="text" id="pkgCajasLabel_bodega" placeholder="Ej. 1 caja" class="secret-field-input" />
+            </div>
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgPrice_bodega" class="secret-field-label">Pago único (USD)</label>
+              <input type="number" id="pkgPrice_bodega" min="1" max="50000" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgRenewal_bodega" class="secret-field-label">Renovación/año (USD)</label>
+              <input type="number" id="pkgRenewal_bodega" min="1" max="10000" step="1" class="secret-field-input" />
+            </div>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <label for="pkgDesc_bodega" class="secret-field-label">Descripción corta</label>
+            <input type="text" id="pkgDesc_bodega" class="secret-field-input" />
+          </div>
+          <div>
+            <label for="pkgFeatures_bodega" class="secret-field-label">Qué incluye (una línea por beneficio)</label>
+            <textarea id="pkgFeatures_bodega" class="secret-field-textarea"></textarea>
           </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
-          <label for="secretComparePriceInput" style="font-size: 12px; font-weight: 600; color: var(--text-heading);">Precio de Comparación (tachado) en USD ($):</label>
-          <div style="position: relative; display: flex; align-items: center;">
-            <span style="position: absolute; left: 12px; font-weight: 700; color: var(--text-muted);">$</span>
-            <input type="number" id="secretComparePriceInput" min="1" max="20000" step="1" placeholder="Ej. 99"
-                   style="width: 100%; min-height: 44px; padding: 10px 12px 10px 28px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text-heading); font-size: 1.1rem; font-weight: 700; outline: none;" />
+
+        <!-- TAB COMERCIAL -->
+        <div class="secret-pkg-panel" data-secret-panel="comercial">
+          <div style="margin-bottom: 8px;">
+            <label for="pkgLabel_comercial" class="secret-field-label">Nombre del paquete</label>
+            <input type="text" id="pkgLabel_comercial" class="secret-field-input" />
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgCajas_comercial" class="secret-field-label">Cantidad de cajas</label>
+              <input type="number" id="pkgCajas_comercial" min="1" max="100" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgCajasLabel_comercial" class="secret-field-label">Texto de cajas (visible)</label>
+              <input type="text" id="pkgCajasLabel_comercial" placeholder="Ej. Hasta 3 cajas" class="secret-field-input" />
+            </div>
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgPrice_comercial" class="secret-field-label">Pago único (USD)</label>
+              <input type="number" id="pkgPrice_comercial" min="1" max="50000" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgRenewal_comercial" class="secret-field-label">Renovación/año (USD)</label>
+              <input type="number" id="pkgRenewal_comercial" min="1" max="10000" step="1" class="secret-field-input" />
+            </div>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <label for="pkgDesc_comercial" class="secret-field-label">Descripción corta</label>
+            <input type="text" id="pkgDesc_comercial" class="secret-field-input" />
+          </div>
+          <div>
+            <label for="pkgFeatures_comercial" class="secret-field-label">Qué incluye (una línea por beneficio)</label>
+            <textarea id="pkgFeatures_comercial" class="secret-field-textarea"></textarea>
           </div>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+
+        <!-- TAB PRO / DUEÑO TOTAL -->
+        <div class="secret-pkg-panel" data-secret-panel="pro">
+          <div style="margin-bottom: 8px;">
+            <label for="pkgLabel_pro" class="secret-field-label">Nombre del paquete</label>
+            <input type="text" id="pkgLabel_pro" class="secret-field-input" />
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgCajas_pro" class="secret-field-label">Cantidad de cajas</label>
+              <input type="number" id="pkgCajas_pro" min="1" max="100" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgCajasLabel_pro" class="secret-field-label">Texto de cajas (visible)</label>
+              <input type="text" id="pkgCajasLabel_pro" placeholder="Ej. Hasta 5 cajas" class="secret-field-input" />
+            </div>
+          </div>
+          <div class="secret-pkg-grid">
+            <div>
+              <label for="pkgPrice_pro" class="secret-field-label">Pago único (USD)</label>
+              <input type="number" id="pkgPrice_pro" min="1" max="50000" step="1" class="secret-field-input" />
+            </div>
+            <div>
+              <label for="pkgRenewal_pro" class="secret-field-label">Renovación/año (USD)</label>
+              <input type="number" id="pkgRenewal_pro" min="1" max="10000" step="1" class="secret-field-input" />
+            </div>
+          </div>
+          <div style="margin-bottom: 8px;">
+            <label for="pkgDesc_pro" class="secret-field-label">Descripción corta</label>
+            <input type="text" id="pkgDesc_pro" class="secret-field-input" />
+          </div>
+          <div>
+            <label for="pkgFeatures_pro" class="secret-field-label">Qué incluye (una línea por beneficio)</label>
+            <textarea id="pkgFeatures_pro" class="secret-field-textarea"></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
           <button type="button" id="secretPriceSaveBtn" class="btn btn-primary" style="flex: 1; min-height: 44px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;">
-            Guardar y Aplicar
+            Guardar Todos los Paquetes
           </button>
-          <button type="button" id="secretPriceResetBtn" style="min-height: 44px; padding: 10px 14px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1.5px solid var(--border-strong); color: var(--text); border-radius: var(--radius-full); cursor: pointer; transition: background 0.2s;">
-            Restablecer ($50 / $99)
+          <button type="button" id="secretPriceResetBtn" style="min-height: 44px; padding: 10px 14px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1.5px solid var(--border-strong); color: var(--text); border-radius: var(--radius-full); cursor: pointer;">
+            Restablecer
           </button>
         </div>
         <div id="secretPriceToast" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: color-mix(in oklch, var(--success) 15%, transparent); border: 1px solid var(--success); color: var(--success); font-size: 12px; font-weight: 600; text-align: center;">
-          Precio actualizado correctamente.
+          Paquetes actualizados correctamente.
         </div>
       </div>
     </div>
@@ -5596,15 +6017,105 @@
 
   <script>
     (function() {
-      /* ---------- BCV Rate Fetch & Price calculation ---------- */
+      /* ---------- BCV Rate Fetch & Modular Packages Controller ---------- */
+      var PKG_IDS = ["bodega", "comercial", "pro"];
+      var DEFAULT_PACKAGES = {
+        bodega: {
+          id: "bodega",
+          label: "Plan Bodega",
+          maxCajas: 1,
+          cajasLabel: "1 caja",
+          price: 100,
+          renewal: 35,
+          description: "Ideal para bodegas y negocios de un solo mostrador que quieren dejar el cuaderno.",
+          features: [
+            "Caja completa sin internet (USD, Bs BCV y COP)",
+            "Vueltos exactos en 1 toque, pagos mixtos y fiados",
+            "1.266 fotos venezolanas listas sin internet",
+            "Venta por bulto, paquete, unidad o peso",
+            "Roles con PIN/carnet y respaldos en tu PC"
+          ]
+        },
+        comercial: {
+          id: "comercial",
+          label: "Plan Comercial",
+          maxCajas: 3,
+          cajasLabel: "Hasta 3 cajas",
+          price: 200,
+          renewal: 60,
+          description: "Para abastos, minimarkets y charcuterías con varios empleados vendiendo al mismo tiempo.",
+          features: [
+            "Todo lo del Plan Bodega",
+            "Varias cajas conectadas al mismo router (PC o Android)",
+            "Caja Compartida (gaveta única) o gavetas separadas",
+            "Conteo Ciego para evitar robos y faltantes",
+            "Nómina simple (adelantos, pagos y descuentos)",
+            "Respaldo diario automático en internet (1er año incluido)"
+          ]
+        },
+        pro: {
+          id: "pro",
+          label: "Plan Dueño Total",
+          maxCajas: 5,
+          cajasLabel: "Hasta 5 cajas",
+          price: 350,
+          renewal: 90,
+          description: "Control total desde tu celular con alertas, foto de facturas y reportes listos para tu contador.",
+          features: [
+            "Todo lo del Plan Comercial",
+            "Hasta 5 cajas conectadas al mismo router (PC o Android)",
+            "Modo Supervisor remoto en tu celular con alertas en vivo",
+            "Carga de facturas por foto (IA) en segundos",
+            "Libro de Ventas en Excel/CSV listo para tu contador"
+          ]
+        }
+      };
+
+      function cloneDefaultPackages() {
+        var copy = {};
+        PKG_IDS.forEach(function (id) {
+          var d = DEFAULT_PACKAGES[id];
+          copy[id] = {
+            id: d.id,
+            label: d.label,
+            maxCajas: d.maxCajas,
+            cajasLabel: d.cajasLabel,
+            price: d.price,
+            renewal: d.renewal,
+            description: d.description,
+            features: d.features.slice()
+          };
+        });
+        return copy;
+      }
+
+      window.CURRENT_PACKAGES = cloneDefaultPackages();
+      window.CURRENT_PRICE = DEFAULT_PACKAGES.bodega.price;
+      window.CURRENT_COMPARE_PRICE = 149;
+
       var cachedBcvRate = 0;
+
+      function updatePackageBsAmounts() {
+        var container = document.getElementById("priceBsContainer");
+        var rateSpan = document.getElementById("bcvRateValue");
+        if (cachedBcvRate > 0) {
+          if (rateSpan) {
+            rateSpan.textContent = cachedBcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          }
+          if (container) container.style.display = "block";
+          PKG_IDS.forEach(function (id) {
+            var el = document.querySelector('[data-pkg-bs="' + id + '"]');
+            var pkg = window.CURRENT_PACKAGES[id];
+            if (el && pkg) {
+              var totalBs = (pkg.price * cachedBcvRate).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              el.textContent = "o Bs " + totalBs + " (tasa oficial BCV)";
+            }
+          });
+        }
+      }
+
       async function fetchBcvRate() {
         var container = document.getElementById("priceBsContainer");
-        var amountSpan = document.getElementById("priceBsAmount");
-        var rateSpan = document.getElementById("bcvRateValue");
-        var rateNote = document.getElementById("bcvRateNote");
-        if (!container || !amountSpan || !rateSpan) return;
-
         try {
           if (cachedBcvRate <= 0) {
             var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -5615,27 +6126,13 @@
             var data = await res.json();
             cachedBcvRate = parseFloat(data.promedio);
           }
-          if (cachedBcvRate > 0) {
-            var currentPrice = window.CURRENT_PRICE || 50;
-            var totalBs = (currentPrice * cachedBcvRate).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            var rateFormatted = cachedBcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            amountSpan.textContent = totalBs;
-            rateSpan.textContent = rateFormatted;
-            if (rateNote) rateNote.style.display = "block";
-            container.style.display = "block";
-          }
+          updatePackageBsAmounts();
         } catch (err) {
           console.warn("Error fetching BCV rate:", err);
-          amountSpan.textContent = "al cambio BCV del día";
-          if (rateNote) rateNote.style.display = "none";
-          container.style.display = "block";
+          if (container) container.style.display = "none";
         }
       }
 
-      window.CURRENT_PRICE = 50;
-      window.CURRENT_COMPARE_PRICE = 99;
-
-      // Acceso seguro a localStorage (evita SecurityError en entornos sandboxed)
       function safeLocalGet(key) {
         try { return window.localStorage.getItem(key); } catch (err) { return null; }
       }
@@ -5660,64 +6157,191 @@
         }
       }
 
-      function applyPriceToDom(newPrice, newComparePrice) {
-        newPrice = parseInt(newPrice, 10);
-        if (isNaN(newPrice) || newPrice <= 0) return false;
+      function renderFeatureList(ul, features) {
+        if (!ul || !Array.isArray(features)) return;
+        ul.innerHTML = "";
+        features.forEach(function (feat) {
+          var li = document.createElement("li");
+          var icon = document.createElement("i");
+          icon.setAttribute("data-lucide", "check-circle-2");
+          icon.setAttribute("aria-hidden", "true");
+          var span = document.createElement("span");
+          if (/^todo lo del /i.test(feat)) {
+            var strong = document.createElement("strong");
+            strong.textContent = feat;
+            span.appendChild(strong);
+          } else {
+            span.textContent = feat;
+          }
+          li.appendChild(icon);
+          li.appendChild(span);
+          ul.appendChild(li);
+        });
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      }
 
-        var comparePrice;
-        if (newComparePrice !== undefined && newComparePrice !== null && newComparePrice !== "") {
-          comparePrice = parseInt(newComparePrice, 10);
-          if (isNaN(comparePrice) || comparePrice <= 0) comparePrice = window.CURRENT_COMPARE_PRICE || 99;
-        } else {
-          comparePrice = window.CURRENT_COMPARE_PRICE || 99;
+      function fillAdminModalFromState() {
+        PKG_IDS.forEach(function (id) {
+          var pkg = window.CURRENT_PACKAGES[id] || DEFAULT_PACKAGES[id];
+          var elLabel = document.getElementById("pkgLabel_" + id);
+          var elCajas = document.getElementById("pkgCajas_" + id);
+          var elCajasLbl = document.getElementById("pkgCajasLabel_" + id);
+          var elPrice = document.getElementById("pkgPrice_" + id);
+          var elRen = document.getElementById("pkgRenewal_" + id);
+          var elDesc = document.getElementById("pkgDesc_" + id);
+          var elFeat = document.getElementById("pkgFeatures_" + id);
+          if (elLabel) elLabel.value = pkg.label;
+          if (elCajas) elCajas.value = pkg.maxCajas;
+          if (elCajasLbl) elCajasLbl.value = pkg.cajasLabel;
+          if (elPrice) elPrice.value = pkg.price;
+          if (elRen) elRen.value = pkg.renewal;
+          if (elDesc) elDesc.value = pkg.description;
+          if (elFeat) elFeat.value = (pkg.features || []).join("\n");
+        });
+      }
+
+      function applyPackagesToDom(rawPackages, comparePrice) {
+        var nextPkgs = cloneDefaultPackages();
+        if (rawPackages && typeof rawPackages === "object") {
+          PKG_IDS.forEach(function (id) {
+            var src = rawPackages[id];
+            if (!src || typeof src !== "object") return;
+            var def = DEFAULT_PACKAGES[id];
+            var maxCajas = parseInt(src.maxCajas, 10);
+            if (isNaN(maxCajas) || maxCajas < 1) maxCajas = def.maxCajas;
+            var price = parseInt(src.price, 10);
+            if (isNaN(price) || price < 1) price = def.price;
+            var renewal = parseInt(src.renewal, 10);
+            if (isNaN(renewal) || renewal < 1) renewal = def.renewal;
+            var cajasLabel = typeof src.cajasLabel === "string" && src.cajasLabel.trim()
+              ? src.cajasLabel.trim()
+              : (maxCajas === 1 ? "1 caja" : "Hasta " + maxCajas + " cajas");
+            var features = Array.isArray(src.features) && src.features.length > 0
+              ? src.features.map(function (f) { return String(f || "").trim(); }).filter(Boolean)
+              : def.features.slice();
+            nextPkgs[id] = {
+              id: id,
+              label: typeof src.label === "string" && src.label.trim() ? src.label.trim() : def.label,
+              maxCajas: maxCajas,
+              cajasLabel: cajasLabel,
+              price: price,
+              renewal: renewal,
+              description: typeof src.description === "string" && src.description.trim() ? src.description.trim() : def.description,
+              features: features
+            };
+          });
         }
 
-        window.CURRENT_PRICE = newPrice;
-        window.CURRENT_COMPARE_PRICE = comparePrice;
-        safeLocalSet("psd_custom_price", newPrice);
-        safeLocalSet("psd_custom_compare_price", comparePrice);
+        window.CURRENT_PACKAGES = nextPkgs;
+        window.CURRENT_PRICE = nextPkgs.bodega.price;
+        if (comparePrice && parseInt(comparePrice, 10) > 0) {
+          window.CURRENT_COMPARE_PRICE = parseInt(comparePrice, 10);
+        }
 
+        // Actualizar etiquetas base ("Desde $100")
         document.querySelectorAll("[data-price-dollar]").forEach(function (el) {
-          el.textContent = "$" + newPrice;
+          el.textContent = "$" + nextPkgs.bodega.price;
         });
         document.querySelectorAll("[data-price-usd]").forEach(function (el) {
-          el.textContent = "$" + newPrice + " USD";
+          el.textContent = "$" + nextPkgs.bodega.price + " USD";
         });
         document.querySelectorAll("[data-price-amount]").forEach(function (el) {
-          el.textContent = newPrice;
-        });
-        document.querySelectorAll("[data-price-compare]").forEach(function (el) {
-          el.textContent = "$" + comparePrice + ".00 USD";
+          el.textContent = nextPkgs.bodega.price;
         });
 
-        fetchBcvRate();
+        // Actualizar cada tarjeta de paquete
+        PKG_IDS.forEach(function (id) {
+          var pkg = nextPkgs[id];
+          var elName = document.querySelector('[data-pkg-name="' + id + '"]');
+          var elCajas = document.querySelector('[data-pkg-cajas="' + id + '"]');
+          var elDesc = document.querySelector('[data-pkg-desc="' + id + '"]');
+          var elPrice = document.querySelector('[data-pkg-price="' + id + '"]');
+          var elRen = document.querySelector('[data-pkg-renewal="' + id + '"]');
+          var elList = document.querySelector('[data-pkg-list="' + id + '"]');
+          var elCta = document.querySelector('[data-pkg-cta-label="' + id + '"]');
+          var elWa = document.querySelector('[data-pkg-wa="' + id + '"]');
 
-        var secretInput = document.getElementById("secretPriceInput");
-        var secretCompareInput = document.getElementById("secretComparePriceInput");
-        if (secretInput) secretInput.value = newPrice;
-        if (secretCompareInput) secretCompareInput.value = comparePrice;
-        return true;
+          if (elName) elName.textContent = pkg.label;
+          if (elCajas) elCajas.textContent = pkg.cajasLabel;
+          if (elDesc) elDesc.textContent = pkg.description;
+          if (elPrice) elPrice.textContent = pkg.price;
+          if (elRen) elRen.textContent = "$" + pkg.renewal;
+          if (elList) renderFeatureList(elList, pkg.features);
+          if (elCta) elCta.textContent = "Elegir " + pkg.label;
+          if (elWa) {
+            var msg = "Hola, me interesa el " + pkg.label + " ($" + pkg.price + " USD, " + pkg.cajasLabel + ") de Precios al Día.";
+            elWa.href = "https://wa.me/584124340546?text=" + encodeURIComponent(msg);
+          }
+        });
+
+        updatePackageBsAmounts();
+        fillAdminModalFromState();
+      }
+
+      function readAdminModalPackages() {
+        var payload = {};
+        for (var i = 0; i < PKG_IDS.length; i++) {
+          var id = PKG_IDS[i];
+          var elLabel = document.getElementById("pkgLabel_" + id);
+          var elCajas = document.getElementById("pkgCajas_" + id);
+          var elCajasLbl = document.getElementById("pkgCajasLabel_" + id);
+          var elPrice = document.getElementById("pkgPrice_" + id);
+          var elRen = document.getElementById("pkgRenewal_" + id);
+          var elDesc = document.getElementById("pkgDesc_" + id);
+          var elFeat = document.getElementById("pkgFeatures_" + id);
+
+          var price = parseInt(elPrice ? elPrice.value : "", 10);
+          var renewal = parseInt(elRen ? elRen.value : "", 10);
+          var maxCajas = parseInt(elCajas ? elCajas.value : "", 10);
+          if (isNaN(price) || price < 1) {
+            return { error: "Precio inválido en " + DEFAULT_PACKAGES[id].label + "." };
+          }
+          if (isNaN(renewal) || renewal < 1) {
+            return { error: "Renovación inválida en " + DEFAULT_PACKAGES[id].label + "." };
+          }
+          if (isNaN(maxCajas) || maxCajas < 1) {
+            return { error: "Cantidad de cajas inválida en " + DEFAULT_PACKAGES[id].label + "." };
+          }
+          var features = (elFeat ? elFeat.value : "")
+            .split(/\r?\n/)
+            .map(function (line) { return line.replace(/^[-•*]\s*/, "").trim(); })
+            .filter(Boolean);
+
+          payload[id] = {
+            label: (elLabel ? elLabel.value : "").trim() || DEFAULT_PACKAGES[id].label,
+            maxCajas: maxCajas,
+            cajasLabel: (elCajasLbl ? elCajasLbl.value : "").trim() || (maxCajas === 1 ? "1 caja" : "Hasta " + maxCajas + " cajas"),
+            price: price,
+            renewal: renewal,
+            description: (elDesc ? elDesc.value : "").trim() || DEFAULT_PACKAGES[id].description,
+            features: features.length ? features : DEFAULT_PACKAGES[id].features.slice()
+          };
+        }
+        return { packages: payload };
       }
 
       var isSavingPrice = false;
-      async function saveAndApplyAdminPrice(newPriceVal, newCompareVal) {
+      async function saveAndApplyAdminPackages(packagesOverride) {
         if (isSavingPrice) return;
-        var parsedPrice = parseInt(newPriceVal, 10);
-        var parsedCompare = parseInt(newCompareVal, 10);
         var adminKeyInput = document.getElementById("secretAdminKeyInput");
         var adminKey = adminKeyInput ? adminKeyInput.value.trim() : "";
 
         if (!adminKey) {
-          showSecretToast("Ingresa la clave de administrador para guardar el precio.", true);
+          showSecretToast("Ingresa la clave de administrador para guardar los paquetes.", true);
           if (adminKeyInput) adminKeyInput.focus();
           return;
         }
-        if (isNaN(parsedPrice) || parsedPrice < 1 || parsedPrice > 10000) {
-          showSecretToast("Ingresa un precio válido entre $1 y $10.000 USD.", true);
-          return;
-        }
-        if (isNaN(parsedCompare) || parsedCompare < 1) {
-          parsedCompare = window.CURRENT_COMPARE_PRICE || 99;
+
+        var packagesPayload = packagesOverride;
+        if (!packagesPayload) {
+          var readResult = readAdminModalPackages();
+          if (readResult.error) {
+            showSecretToast(readResult.error, true);
+            return;
+          }
+          packagesPayload = readResult.packages;
         }
 
         var saveBtn = document.getElementById("secretPriceSaveBtn");
@@ -5733,24 +6357,24 @@
               "Content-Type": "application/json",
               "x-admin-secret": adminKey
             },
-            body: JSON.stringify({ price: parsedPrice, comparePrice: parsedCompare })
+            body: JSON.stringify({
+              price: packagesPayload.bodega.price,
+              packages: packagesPayload
+            })
           });
           var data = await res.json().catch(function () { return {}; });
           if (!res.ok) {
-            showSecretToast(data.error || "No se pudo guardar en el servidor (HTTP " + res.status + ").", true);
+            showSecretToast(data.error || "No se pudo guardar en Supabase (HTTP " + res.status + ").", true);
             return;
           }
-          applyPriceToDom(parsedPrice, parsedCompare);
-          showSecretToast(
-            "Precios actualizados a $" + parsedPrice + " USD (comparación $" + parsedCompare + ")" +
-            (data.savedInSupabase ? " y sincronizados." : " en el servidor."),
-            false
-          );
+          applyPackagesToDom(data.packages || packagesPayload, data.comparePrice);
+          try { safeLocalSet("psd_packages_cache_v2", JSON.stringify(data.packages || packagesPayload)); } catch (e) {}
+          showSecretToast("Paquetes guardados en Supabase para todos los clientes y el bot.", false);
         } catch (err) {
           showSecretToast("Sin conexión con el servidor. No se guardó el cambio.", true);
         } finally {
           isSavingPrice = false;
-          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Guardar y Aplicar"; }
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Guardar Todos los Paquetes"; }
           if (resetBtn) resetBtn.disabled = false;
         }
       }
@@ -5759,18 +6383,15 @@
 
       function openSecretModal() {
         var secretModal = document.getElementById("secretPriceModal");
-        var secretInput = document.getElementById("secretPriceInput");
         var secretToast = document.getElementById("secretPriceToast");
         if (!secretModal) return;
         lastFocusedBeforeModal = document.activeElement;
         if (secretToast) secretToast.style.display = "none";
-        if (secretInput) secretInput.value = window.CURRENT_PRICE || 50;
-        var secretCompareInput = document.getElementById("secretComparePriceInput");
-        if (secretCompareInput) secretCompareInput.value = window.CURRENT_COMPARE_PRICE || 99;
+        fillAdminModalFromState();
         secretModal.classList.add("is-open");
         secretModal.setAttribute("aria-hidden", "false");
         var adminKeyInput = document.getElementById("secretAdminKeyInput");
-        setTimeout(function() { if (adminKeyInput) adminKeyInput.focus(); else if (secretInput) secretInput.focus(); }, 100);
+        setTimeout(function() { if (adminKeyInput) adminKeyInput.focus(); }, 100);
       }
 
       function closeSecretModal() {
@@ -5783,20 +6404,34 @@
         }
       }
 
-      // Event Listeners setup
       function setupSecretListeners() {
         var secretModal = document.getElementById("secretPriceModal");
         var secretCloseBtn = document.getElementById("secretModalClose");
         var secretSaveBtn = document.getElementById("secretPriceSaveBtn");
         var secretResetBtn = document.getElementById("secretPriceResetBtn");
-        var secretInput = document.getElementById("secretPriceInput");
+
+        // Tabs por paquete dentro del modal admin
+        var tabBtns = document.querySelectorAll("[data-secret-tab]");
+        var panels = document.querySelectorAll("[data-secret-panel]");
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = btn.getAttribute("data-secret-tab");
+            tabBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle("is-active", p.getAttribute("data-secret-panel") === target);
+            });
+          });
+        });
 
         if (secretCloseBtn) secretCloseBtn.addEventListener("click", closeSecretModal);
         if (secretModal) {
           secretModal.addEventListener("click", function (e) {
             if (e.target === secretModal) closeSecretModal();
           });
-          // Focus trap: Tab no debe salir del modal abierto
           secretModal.addEventListener("keydown", function (e) {
             if (e.key !== "Tab") return;
             var focusables = secretModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
@@ -5809,20 +6444,18 @@
         }
         if (secretSaveBtn) {
           secretSaveBtn.addEventListener("click", function () {
-            var secretCompareInput = document.getElementById("secretComparePriceInput");
-            var compareVal = secretCompareInput ? secretCompareInput.value : undefined;
-            if (secretInput) saveAndApplyAdminPrice(secretInput.value, compareVal);
+            saveAndApplyAdminPackages();
           });
         }
         if (secretResetBtn) {
           secretResetBtn.addEventListener("click", function () {
-            if (window.confirm("¿Seguro que deseas restablecer el precio global a $50 USD (tachado $99)?")) {
-              saveAndApplyAdminPrice(50, 99);
+            if (window.confirm("¿Restablecer todos los paquetes a los valores oficiales ($100 Bodega / $200 Comercial / $350 Dueño Total)?")) {
+              saveAndApplyAdminPackages(cloneDefaultPackages());
             }
           });
         }
 
-        // Multi-click secret trigger listener (5 clics en 2.5s)
+        // 5 clics rápidos en el logo
         var secretClickCount = 0;
         var secretClickTimer = null;
         document.querySelectorAll("[data-secret-trigger]").forEach(function (triggerEl) {
@@ -5830,9 +6463,7 @@
           triggerEl.addEventListener("click", function (e) {
             secretClickCount++;
             if (secretClickCount === 1) {
-              secretClickTimer = setTimeout(function () {
-                secretClickCount = 0;
-              }, 2500);
+              secretClickTimer = setTimeout(function () { secretClickCount = 0; }, 2500);
             }
             if (secretClickCount >= 5) {
               e.preventDefault();
@@ -5850,7 +6481,7 @@
         setupSecretListeners();
       }
 
-      // Keyboard shortcut secret trigger: Ctrl + Shift + P
+      // Atajo Ctrl + Shift + P
       document.addEventListener("keydown", function (e) {
         if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
           e.preventDefault();
@@ -5860,7 +6491,6 @@
         }
       });
 
-      // Cerrar el modal con la tecla Escape
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           var secretModal = document.getElementById("secretPriceModal");
@@ -5868,27 +6498,25 @@
         }
       });
 
-      // Initialize BCV rate and fetch live prices from Server / Supabase API (nunca sobrescribe el servidor desde localStorage)
+      // Cargar BCV y paquetes globales reales desde /api/price (Supabase es la fuente de verdad)
       fetchBcvRate();
-      var localSavedPrice = safeLocalGet("psd_custom_price");
-      var localSavedComparePrice = safeLocalGet("psd_custom_compare_price");
-      if (localSavedPrice || localSavedComparePrice) {
-        applyPriceToDom(
-          localSavedPrice ? parseInt(localSavedPrice, 10) : 50,
-          localSavedComparePrice ? parseInt(localSavedComparePrice, 10) : 99
-        );
-      }
+      try {
+        var cachedRaw = safeLocalGet("psd_packages_cache_v2");
+        if (cachedRaw) {
+          applyPackagesToDom(JSON.parse(cachedRaw));
+        }
+      } catch (e) {}
 
       fetch("/api/price")
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
-          if (data && data.price) {
-            var serverComparePrice = data.comparePrice ? parseInt(data.comparePrice, 10) : 99;
-            applyPriceToDom(data.price, serverComparePrice);
+          if (data && data.packages) {
+            applyPackagesToDom(data.packages, data.comparePrice);
+            safeLocalSet("psd_packages_cache_v2", JSON.stringify(data.packages));
           }
         })
         .catch(function (err) {
-          console.warn("Error fetching price from API:", err);
+          console.warn("Error fetching packages from API:", err);
         });
 
       /* ---------- Lightbox / Zoom de Imágenes Interactivo ---------- */

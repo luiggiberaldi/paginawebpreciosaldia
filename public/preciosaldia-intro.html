@@ -2804,6 +2804,108 @@
       }
     }
 
+    /* ============================================================
+       COMPARATIVA: CUADERNO Y CALCULADORA VS PRECIOS AL DÍA
+       ============================================================ */
+    .vs-table-wrap {
+      margin-top: var(--space-8);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .vs-head {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1.15fr;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .vs-head > div {
+      padding: 14px 18px;
+    }
+    .vs-head-pad {
+      background: color-mix(in oklch, var(--primary) 10%, transparent);
+      color: var(--primary);
+    }
+    .vs-row {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1.15fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .vs-row:last-child {
+      border-bottom: none;
+    }
+    .vs-cell {
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .vs-cell-topic {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg);
+      align-items: center;
+    }
+    .vs-cell-old {
+      color: var(--text-muted);
+    }
+    .vs-cell-old svg {
+      width: 17px;
+      height: 17px;
+      color: #dc2626;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .vs-cell-new {
+      background: color-mix(in oklch, var(--primary) 6%, transparent);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .vs-cell-new svg {
+      width: 17px;
+      height: 17px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .vs-mobile-tag {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    @media (max-width: 780px) {
+      .vs-head {
+        display: none;
+      }
+      .vs-row {
+        grid-template-columns: 1fr;
+      }
+      .vs-cell {
+        padding: 12px 16px;
+      }
+      .vs-cell-topic {
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--border);
+      }
+      .vs-mobile-tag {
+        display: block;
+      }
+      .vs-cell-old .vs-mobile-tag { color: #dc2626; }
+      .vs-cell-new .vs-mobile-tag { color: var(--primary); }
+    }
+
     .demo-video-backdrop {
       position: fixed;
       inset: 0;
@@ -3876,6 +3978,85 @@
             <i data-lucide="gift" aria-hidden="true"></i>
             Reclamar mis Días Gratis en la Ruleta
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOQUE 4B: CUADERNO Y CALCULADORA VS PRECIOS AL DÍA ============ -->
+    <section class="section-pad" aria-labelledby="vs-title" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head reveal" style="text-align: center; margin-inline: auto;">
+          <span class="section-eyebrow">La Diferencia en el Día a Día</span>
+          <h2 class="section-title" id="vs-title">Cuaderno y calculadora vs Precios al Día</h2>
+          <p class="section-lead" style="max-width: 56ch; margin-inline: auto;">Lo que hoy te quita tiempo y plata en el mostrador, resuelto desde el primer día.</p>
+        </div>
+
+        <div class="vs-table-wrap reveal">
+          <div class="vs-head" aria-hidden="true">
+            <div>Situación diaria</div>
+            <div>Cuaderno y calculadora</div>
+            <div class="vs-head-pad">Con Precios al Día</div>
+          </div>
+
+          <div class="vs-row">
+            <div class="vs-cell vs-cell-topic">Cuando cambia la tasa BCV</div>
+            <div class="vs-cell vs-cell-old">
+              <i data-lucide="x-circle" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Cuaderno y calculadora</span>Sacar cuentas a mano o vender por debajo del costo sin darte cuenta.</div>
+            </div>
+            <div class="vs-cell vs-cell-new">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Con Precios al Día</span>La tasa oficial BCV se actualiza sola y todos tus precios en Bs quedan al día al instante.</div>
+            </div>
+          </div>
+
+          <div class="vs-row">
+            <div class="vs-cell vs-cell-topic">Vueltos mixtos ($ + Bs + Pago Móvil)</div>
+            <div class="vs-cell vs-cell-old">
+              <i data-lucide="x-circle" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Cuaderno y calculadora</span>Colas lentas en la caja, errores con la calculadora y descuadres al cerrar.</div>
+            </div>
+            <div class="vs-cell vs-cell-new">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Con Precios al Día</span>Combinas USD, Bs, Pago Móvil, Biopago o COP y el sistema te da el vuelto exacto en 1 toque.</div>
+            </div>
+          </div>
+
+          <div class="vs-row">
+            <div class="vs-cell vs-cell-topic">Si se cae el internet o la luz</div>
+            <div class="vs-cell vs-cell-old">
+              <i data-lucide="x-circle" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Cuaderno y calculadora</span>Otros sistemas se trancan o pierdes lo anotado cuando se apaga el equipo.</div>
+            </div>
+            <div class="vs-cell vs-cell-new">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Con Precios al Día</span>Sigues vendiendo usando solo tu router aunque no haya internet, con copias cada 30 min.</div>
+            </div>
+          </div>
+
+          <div class="vs-row">
+            <div class="vs-cell vs-cell-topic">Cargar mercancía nueva</div>
+            <div class="vs-cell vs-cell-old">
+              <i data-lucide="x-circle" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Cuaderno y calculadora</span>Horas tecleando producto por producto y revisando facturas largas a mano.</div>
+            </div>
+            <div class="vs-cell vs-cell-new">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Con Precios al Día</span>Le sacas una foto a la factura del proveedor (IA) o subes Excel, más 1.266 fotos venezolanas listas.</div>
+            </div>
+          </div>
+
+          <div class="vs-row">
+            <div class="vs-cell vs-cell-topic">Cuando sales del negocio</div>
+            <div class="vs-cell vs-cell-old">
+              <i data-lucide="x-circle" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Cuaderno y calculadora</span>Llamar a cada rato o esperar a la noche para saber cuánto vendiste y qué falta comprar.</div>
+            </div>
+            <div class="vs-cell vs-cell-new">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <div><span class="vs-mobile-tag">Con Precios al Día</span>Ves ventas en tu celular, recibes alertas incluso con la app cerrada y cuidas la mercancía con Conteo Ciego.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

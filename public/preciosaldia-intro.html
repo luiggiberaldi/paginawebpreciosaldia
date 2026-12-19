@@ -3486,18 +3486,46 @@
     .wheel-modal-card {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      max-height: 92vh;
+      max-width: 430px;
+      max-height: 94vh;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklch, var(--primary) 35%, transparent) transparent;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-xl);
-      padding: 26px 22px 22px;
+      padding: 20px 20px 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       text-align: center;
       transform: translateY(14px) scale(0.97);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wheel-modal-card::-webkit-scrollbar {
+      width: 5px;
+    }
+    .wheel-modal-card::-webkit-scrollbar-thumb {
+      background: color-mix(in oklch, var(--primary) 35%, transparent);
+      border-radius: 99px;
+    }
+    .wheel-modal-card.has-won .wheel-stage {
+      width: 188px;
+      height: 188px;
+      margin: 0 auto 12px;
+    }
+    .wheel-modal-card.has-won .wheel-sub {
+      display: none;
+    }
+    .wheel-modal-card.has-won .wheel-title {
+      font-size: clamp(1.4rem, 3.2vw, 1.72rem);
+      margin-bottom: 10px;
+    }
+    .wheel-modal-card.has-won .wheel-result {
+      padding: 12px 14px;
+    }
+    .wheel-modal-card.has-won .wheel-result-prize {
+      font-size: 1.2rem;
+      margin: 2px 0 4px;
     }
     .wheel-modal-backdrop.is-open .wheel-modal-card {
       transform: translateY(0) scale(1);
@@ -3667,13 +3695,13 @@
       gap: 6px;
     }
     .wheel-caja-btn {
-      min-height: 36px;
+      min-height: 42px;
       padding: 6px 6px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -4869,7 +4897,7 @@
 
       <span class="wheel-eyebrow">
         <i data-lucide="gift" style="width:14px;height:14px;" aria-hidden="true"></i>
-        Regalo de bienvenida
+        <span id="wheelEyebrowText">Regalo de bienvenida</span>
       </span>
       <h2 class="wheel-title" id="wheelModalTitle">Ganaste 1 tirada en la Ruleta de Precios al Día</h2>
       <p class="wheel-sub" id="wheelModalSub">Gira gratis y gana <strong>días de prueba, instalación asistida, carga de productos o $15 de descuento</strong>. Siempre ganas.</p>
@@ -4912,7 +4940,7 @@
               </g>
               <g transform="rotate(247.5)">
                 <text x="0" y="-70" fill="#1f1805" font-family="Work Sans, sans-serif" font-size="8.8" font-weight="800" text-anchor="middle">10 DÍAS +</text>
-                <text x="0" y="-57" fill="#1f1805" font-family="Work Sans, sans-serif" font-size="8.5" font-weight="900" text-anchor="middle">$15 OFF</text>
+                <text x="0" y="-57" fill="#1f1805" font-family="Work Sans, sans-serif" font-size="8.0" font-weight="900" text-anchor="middle">-$15 USD</text>
               </g>
               <g transform="rotate(292.5)">
                 <text x="0" y="-70" fill="#ffffff" font-family="Work Sans, sans-serif" font-size="9" font-weight="800" text-anchor="middle">7 DÍAS +</text>
@@ -5397,14 +5425,26 @@
           return "PAD-" + days + "D-" + rand;
         }
 
-        function findSegmentForPrize(prizeId, days) {
-          if (prizeId) {
-            var byId = SEGMENTS.filter(function (s) { return s.prizeId === prizeId; });
-            if (byId.length > 0) return byId[Math.floor(Math.random() * byId.length)];
-          }
-          var matches = SEGMENTS.filter(function (s) { return s.days === days; });
-          if (matches.length > 0) return matches[Math.floor(Math.random() * matches.length)];
-          return pickWeightedSegment();
+        function inferPrizeIdFromCode(code, days) {
+          var c = String(code || "").toUpperCase();
+          if (/^PAD-7DI-/.test(c)) return "d7_inst";
+          if (/^PAD-7DC-/.test(c)) return "d7_carga";
+          if (/^PAD-10DOFF-/.test(c)) return "d10_off15";
+          if (/^PAD-14D-/.test(c)) return "d14";
+          if (/^PAD-10D-/.test(c)) return "d10";
+          if (/^PAD-7D-/.test(c)) return "d7";
+          if (days === 14) return "d14";
+          if (days === 10) return "d10";
+          return "d7";
+        }
+
+        function findSegmentForPrize(prizeId, days, code) {
+          var resolvedId = prizeId || inferPrizeIdFromCode(code, days);
+          var byId = SEGMENTS.filter(function (s) { return s.prizeId === resolvedId; });
+          if (byId.length > 0) return byId[Math.floor(Math.random() * byId.length)];
+          var exactPlain = SEGMENTS.filter(function (s) { return s.days === days && (s.prizeId === "d7" || s.prizeId === "d10" || s.prizeId === "d14"); });
+          if (exactPlain.length > 0) return exactPlain[0];
+          return SEGMENTS[0];
         }
 
         function pickWeightedSegment() {
@@ -5470,6 +5510,12 @@
           currentWonDays = days;
           currentWonLabel = label || (days + " días gratis");
           currentWonCode = code;
+          var modalCard = modal.querySelector(".wheel-modal-card");
+          var modalTitle = document.getElementById("wheelModalTitle");
+          var eyebrowText = document.getElementById("wheelEyebrowText");
+          if (modalCard) modalCard.classList.add("has-won");
+          if (modalTitle) modalTitle.textContent = "¡Tu premio está listo!";
+          if (eyebrowText) eyebrowText.textContent = "Premio asegurado";
           if (actionWrap) actionWrap.style.display = "none";
           if (resultBox) resultBox.classList.add("is-visible");
           if (prizeTitle) prizeTitle.textContent = "¡Ganaste " + currentWonLabel + "!";
@@ -5484,7 +5530,9 @@
         function openWheel() {
           var st = loadState();
           if (st && st.days && st.code) {
-            var idx = typeof st.segmentIndex === "number" ? st.segmentIndex : findSegmentForPrize(st.prizeId, Number(st.days)).index;
+            var resolvedPrizeId = st.prizeId || inferPrizeIdFromCode(st.code, Number(st.days));
+            var matchesOld = SEGMENTS.some(function (s) { return s.index === st.segmentIndex && s.prizeId === resolvedPrizeId; });
+            var idx = matchesOld ? st.segmentIndex : findSegmentForPrize(resolvedPrizeId, Number(st.days), st.code).index;
             showWonState(st.days, st.code, idx, st.label);
           }
           modal.classList.add("is-open");

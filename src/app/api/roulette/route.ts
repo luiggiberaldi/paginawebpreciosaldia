@@ -2,11 +2,21 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { checkRateLimit, getCorsHeaders, isOriginForbidden } from "@/lib/apiSecurity";
 
-const PRIZE_POOL = [
-  { days: 5, weight: 40 },
-  { days: 7, weight: 35 },
-  { days: 10, weight: 18 },
-  { days: 14, weight: 7 },
+interface RoulettePrize {
+  id: "d7" | "d7_inst" | "d10" | "d7_carga" | "d14" | "d10_off15";
+  days: number;
+  codeTag: string;
+  label: string;
+  weight: number;
+}
+
+const PRIZE_POOL: RoulettePrize[] = [
+  { id: "d7", days: 7, codeTag: "7D", label: "7 días gratis", weight: 26 },
+  { id: "d7_inst", days: 7, codeTag: "7DI", label: "7 días gratis + Instalación asistida gratis", weight: 26 },
+  { id: "d10", days: 10, codeTag: "10D", label: "10 días gratis", weight: 16 },
+  { id: "d7_carga", days: 7, codeTag: "7DC", label: "7 días gratis + Carga inicial de hasta 100 productos", weight: 14 },
+  { id: "d14", days: 14, codeTag: "14D", label: "14 días gratis", weight: 10 },
+  { id: "d10_off15", days: 10, codeTag: "10DOFF", label: "10 días gratis + $15 de descuento en tu paquete", weight: 8 },
 ];
 
 function getRouletteSecret(): string {
@@ -17,25 +27,26 @@ function getRouletteSecret(): string {
   ).trim();
 }
 
-function pickWeightedDays(): number {
+function pickWeightedPrize(): RoulettePrize {
   const total = PRIZE_POOL.reduce((acc, p) => acc + p.weight, 0);
   const roll = crypto.randomInt(0, total);
   let cursor = 0;
   for (const prize of PRIZE_POOL) {
     cursor += prize.weight;
-    if (roll < cursor) return prize.days;
+    if (roll < cursor) return prize;
   }
-  return 10;
+  return PRIZE_POOL[0];
 }
 
-function signCode(days: number, nonce: string): string {
+function signCode(codeTag: string, nonce: string): string {
+  const base = `PAD-${codeTag}-${nonce}`;
   const sig = crypto
     .createHmac("sha256", getRouletteSecret())
-    .update(`PAD-${days}D-${nonce}`)
+    .update(base)
     .digest("hex")
     .slice(0, 4)
     .toUpperCase();
-  return `PAD-${days}D-${nonce}${sig}`;
+  return `${base}${sig}`;
 }
 
 export async function OPTIONS(req: Request) {
@@ -60,12 +71,18 @@ export async function POST(req: Request) {
     );
   }
 
-  const days = pickWeightedDays();
+  const prize = pickWeightedPrize();
   const nonce = crypto.randomBytes(2).toString("hex").toUpperCase();
-  const code = signCode(days, nonce);
+  const code = signCode(prize.codeTag, nonce);
 
   return NextResponse.json(
-    { success: true, days, code },
+    {
+      success: true,
+      prizeId: prize.id,
+      days: prize.days,
+      label: prize.label,
+      code,
+    },
     { headers: { ...corsHeaders, "Cache-Control": "no-store" } }
   );
 }

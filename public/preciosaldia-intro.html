@@ -3649,6 +3649,82 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .wheel-cajas-wrap {
+      margin: 6px 0 10px;
+    }
+    .wheel-cajas-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .wheel-cajas-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .wheel-caja-btn {
+      min-height: 36px;
+      padding: 6px 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .wheel-caja-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+    .wheel-expiry-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+    .wheel-downloads-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 6px 10px;
+    }
+    .wheel-downloads-link:hover {
+      text-decoration: underline;
+    }
+    .pad-confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10060;
+    }
+    .pad-confetti {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.95;
+      animation: padConfettiFall linear forwards;
+    }
+    @keyframes padConfettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
 
     /* ========================================================
        INTRO ANIMADO TIPO APP (1.3s · SALTABLE) + BOTÓN SONIDO
@@ -4839,15 +4915,30 @@
       <div class="wheel-result" id="wheelResult" aria-live="polite">
         <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Tu premio está listo</span>
         <div class="wheel-result-prize" id="wheelPrizeTitle">¡Ganaste 7 días gratis!</div>
-        <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0 0 6px;">Envíanos este código por WhatsApp para activar tu prueba completa:</p>
-        <div class="wheel-code-box">
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 6px;">Envíanos este código por WhatsApp para activar tu prueba:</p>
+        <div class="wheel-code-box" style="margin: 6px 0 6px;">
           <span id="wheelCodeText">PAD-7D-0000</span>
           <button type="button" class="wheel-copy-btn" id="wheelCopyBtn">Copiar</button>
         </div>
+        <p class="wheel-expiry-note">Código válido por <strong>48 horas</strong> para activar tu prueba.</p>
+
+        <div class="wheel-cajas-wrap">
+          <span class="wheel-cajas-label">¿Cuántas cajas tienes en tu negocio?</span>
+          <div class="wheel-cajas-group" role="group" aria-label="Cantidad de cajas">
+            <button type="button" class="wheel-caja-btn is-active" data-wheel-cajas="1 caja">1 caja</button>
+            <button type="button" class="wheel-caja-btn" data-wheel-cajas="2–3 cajas">2–3 cajas</button>
+            <button type="button" class="wheel-caja-btn" data-wheel-cajas="4–5+ cajas">4–5+ cajas</button>
+          </div>
+        </div>
+
         <a id="wheelClaimWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: center; white-space: nowrap;">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"><use href="#icon-wa"></use></svg>
           Reclamar por WhatsApp
         </a>
+        <button type="button" class="wheel-downloads-link" id="wheelGoDownloadsBtn">
+          <i data-lucide="download" style="width:15px;height:15px;" aria-hidden="true"></i>
+          Ir a Descargas
+        </button>
       </div>
     </div>
   </div>
@@ -5297,27 +5388,98 @@
           return SEGMENTS[1];
         }
 
-        function showWonState(days, code) {
+        var selectedCajas = "1 caja";
+        var currentWonDays = 0;
+        var currentWonCode = "";
+
+        function updateClaimWaLink() {
+          if (!claimWaBtn || !currentWonDays || !currentWonCode) return;
+          var msg = "Hola, giré la Ruleta de Precios al Día y gané " + currentWonDays + " días gratis. Mi código es " + currentWonCode + ". Tengo " + selectedCajas + " en mi negocio. Quiero activar mi prueba.";
+          claimWaBtn.href = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg);
+        }
+
+        function positionWheelOnSegment(segIndex, animate) {
+          var idx = (typeof segIndex === "number" && segIndex >= 0 && segIndex < 8) ? segIndex : 1;
+          var targetCenter = idx * 45 + 22.5;
+          var deg = 360 - targetCenter;
+          if (!animate) {
+            var prevTrans = rotor.style.transition;
+            rotor.style.transition = "none";
+            rotor.style.transform = "rotate(" + deg + "deg)";
+            void rotor.offsetHeight;
+            rotor.style.transition = prevTrans || "";
+          } else {
+            rotor.style.transform = "rotate(" + deg + "deg)";
+          }
+        }
+
+        function launchConfetti() {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          try { if (navigator.vibrate) navigator.vibrate([40, 30, 80]); } catch (e) {}
+          var layer = document.createElement("div");
+          layer.className = "pad-confetti-layer";
+          var colors = ["#01696f", "#0d8a91", "#d4a843", "#e6f4f4", "#f3efe6"];
+          for (var i = 0; i < 28; i++) {
+            var piece = document.createElement("span");
+            piece.className = "pad-confetti";
+            piece.style.left = (Math.random() * 100) + "%";
+            piece.style.background = colors[i % colors.length];
+            piece.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+            piece.style.animationDelay = (Math.random() * 0.25) + "s";
+            layer.appendChild(piece);
+          }
+          document.body.appendChild(layer);
+          setTimeout(function () {
+            if (layer.parentNode) layer.parentNode.removeChild(layer);
+          }, 2300);
+        }
+
+        function showWonState(days, code, segIndex) {
+          currentWonDays = days;
+          currentWonCode = code;
           if (actionWrap) actionWrap.style.display = "none";
           if (resultBox) resultBox.classList.add("is-visible");
           if (prizeTitle) prizeTitle.textContent = "¡Ganaste " + days + " días gratis!";
           if (codeText) codeText.textContent = code;
           if (fabLabel) fabLabel.textContent = "Tu premio: " + days + " días gratis";
-          if (claimWaBtn) {
-            var msg = "Hola, giré la Ruleta de Precios al Día y gané " + days + " días gratis. Mi código es " + code + ". Quiero activar mi prueba.";
-            claimWaBtn.href = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg);
+          updateClaimWaLink();
+          if (typeof segIndex === "number") {
+            positionWheelOnSegment(segIndex, false);
           }
         }
 
         function openWheel() {
           var st = loadState();
           if (st && st.days && st.code) {
-            showWonState(st.days, st.code);
+            var idx = typeof st.segmentIndex === "number" ? st.segmentIndex : findSegmentForDays(Number(st.days)).index;
+            showWonState(st.days, st.code, idx);
           }
           modal.classList.add("is-open");
           modal.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
           renderIcons();
+        }
+
+        // Selector de cantidad de cajas dentro del premio
+        document.querySelectorAll("[data-wheel-cajas]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedCajas = btn.getAttribute("data-wheel-cajas") || "1 caja";
+            document.querySelectorAll("[data-wheel-cajas]").forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+            updateClaimWaLink();
+            var st = loadState();
+            if (st) { st.cajas = selectedCajas; saveState(st); }
+          });
+        });
+
+        var goDownloadsBtn = document.getElementById("wheelGoDownloadsBtn");
+        if (goDownloadsBtn) {
+          goDownloadsBtn.addEventListener("click", function () {
+            closeWheel();
+            var dl = document.getElementById("descargas");
+            if (dl) dl.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
         }
 
         function closeWheel() {
@@ -5410,8 +5572,9 @@
             window.requestAnimationFrame(trackWheelAngle);
 
             setTimeout(function () {
-              saveState({ days: finalDays, code: finalCode, wonAt: Date.now() });
+              saveState({ days: finalDays, code: finalCode, segmentIndex: picked.index, cajas: selectedCajas, wonAt: Date.now() });
               showWonState(finalDays, finalCode);
+              launchConfetti();
               if (window.PadSound) window.PadSound.playCashRegister();
               isSpinning = false;
               if (typeof gtag === "function") {

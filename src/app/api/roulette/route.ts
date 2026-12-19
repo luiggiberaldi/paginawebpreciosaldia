@@ -3,10 +3,10 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, getCorsHeaders, isOriginForbidden } from "@/lib/apiSecurity";
 
 const PRIZE_POOL = [
-  { days: 7, weight: 32 },
-  { days: 10, weight: 35 },
-  { days: 12, weight: 21 },
-  { days: 14, weight: 12 },
+  { days: 5, weight: 40 },
+  { days: 7, weight: 35 },
+  { days: 10, weight: 18 },
+  { days: 14, weight: 7 },
 ];
 
 function getRouletteSecret(): string {

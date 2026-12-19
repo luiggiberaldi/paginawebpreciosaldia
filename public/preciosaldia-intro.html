@@ -357,11 +357,13 @@
       gap: var(--space-2);
       min-height: 44px;
       padding-inline: var(--space-4);
+      border: none;
       border-radius: var(--radius-full);
       background: var(--primary);
       color: var(--primary-contrast);
       font-weight: 600;
       font-size: var(--text-sm);
+      cursor: pointer;
       transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
     }
     .nav-cta:hover { background: var(--primary-hover); box-shadow: var(--shadow-primary); }
@@ -3808,16 +3810,16 @@
     }
 
     .sound-toggle {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background var(--transition), border-color var(--transition), color var(--transition);
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
     }
     .sound-toggle:hover {
       border-color: var(--primary);
